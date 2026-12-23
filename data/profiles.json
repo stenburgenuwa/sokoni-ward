@@ -1,0 +1,175 @@
+{
+  "sections": [
+    {
+      "id": "roads",
+      "name": "Roads, drains and lights"
+    },
+    {
+      "id": "services",
+      "name": "Health, water and waste"
+    },
+    {
+      "id": "projects",
+      "name": "Projects and budget"
+    },
+    {
+      "id": "land",
+      "name": "Land, homes and flooding"
+    },
+    {
+      "id": "community",
+      "name": "Community"
+    }
+  ],
+  "townWide": [
+    {
+      "text": "The 2024 draft plan records no sewer system anywhere in the municipality.",
+      "source": "plan"
+    },
+    {
+      "text": "The town utility’s bulk water supply was reported cut on 25 August 2026 over unpaid bills. Check whether it is back.",
+      "source": "guide"
+    },
+    {
+      "text": "Silt and waste block many of the drains on main roads, the 2024 draft plan says.",
+      "source": "plan"
+    }
+  ],
+  "zones": {
+    "sokoni": {
+      "headline": "Sokoni is the greenest and coolest zone, with the main hospital and public offices.",
+      "figures": [
+        {
+          "value": "KES 40 million",
+          "label": "listed for the county hospital, 2025/26",
+          "source": "budget"
+        },
+        {
+          "value": "About 10%",
+          "label": "of buildings on higher-risk land, estimated",
+          "source": "risk"
+        },
+        {
+          "value": "20 m",
+          "label": "average land height above the sea",
+          "source": "dem"
+        }
+      ],
+      "gaps": [
+        "Road and drain condition",
+        "Homes affected by floods",
+        "Water supply days"
+      ]
+    },
+    "mtaani": {
+      "headline": "Mtaani is the market and banking hub, with road and light upgrades still to confirm.",
+      "figures": [
+        {
+          "value": "600",
+          "label": "households in the surveyed settlement",
+          "source": "gis"
+        },
+        {
+          "value": "1,500",
+          "label": "buildings seen from space, 2023",
+          "source": "gob"
+        },
+        {
+          "value": "4 of 5",
+          "label": "banks on the open map",
+          "source": "osm"
+        }
+      ],
+      "gaps": [
+        "Whether the road upgrade is finished",
+        "Street lights working today",
+        "Number of residents and traders"
+      ]
+    },
+    "kibaoni": {
+      "headline": "Kibaoni is the most tightly built zone, with little shade and few water points.",
+      "figures": [
+        {
+          "value": "1,600",
+          "label": "households in Kibaoni, Kalolo and Kisumu Ndogo",
+          "source": "gis"
+        },
+        {
+          "value": "3,600",
+          "label": "buildings seen from space, 2023",
+          "source": "gob"
+        },
+        {
+          "value": "15 km",
+          "label": "of roads designed, shared with Baya Magonzi",
+          "source": "rap"
+        }
+      ],
+      "gaps": [
+        "Whether the road upgrade is finished",
+        "Whether the health centres are open",
+        "Homes with piped water today"
+      ]
+    },
+    "kiwandani": {
+      "headline": "Kiwandani is changing fastest, while its land question stays open.",
+      "figures": [
+        {
+          "value": "6,000+",
+          "label": "people on the disputed airstrip land, 2026",
+          "source": "gov"
+        },
+        {
+          "value": "About 40%",
+          "label": "of buildings on higher-risk land, estimated",
+          "source": "risk"
+        },
+        {
+          "value": "16 m",
+          "label": "average land height above the sea",
+          "source": "dem"
+        }
+      ],
+      "gaps": [
+        "Progress on the land purchase",
+        "Whether the maternity wing is open",
+        "Road condition and street lights"
+      ]
+    },
+    "kwa-mwango": {
+      "headline": "Kwa Mwango is hot and floods near Prison Road, far from the nearest storm drain.",
+      "figures": [
+        {
+          "value": "850",
+          "label": "households in Baya Magonzi, rounded",
+          "source": "gis"
+        },
+        {
+          "value": "7 ha",
+          "label": "mapped as flood-prone",
+          "source": "gmflood"
+        },
+        {
+          "value": "About 7",
+          "label": "public water points in Baya Magonzi",
+          "source": "gis"
+        }
+      ],
+      "gaps": [
+        "Homes outside Baya Magonzi",
+        "Toilets and waste collection",
+        "Road and drain condition",
+        "Security and land ownership"
+      ]
+    }
+  },
+  "glance": [
+    "density",
+    "near-health",
+    "mapped",
+    "at-risk",
+    "heat",
+    "trees",
+    "growth"
+  ]
+}

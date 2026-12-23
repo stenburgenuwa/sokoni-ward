@@ -1,0 +1,537 @@
+[
+  {
+    "id": "people",
+    "name": "People",
+    "image": "assets/people.webp",
+    "legend": [
+      {
+        "color": "#0B5C94",
+        "label": "1 dot = about 10 people"
+      }
+    ],
+    "means": "Each dot stands for about 10 people. More dots means more people live there.",
+    "wardNote": "This is a computer estimate for 2020, not a count.",
+    "zoneText": "About {v} people live in {zone}",
+    "title": "People",
+    "unit": "",
+    "values": {
+      "sokoni": 3900,
+      "mtaani": 5900,
+      "kibaoni": 11800,
+      "kiwandani": 10500,
+      "kwa-mwango": 7700
+    },
+    "ward": 39800,
+    "source": "worldpop",
+    "compare": true
+  },
+  {
+    "id": "density",
+    "name": "How close together",
+    "image": "assets/density.webp",
+    "legend": [
+      {
+        "color": "#DCEBF3",
+        "label": "Under 20 people"
+      },
+      {
+        "color": "#9CC7DF",
+        "label": "20 to 45"
+      },
+      {
+        "color": "#3F8DBB",
+        "label": "45 to 70"
+      },
+      {
+        "color": "#0B3A5B",
+        "label": "Over 70"
+      }
+    ],
+    "means": "Each square is about 90 metres wide. The colour shows how many people live in a space the size of a football pitch.",
+    "wardNote": "The darkest squares run along Malindi Road.",
+    "zoneText": "In {zone}, about {v} people live in a space the size of a football pitch",
+    "title": "People per football pitch of land",
+    "unit": "",
+    "values": {
+      "sokoni": 20,
+      "mtaani": 48,
+      "kibaoni": 54,
+      "kiwandani": 24,
+      "kwa-mwango": 46
+    },
+    "ward": 35,
+    "source": "worldpop",
+    "compare": true
+  },
+  {
+    "id": "near-health",
+    "name": "Close to a clinic",
+    "image": "assets/near-health.webp",
+    "legend": [
+      {
+        "color": "#1F6F55",
+        "label": "Within 500 m"
+      },
+      {
+        "color": "#D9601A",
+        "label": "Farther away"
+      }
+    ],
+    "means": "Green buildings are within 500 metres of a mapped hospital or clinic, about 7 minutes on foot in a straight line. Orange ones are farther.",
+    "wardNote": "Chemists are not counted, and some clinics may be missing from the map.",
+    "zoneText": "About {v}% of people in {zone} live within 500 metres of a mapped hospital or clinic",
+    "title": "People within 500 m of a clinic",
+    "unit": "%",
+    "values": {
+      "sokoni": 50,
+      "mtaani": 10,
+      "kibaoni": 75,
+      "kiwandani": 30,
+      "kwa-mwango": 70
+    },
+    "ward": 50,
+    "source": "gmhealth",
+    "compare": true
+  },
+  {
+    "id": "roads",
+    "name": "Roads",
+    "image": "assets/roads.webp",
+    "legend": [
+      {
+        "color": "#0B3A5B",
+        "label": "Tarmac"
+      },
+      {
+        "color": "#C98A2B",
+        "label": "Earth or murram"
+      }
+    ],
+    "means": "Dark roads are tarmac. Brown roads are earth, sand or murram.",
+    "wardNote": "Thin white streets have no surface recorded yet. Volunteers added this, so check it on the ground.",
+    "zoneText": "{zone} has about {v} km of road recorded as tarmac",
+    "title": "Road recorded as tarmac",
+    "unit": "km",
+    "values": {
+      "sokoni": 2.5,
+      "mtaani": 3.7,
+      "kibaoni": 1.9,
+      "kiwandani": 1.6,
+      "kwa-mwango": 1.2
+    },
+    "ward": 10.9,
+    "source": "osm",
+    "compare": true
+  },
+  {
+    "id": "works",
+    "name": "County projects",
+    "image": "assets/roads.webp",
+    "dots": true,
+    "legend": [
+      {
+        "color": "#23795B",
+        "label": "✓ Good"
+      },
+      {
+        "color": "#B97A0A",
+        "label": "– Fair"
+      },
+      {
+        "color": "#C2412D",
+        "label": "! Poor"
+      },
+      {
+        "color": "#5A5F9E",
+        "label": "= Results differ"
+      }
+    ],
+    "means": "Each circle is a project. Tap one for its name. The colour shows its condition when citizens checked it, by September 2025.",
+    "wardNote": "9 projects are outside this map.",
+    "zoneText": "{v} county projects are marked in {zone}",
+    "title": "Projects marked in each area",
+    "unit": "",
+    "values": {
+      "sokoni": 25,
+      "mtaani": 15,
+      "kibaoni": 40,
+      "kiwandani": 17,
+      "kwa-mwango": 22
+    },
+    "parts": {
+      "sokoni": [
+        17,
+        2,
+        3,
+        3
+      ],
+      "mtaani": [
+        9,
+        2,
+        4,
+        0
+      ],
+      "kibaoni": [
+        19,
+        8,
+        9,
+        4
+      ],
+      "kiwandani": [
+        12,
+        2,
+        3,
+        0
+      ],
+      "kwa-mwango": [
+        12,
+        1,
+        8,
+        1
+      ]
+    },
+    "partNames": [
+      "good or excellent",
+      "fair",
+      "poor or very poor",
+      "with results that differ"
+    ],
+    "partColors": [
+      "#23795B",
+      "#B97A0A",
+      "#C2412D",
+      "#5A5F9E"
+    ],
+    "ward": 101,
+    "source": "cgdata",
+    "compare": true
+  },
+  {
+    "id": "buildings",
+    "name": "Buildings",
+    "image": "assets/buildings.webp",
+    "legend": [
+      {
+        "color": "#24506B",
+        "label": "Building"
+      }
+    ],
+    "means": "Each dark shape is a building seen from space.",
+    "wardNote": "The ward has about 12,400, including shops and stores.",
+    "zoneText": "{zone} has about {v} buildings",
+    "title": "Buildings seen from space",
+    "unit": "",
+    "values": {
+      "sokoni": 900,
+      "mtaani": 1500,
+      "kibaoni": 3600,
+      "kiwandani": 3900,
+      "kwa-mwango": 2500
+    },
+    "ward": 12400,
+    "source": "gob",
+    "compare": false
+  },
+  {
+    "id": "growth",
+    "name": "New buildings",
+    "image": "assets/growth.webp",
+    "legend": [
+      {
+        "color": "#D9601A",
+        "label": "Looks new since 2016"
+      },
+      {
+        "color": "#6F8FA3",
+        "label": "Older"
+      }
+    ],
+    "means": "Orange buildings look new since 2016.",
+    "wardNote": "The ward is filling up fastest in Kiwandani.",
+    "zoneText": "About {v}% of the building area in {zone} looks new since 2016",
+    "title": "Building area that looks new since 2016",
+    "unit": "%",
+    "values": {
+      "sokoni": 16,
+      "mtaani": 6,
+      "kibaoni": 12,
+      "kiwandani": 24,
+      "kwa-mwango": 15
+    },
+    "ward": 15,
+    "source": "growth",
+    "compare": true
+  },
+  {
+    "id": "crowd",
+    "name": "Crowding",
+    "image": "assets/buildings.webp",
+    "legend": [
+      {
+        "color": "#24506B",
+        "label": "Building"
+      }
+    ],
+    "means": "Where the shapes are packed together, there is little open ground left between homes.",
+    "wardNote": "",
+    "zoneText": "Buildings cover about {v}% of the land in {zone}",
+    "title": "Land covered by buildings",
+    "unit": "%",
+    "values": {
+      "sokoni": 8,
+      "mtaani": 23,
+      "kibaoni": 24,
+      "kiwandani": 11,
+      "kwa-mwango": 19
+    },
+    "ward": 16,
+    "source": "gob",
+    "compare": true
+  },
+  {
+    "id": "mapped",
+    "name": "Mapped floods",
+    "image": "assets/mapped-floods.webp",
+    "legend": [
+      {
+        "color": "#6FA9CE",
+        "label": "Flood area"
+      },
+      {
+        "color": "#D9601A",
+        "label": "Building in it"
+      },
+      {
+        "color": "#0B2A3C",
+        "label": "Storm drain"
+      }
+    ],
+    "means": "Blue areas were mapped as flood-prone by GeoModel Consultants. Dark diamonds are storm drains found in 2022.",
+    "wardNote": "Most of Sokoni and Kiwandani were not surveyed, so blank does not mean safe.",
+    "zoneText": "About {v}% of the building area in {zone} is inside a mapped flood area",
+    "noData": "{zone} has no published flood survey yet",
+    "title": "Building area inside a mapped flood area",
+    "unit": "%",
+    "values": {
+      "sokoni": null,
+      "mtaani": 6,
+      "kibaoni": 7,
+      "kiwandani": null,
+      "kwa-mwango": 10
+    },
+    "ward": 8,
+    "wardLabel": "for the three surveyed zones together",
+    "source": "gmflood",
+    "compare": true
+  },
+  {
+    "id": "drains",
+    "name": "Storm drains",
+    "image": "assets/drains.webp",
+    "legend": [
+      {
+        "color": "#0B2A3C",
+        "label": "Drain"
+      },
+      {
+        "color": "#D9601A",
+        "label": "Needed attention"
+      },
+      {
+        "color": "#84B5D6",
+        "label": "Flood area"
+      }
+    ],
+    "means": "Each diamond is a storm drain point found by surveyors in September 2022, such as an inlet or manhole. Orange ones needed attention.",
+    "wardNote": "Sokoni and most of Kiwandani were not surveyed, so blank does not mean there are no drains.",
+    "zoneText": "Surveyors found {v} storm drain points in {zone}",
+    "noData": "{zone} has no published drain survey yet",
+    "title": "Storm drain points found",
+    "unit": "",
+    "values": {
+      "sokoni": null,
+      "mtaani": 26,
+      "kibaoni": 7,
+      "kiwandani": null,
+      "kwa-mwango": 9
+    },
+    "ward": 42,
+    "wardLabel": "in the three surveyed zones together",
+    "source": "gmdrain",
+    "compare": true
+  },
+  {
+    "id": "at-risk",
+    "name": "Buildings, estimated",
+    "image": "assets/flood-buildings.webp",
+    "legend": [
+      {
+        "color": "#D9601A",
+        "label": "On higher-risk land"
+      },
+      {
+        "color": "#6F8FA3",
+        "label": "Other buildings"
+      }
+    ],
+    "means": "Orange buildings stand on low, flat ground where rainwater is more likely to collect. This is an estimate and leaves out drains.",
+    "wardNote": "",
+    "zoneText": "About {v}% of buildings in {zone} stand on land with higher flood risk",
+    "title": "Buildings on higher-risk land, estimated",
+    "unit": "%",
+    "values": {
+      "sokoni": 10,
+      "mtaani": 35,
+      "kibaoni": 30,
+      "kiwandani": 40,
+      "kwa-mwango": 40
+    },
+    "ward": 35,
+    "source": "risk",
+    "compare": true
+  },
+  {
+    "id": "risk",
+    "name": "Estimated risk",
+    "image": "assets/risk.webp",
+    "legend": [
+      {
+        "color": "#124A78",
+        "label": "Higher risk"
+      },
+      {
+        "color": "#78AACC",
+        "label": "Medium"
+      },
+      {
+        "color": "#E8F0F4",
+        "label": "Lower"
+      }
+    ],
+    "means": "Darker land is lower, flatter or more built up than the land around it, so rainwater is more likely to collect. This is an estimate and leaves out drains.",
+    "wardNote": "",
+    "zoneText": "About {v}% of buildings in {zone} stand on land with higher flood risk",
+    "title": "Buildings on higher-risk land, estimated",
+    "unit": "%",
+    "values": {
+      "sokoni": 10,
+      "mtaani": 35,
+      "kibaoni": 30,
+      "kiwandani": 40,
+      "kwa-mwango": 40
+    },
+    "ward": 35,
+    "source": "risk",
+    "compare": true
+  },
+  {
+    "id": "heat",
+    "name": "Heat",
+    "image": "assets/heat.webp",
+    "legend": [
+      {
+        "color": "#3E7FA8",
+        "label": "Coolest"
+      },
+      {
+        "color": "#A9CBDD",
+        "label": "Cooler"
+      },
+      {
+        "color": "#F3E9D2",
+        "label": "Average"
+      },
+      {
+        "color": "#EFB27A",
+        "label": "Hotter"
+      },
+      {
+        "color": "#D9601A",
+        "label": "Hottest"
+      }
+    ],
+    "means": "This shows how hot roofs, roads and soil get on a clear morning in the hot season. It is not the air temperature.",
+    "wardNote": "",
+    "zoneText": "About {v}% of the land in {zone} is hotter than the ward average",
+    "title": "Land hotter than the ward average",
+    "unit": "%",
+    "values": {
+      "sokoni": 5,
+      "mtaani": 50,
+      "kibaoni": 80,
+      "kiwandani": 40,
+      "kwa-mwango": 90
+    },
+    "ward": 50,
+    "source": "heat",
+    "compare": true
+  },
+  {
+    "id": "trees",
+    "name": "Trees",
+    "image": "assets/trees.webp",
+    "legend": [
+      {
+        "color": "#2E8B6B",
+        "label": "Tree cover"
+      }
+    ],
+    "means": "Green shows trees, palms and leafy gardens in 2021.",
+    "wardNote": "Most are near the beach and the creek.",
+    "zoneText": "Trees cover about {v}% of {zone}",
+    "title": "Land under tree cover, 2021",
+    "unit": "%",
+    "values": {
+      "sokoni": 75,
+      "mtaani": 35,
+      "kibaoni": 15,
+      "kiwandani": 50,
+      "kwa-mwango": 20
+    },
+    "ward": 40,
+    "source": "trees",
+    "compare": true
+  },
+  {
+    "id": "height",
+    "name": "Land height",
+    "image": "assets/height.webp",
+    "legend": [
+      {
+        "color": "#124A78",
+        "label": "Under 10 m"
+      },
+      {
+        "color": "#3A78A6",
+        "label": "10 to 15"
+      },
+      {
+        "color": "#78AACC",
+        "label": "15 to 20"
+      },
+      {
+        "color": "#B2D0E2",
+        "label": "20 to 25"
+      },
+      {
+        "color": "#E8F0F4",
+        "label": "Over 25 m"
+      }
+    ],
+    "means": "Darker land is closer to sea level.",
+    "wardNote": "",
+    "zoneText": "{zone} is about {v} m above the sea on average",
+    "title": "Average land height",
+    "unit": "m",
+    "values": {
+      "sokoni": 20,
+      "mtaani": 22,
+      "kibaoni": 24,
+      "kiwandani": 16,
+      "kwa-mwango": 20
+    },
+    "ward": 19,
+    "source": "dem",
+    "compare": true
+  }
+]

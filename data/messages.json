@@ -1,0 +1,65 @@
+[
+  {
+    "tag": "Growing",
+    "text": "Sokoni Ward has about 12,400 buildings, and about 15% of the building area looks new since 2016.",
+    "theme": "home",
+    "map": "growth",
+    "zone": null
+  },
+  {
+    "tag": "People",
+    "text": "About 40,000 people live here. Most homes stand close together along Malindi Road and in Kibaoni.",
+    "theme": "people",
+    "map": "people",
+    "zone": null
+  },
+  {
+    "tag": "Hot",
+    "text": "Built-up areas run hotter than the coast. Kwa Mwango and Kibaoni are the hottest.",
+    "theme": "climate",
+    "map": "heat",
+    "zone": null
+  },
+  {
+    "tag": "Shade",
+    "text": "Places with many trees are about 2°C cooler, measured from space.",
+    "theme": "green",
+    "map": "trees",
+    "zone": null
+  },
+  {
+    "tag": "Flooding",
+    "text": "Surveyors mapped flood areas in three zones. In Kwa Mwango the nearest drain is over 400 m away.",
+    "theme": "flood",
+    "map": "mapped",
+    "zone": null
+  },
+  {
+    "tag": "Water",
+    "text": "Kibaoni settlement has one mapped public water point for about 600 households.",
+    "theme": "infra",
+    "map": "roads",
+    "zone": "kibaoni"
+  },
+  {
+    "tag": "Land",
+    "text": "Kiwandani airstrip residents were told in March 2026 that no one will be evicted.",
+    "theme": "safe",
+    "map": "crowd",
+    "zone": "kiwandani"
+  },
+  {
+    "tag": "Projects",
+    "text": "The county list names about 116 projects here. About 1 in 5 is not being used.",
+    "theme": "proj",
+    "map": "works",
+    "zone": null
+  },
+  {
+    "tag": "Your area",
+    "text": "Now choose your own area to see only what matters there.",
+    "theme": "home",
+    "map": "buildings",
+    "zone": null
+  }
+]

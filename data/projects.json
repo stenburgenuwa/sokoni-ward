@@ -1,0 +1,3427 @@
+{
+  "source": "cgdata",
+  "entries": 180,
+  "types": [
+    {
+      "id": "road",
+      "name": "Roads and drains",
+      "listed": 34,
+      "icon": "M7 21L10 3M17 21L14 3M12 6v2M12 11v2M12 16v2"
+    },
+    {
+      "id": "light",
+      "name": "Street lights",
+      "listed": 18,
+      "icon": "M9 21h6M12 21V9M12 9a4 4 0 0 1 4-4h2M4 11l4-3"
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "listed": 13,
+      "icon": "M12 5v14M5 12h14"
+    },
+    {
+      "id": "market",
+      "name": "Markets",
+      "listed": 10,
+      "icon": "M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"
+    },
+    {
+      "id": "office",
+      "name": "Offices",
+      "listed": 10,
+      "icon": "M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "listed": 8,
+      "icon": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"
+    },
+    {
+      "id": "sport",
+      "name": "Halls and sports",
+      "listed": 6,
+      "icon": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4 12h16M12 4v16"
+    },
+    {
+      "id": "toilet",
+      "name": "Toilets",
+      "listed": 6,
+      "icon": "M8 4a2 2 0 1 0 0 .1M16 4a2 2 0 1 0 0 .1M6 21V9h4v12M14 21l-1-7 2-5h2l2 5-1 7z"
+    },
+    {
+      "id": "school",
+      "name": "Schools",
+      "listed": 4,
+      "icon": "M3 9l9-5 9 5-9 5zM7 12v5c3 2 7 2 10 0v-5"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "listed": 7,
+      "icon": "M5 12h.1M12 12h.1M19 12h.1"
+    }
+  ],
+  "conditions": {
+    "good": {
+      "name": "Good or excellent",
+      "color": "#23795B",
+      "icon": "M5 12l5 5L19 7"
+    },
+    "fair": {
+      "name": "Fair",
+      "color": "#B97A0A",
+      "icon": "M6 12h12"
+    },
+    "poor": {
+      "name": "Poor or very poor",
+      "color": "#C2412D",
+      "icon": "M12 5v9M12 18v1"
+    },
+    "mixed": {
+      "name": "Results differ",
+      "color": "#5A5F9E",
+      "icon": "M5 9h14M5 15h14"
+    }
+  },
+  "projects": [
+    {
+      "id": "baha",
+      "name": "Bahamalo, Marembo and Prison Road, gravel",
+      "type": "road",
+      "condition": "fair",
+      "note": "Not finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85689,
+            -3.61903
+          ],
+          "zone": "kwa-mwango",
+          "condition": "fair",
+          "note": "Not finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "poth",
+      "name": "Bofa to hospital and town roads, potholes, 1.4 km",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85575,
+            -3.63344
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "diam",
+      "name": "Diamond, Kiteko and Kaya Road, 1.5 km",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84851,
+            -3.62811
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85397,
+            -3.62676
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "manh",
+      "name": "Drain covers",
+      "type": "road",
+      "condition": "poor",
+      "note": "Not finished, in use, very poor condition. Listed twice.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85415,
+            -3.61924
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Not finished, in use, very poor condition. Listed twice."
+        }
+      ]
+    },
+    {
+      "id": "eqb",
+      "name": "Equity Bank to Prison Gate road, grading",
+      "type": "road",
+      "condition": "poor",
+      "note": "Listed 3 times with different results: finished, in use, poor condition; finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "poor"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85912,
+            -3.62519
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Finished, in use, poor condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85413,
+            -3.63017
+          ],
+          "zone": "sokoni",
+          "condition": "poor",
+          "note": "Finished, in use, very poor condition. Listed twice. This is 2 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "kkb",
+      "name": "Housing access roads at KKB, 4 km",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8537,
+            -3.6197
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85143,
+            -3.62454
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "kmbp",
+      "name": "Kenga Mumba, Basi Primary and Mwazangombe Road, gravel",
+      "type": "road",
+      "condition": "poor",
+      "note": "Not finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "kenm",
+      "name": "Kenga wa Mumba to Maweni Bofa road",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85569,
+            -3.60687
+          ],
+          "zone": null,
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "seah",
+      "name": "Kenya Power to Sea Horse Road upgrade",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84316,
+            -3.62195
+          ],
+          "zone": null,
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kibp",
+      "name": "Kibaoni to Prison Road",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, not in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85233,
+            -3.61921
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, not in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kich",
+      "name": "Kichinjoni, Chandani and Jogolo Road, grading",
+      "type": "road",
+      "condition": "good",
+      "note": "Listed 4 times with different results: finished, in use, excellent condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "dump",
+      "name": "Kilifi dumpsite access road, 2 km",
+      "type": "road",
+      "condition": "poor",
+      "note": "Not finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "hqcp",
+      "name": "Kilifi headquarters car park, cabro",
+      "type": "road",
+      "condition": "good",
+      "note": "Not finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86219,
+            -3.62947
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Not finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "name": "Kilifi to Malindi road repair, Pwani University gate",
+      "type": "road",
+      "condition": "fair",
+      "note": "Finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84976,
+            -3.6204
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "kiwr",
+      "name": "Kiwandani roads, 3 km",
+      "type": "road",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, in use, good condition; not finished, in use, fair condition; finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86427,
+            -3.60858
+          ],
+          "zone": null,
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.86342,
+            -3.6252
+          ],
+          "zone": "kiwandani",
+          "condition": "fair",
+          "note": "Not finished, in use, fair condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85899,
+            -3.61255
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Finished, in use, poor condition. This is 1 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "junm",
+      "name": "Makaburini and Prison Road junction",
+      "type": "road",
+      "condition": "poor",
+      "note": "Finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85294,
+            -3.61612
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "maka",
+      "name": "Makata Makaburini to Makata Primary road, spot murram",
+      "type": "road",
+      "condition": "poor",
+      "note": "Finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85214,
+            -3.6189
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Finished, in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "mawe",
+      "name": "Maweni to Mtaani road",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84951,
+            -3.63788
+          ],
+          "zone": null,
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85054,
+            -3.63086
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "meph",
+      "name": "Mephi Junction, Marembo and Gashem road, gravel",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85742,
+            -3.62164
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "mili",
+      "name": "Milimani, Basi Road and Primary Road",
+      "type": "road",
+      "condition": "fair",
+      "note": "Not finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "misu",
+      "name": "Misufini to Hussen junction road, cabro, phase one",
+      "type": "road",
+      "condition": "good",
+      "note": "Listed twice with different results: finished, in use, excellent condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85775,
+            -3.61979
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85779,
+            -3.62172
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "past",
+      "name": "Pastor Masai to Kiwandani Primary road, murram",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86256,
+            -3.61372
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "pubw",
+      "name": "Public Works, Makaburini and Makao Road, gravel",
+      "type": "road",
+      "condition": "mixed",
+      "note": "Listed twice with different results: finished, in use, fair condition; not finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85185,
+            -3.61869
+          ],
+          "zone": "kwa-mwango",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85243,
+            -3.61681
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Not finished, in use, poor condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "pubs",
+      "name": "Pwani University bus stage, tarmac",
+      "type": "road",
+      "condition": "poor",
+      "note": "Not finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84917,
+            -3.62314
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Not finished, in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "redj",
+      "name": "Red Cross Road to Veterinary junction, gravel",
+      "type": "road",
+      "condition": "fair",
+      "note": "Not finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86204,
+            -3.63292
+          ],
+          "zone": "sokoni",
+          "condition": "fair",
+          "note": "Not finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "reds",
+      "name": "Red Cross to Shangila road",
+      "type": "road",
+      "condition": "good",
+      "note": "Listed twice with different results: finished, in use, excellent condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86179,
+            -3.62978
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.86153,
+            -3.63152
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "redv",
+      "name": "Red Cross to Veterinary Road, grading",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86258,
+            -3.62938
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "saki",
+      "name": "Sakina Mosque Road to Kibaoni Primary, gravel",
+      "type": "road",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, in use, excellent condition; finished, not in use, fair condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, not in use",
+          "condition": "fair"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85294,
+            -3.62692
+          ],
+          "zone": "kibaoni",
+          "condition": "mixed",
+          "note": "Listed twice with different results: finished, in use, excellent condition; finished, not in use, fair condition. This is 2 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85349,
+            -3.62357
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "name": "Site and Service drains, repair",
+      "type": "road",
+      "condition": "fair",
+      "note": "Finished, in use, fair condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8502,
+            -3.62709
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85089,
+            -3.63078
+          ],
+          "zone": "mtaani",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "bump",
+      "name": "Speed bumps",
+      "type": "road",
+      "condition": "mixed",
+      "note": "Listed twice with different results: finished, in use, excellent condition; finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86272,
+            -3.62996
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.84883,
+            -3.62794
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "stma",
+      "name": "St Thomas and Mabirikani Road, gravel",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85929,
+            -3.63185
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.8617,
+            -3.63024
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "stth2",
+      "name": "St Thomas Road, 1.2 km of gravel",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86217,
+            -3.62995
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "stth1",
+      "name": "St Thomas tarmac junction to Kwa Mkulima road, grading",
+      "type": "road",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86256,
+            -3.62743
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "stkp",
+      "name": "Storm drain near Kibaoni Primary",
+      "type": "road",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, in use, excellent condition; finished, in use, very poor condition; finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85441,
+            -3.62084
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85369,
+            -3.62206
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Listed twice with different results: finished, in use, very poor condition; finished, in use, poor condition. This is 2 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "name": "11 solar street lights, Charo wa Mae to Public Works",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85037,
+            -3.62349
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "mnar",
+      "name": "15 street lights, Mnarani Township",
+      "type": "light",
+      "condition": "good",
+      "note": "Not finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85072,
+            -3.62861
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Not finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "name": "9 solar street lights, Marembo to Prison Road",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85466,
+            -3.61698
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "flmk",
+      "name": "Floodlight at Mkoroshoni Trading Centre",
+      "type": "light",
+      "condition": "mixed",
+      "note": "Listed twice with different results: finished, not in use, fair condition; finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "fair"
+        },
+        {
+          "status": "finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85564,
+            -3.60753
+          ],
+          "zone": null,
+          "condition": "fair",
+          "note": "Finished, not in use, fair condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85518,
+            -3.61013
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Finished, not in use, very poor condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "cass",
+      "name": "Floodlights at Mkoroshoni and Cassava Trading Centres",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85655,
+            -3.60944
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "mul",
+      "name": "Four tall lights: Ndodo, Mtaani, Mbuyuni, Mama Rebecca",
+      "type": "light",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, not in use, good condition; finished, not in use, poor condition; finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "good"
+        },
+        {
+          "status": "finished, not in use",
+          "condition": "poor"
+        },
+        {
+          "status": "finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85261,
+            -3.6276
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, not in use, good condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85021,
+            -3.62951
+          ],
+          "zone": "mtaani",
+          "condition": "poor",
+          "note": "Listed twice with different results: finished, not in use, poor condition; finished, not in use, very poor condition. This is 2 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "kibl",
+      "name": "Kibarani Ward street lights",
+      "type": "light",
+      "condition": "good",
+      "note": "Listed twice with different results: finished, in use, good condition; finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85754,
+            -3.62199
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Listed twice with different results: finished, in use, good condition; finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "sols",
+      "name": "Solar street lights (no place given)",
+      "type": "light",
+      "condition": "mixed",
+      "note": "Listed twice with different results: not finished, not in use, very poor condition; not finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "town",
+      "name": "Solar street lights in Kilifi town",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85689,
+            -3.62332
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "vida",
+      "name": "Solar street lights to Vidazini",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86384,
+            -3.61426
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.86754,
+            -3.61578
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "skkm",
+      "name": "Solar street lights, Kiwandani to Kwa Mwango road",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86419,
+            -3.61423
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85957,
+            -3.63163
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "solm",
+      "name": "Solar street lights, Mephi to Prison Road",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8514,
+            -3.61852
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "kaya",
+      "name": "Street lights along Kaya Road",
+      "type": "light",
+      "condition": "good",
+      "note": "Listed 4 times with different results: finished, in use, excellent condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8538,
+            -3.62092
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85433,
+            -3.62648
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85297,
+            -3.62761
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85186,
+            -3.62515
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 4 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "mare",
+      "name": "Street lights, Marembo to Prison Road",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85655,
+            -3.62212
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "basi",
+      "name": "Tall floodlight, Basi and Mkombe Trading Centre",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "hmcm",
+      "name": "Tall light at Charo wa Mae Market",
+      "type": "light",
+      "condition": "good",
+      "note": "Listed twice with different results: finished, in use, excellent condition; not finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85449,
+            -3.6271
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85213,
+            -3.62731
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Not finished, in use, good condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "hml",
+      "name": "Tall lights (no place given)",
+      "type": "light",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, not in use, excellent condition; finished, not in use, good condition; finished, not in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, not in use",
+          "condition": "good"
+        },
+        {
+          "status": "finished, not in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85591,
+            -3.60777
+          ],
+          "zone": null,
+          "condition": "good",
+          "note": "Finished, not in use, excellent condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.86359,
+            -3.6139
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, not in use, good condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85363,
+            -3.62314
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Finished, not in use, poor condition. This is 1 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "name": "Twenty solar street lights",
+      "type": "light",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "ware",
+      "name": "County medical warehouse",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85814,
+            -3.63127
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "ambu",
+      "name": "Four ambulances",
+      "type": "health",
+      "condition": "fair",
+      "note": "Not finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85896,
+            -3.6305
+          ],
+          "zone": "sokoni",
+          "condition": "fair",
+          "note": "Not finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "truc",
+      "name": "Health supplies truck",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85894,
+            -3.63086
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kchu",
+      "name": "Kilifi County Hospital upgrade",
+      "type": "health",
+      "condition": "mixed",
+      "note": "Listed twice with different results: not finished, not in use, very poor condition; finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8579,
+            -3.63101
+          ],
+          "zone": "sokoni",
+          "condition": "mixed",
+          "note": "Listed twice with different results: not finished, not in use, very poor condition; finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "nbu2",
+      "name": "Kilifi County newborn unit",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8579,
+            -3.63065
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kch1",
+      "name": "Kilifi hospital complex, phase one",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86245,
+            -3.62972
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.8572,
+            -3.6306
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "kch2",
+      "name": "Kilifi hospital complex, phase two",
+      "type": "health",
+      "condition": "mixed",
+      "note": "Listed twice with different results: finished, in use, excellent condition; not finished, not in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "not finished, not in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85861,
+            -3.63103
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85649,
+            -3.63054
+          ],
+          "zone": "sokoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, poor condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "mort",
+      "name": "Kilifi mortuary",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85639,
+            -3.63119
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.8569,
+            -3.62968
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "mat",
+      "name": "Kiwandani Dispensary maternity wing, phase two",
+      "type": "health",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86324,
+            -3.61218
+          ],
+          "zone": "kiwandani",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "motu",
+      "name": "Mortuary payment, certificate 12",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8568,
+            -3.63072
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "nbu",
+      "name": "Newborn unit at Kilifi County Hospital",
+      "type": "health",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85753,
+            -3.63073
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "phys",
+      "name": "Physiotherapy building, Kilifi County Hospital",
+      "type": "health",
+      "condition": "poor",
+      "note": "Listed twice with different results: not finished, in use, very poor condition; not finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85709,
+            -3.63095
+          ],
+          "zone": "sokoni",
+          "condition": "poor",
+          "note": "Listed twice with different results: not finished, in use, very poor condition; not finished, in use, poor condition."
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "name": "Waiting bay at Kiwandani Dispensary",
+      "type": "health",
+      "condition": "poor",
+      "note": "Finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86256,
+            -3.60977
+          ],
+          "zone": null,
+          "condition": "poor",
+          "note": "Finished, in use, poor condition."
+        }
+      ]
+    },
+    {
+      "id": "s40",
+      "name": "40 stalls at Kilifi Hospital",
+      "type": "market",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8514,
+            -3.63051
+          ],
+          "zone": "mtaani",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "dcab",
+      "name": "Charo wa Mae Market: drains, cabro and walkways",
+      "type": "market",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, in use, excellent condition; finished, in use, fair condition; not finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85069,
+            -3.62366
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.84756,
+            -3.62791
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition. This is 1 of 3 entries on the list."
+        },
+        {
+          "at": [
+            39.85284,
+            -3.62727
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Not finished, in use, very poor condition. This is 1 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "peri",
+      "name": "Charo wa Mae Market: wall, toilet and water tower, phase one",
+      "type": "market",
+      "condition": "mixed",
+      "note": "Listed twice with different results: not finished, not in use, very poor condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85105,
+            -3.62363
+          ],
+          "zone": "kibaoni",
+          "condition": "mixed",
+          "note": "Listed twice with different results: not finished, not in use, very poor condition; finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "cwal",
+      "name": "Charo wa Mae walkways",
+      "type": "market",
+      "condition": "fair",
+      "note": "Finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85109,
+            -3.62399
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "sta5",
+      "name": "Five market stalls",
+      "type": "market",
+      "condition": "poor",
+      "note": "Listed 4 times with different results: not finished, not in use, poor condition; not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "poor"
+        },
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8538,
+            -3.62947
+          ],
+          "zone": "sokoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, poor condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.8484,
+            -3.62777
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85586,
+            -3.63137
+          ],
+          "zone": "sokoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85036,
+            -3.62865
+          ],
+          "zone": "mtaani",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition. This is 1 of 4 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "mkpr",
+      "name": "Market at Prison, Kiwandani",
+      "type": "market",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition. Listed twice.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86666,
+            -3.61509
+          ],
+          "zone": "kiwandani",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85964,
+            -3.61835
+          ],
+          "zone": "kiwandani",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "surv",
+      "name": "Market at Survey Ground, opposite Kilifi Primary",
+      "type": "market",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85248,
+            -3.62726
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "mk1",
+      "name": "Market opposite Mephi, phase one",
+      "type": "market",
+      "condition": "poor",
+      "note": "Not finished, in use, very poor condition. Listed 3 times.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85438,
+            -3.61896
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Not finished, in use, very poor condition. Listed 3 times."
+        }
+      ]
+    },
+    {
+      "id": "oloi",
+      "name": "Oloitiptip Market repair",
+      "type": "market",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85142,
+            -3.62383
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "chri",
+      "name": "Stalls along the Christian wall",
+      "type": "market",
+      "condition": "fair",
+      "note": "Not finished, not in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85638,
+            -3.62319
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Not finished, not in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "stor",
+      "name": "County central store and offices",
+      "type": "office",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85717,
+            -3.63279
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "trea",
+      "name": "County Treasury Hall repair",
+      "type": "office",
+      "condition": "fair",
+      "note": "Not finished, not in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85561,
+            -3.63378
+          ],
+          "zone": "mtaani",
+          "condition": "fair",
+          "note": "Not finished, not in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "Department office repairs",
+      "type": "office",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84781,
+            -3.62765
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "chai",
+      "name": "Fisheries office chain link fence",
+      "type": "office",
+      "condition": "poor",
+      "note": "Finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84556,
+            -3.63857
+          ],
+          "zone": null,
+          "condition": "poor",
+          "note": "Finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "ffen",
+      "name": "Fisheries office fence",
+      "type": "office",
+      "condition": "poor",
+      "note": "Not finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84076,
+            -3.63564
+          ],
+          "zone": null,
+          "condition": "poor",
+          "note": "Not finished, in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "muni",
+      "name": "Kilifi Municipality office",
+      "type": "office",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84901,
+            -3.63308
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "name": "Lands building",
+      "type": "office",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85191,
+            -3.62572
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "gis",
+      "name": "Mapping of roads and power lines",
+      "type": "office",
+      "condition": "good",
+      "note": "Not finished, not in use, excellent condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86427,
+            -3.63377
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Not finished, not in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "trac",
+      "name": "Ten farm tractors",
+      "type": "office",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85269,
+            -3.61921
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "pwof",
+      "name": "Wall around Kilifi offices",
+      "type": "office",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84831,
+            -3.62742
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kimb",
+      "name": "Borehole at the water company compound",
+      "type": "water",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84993,
+            -3.62008
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "bokn",
+      "name": "Borehole with hand pump, Kisumu Ndogo",
+      "type": "water",
+      "condition": "poor",
+      "note": "Finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84881,
+            -3.62366
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "bore2",
+      "name": "Two Sokoni boreholes",
+      "type": "water",
+      "condition": "fair",
+      "note": "Not finished, not in use, fair condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84749,
+            -3.62748
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Not finished, not in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "kwpi",
+      "name": "Water pipe, Kenga wa Mumba to Kilifi Bay",
+      "type": "water",
+      "condition": "mixed",
+      "note": "Listed 3 times with different results: finished, in use, excellent condition; finished, in use, good condition; not finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85466,
+            -3.61115
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 3 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "pipu",
+      "name": "Water pipes, Pwani University",
+      "type": "water",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84934,
+            -3.62092
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "Water storage tanks",
+      "type": "water",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85697,
+            -3.63248
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "ferr",
+      "name": "Water tank at Kwa Mbulu",
+      "type": "water",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "watt",
+      "name": "Water tower at the County Treasury",
+      "type": "water",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85703,
+            -3.63312
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "fenc",
+      "name": "Fence around the Water sports ground",
+      "type": "sport",
+      "condition": "mixed",
+      "note": "Listed 4 times with different results: finished, in use, excellent condition; not finished, in use, fair condition; not finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "not finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85732,
+            -3.6213
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85604,
+            -3.62311
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Not finished, in use, fair condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85771,
+            -3.62366
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Not finished, in use, fair condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.8589,
+            -3.62255
+          ],
+          "zone": "kiwandani",
+          "condition": "poor",
+          "note": "Not finished, in use, poor condition. This is 1 of 4 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Kibaoni Social Hall",
+      "type": "sport",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84694,
+            -3.62606
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.8482,
+            -3.62829
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "part",
+      "name": "Kibaoni Social Hall, partitioning",
+      "type": "sport",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition. Listed twice.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84807,
+            -3.6279
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.84936,
+            -3.62722
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "stad",
+      "name": "Kilifi Stadium at Water Ground",
+      "type": "sport",
+      "condition": "poor",
+      "note": "Not finished, not in use, very poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85739,
+            -3.62348
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Not finished, not in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "kcm",
+      "name": "Kwa Charo wa Mae",
+      "type": "sport",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84917,
+            -3.62206
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kits",
+      "name": "Sports kits",
+      "type": "sport",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8514,
+            -3.62263
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "ablm",
+      "name": "Charo wa Mae Market toilet block",
+      "type": "toilet",
+      "condition": "poor",
+      "note": "Finished, in use, very poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "very poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85112,
+            -3.62435
+          ],
+          "zone": "kibaoni",
+          "condition": "poor",
+          "note": "Finished, in use, very poor condition."
+        }
+      ]
+    },
+    {
+      "id": "kibt",
+      "name": "Kibaoni toilet",
+      "type": "toilet",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.84985,
+            -3.62195
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "ptki",
+      "name": "Public toilet at Kibaoni",
+      "type": "toilet",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85398,
+            -3.61999
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "ptok",
+      "name": "Public toilets at Kibaoni",
+      "type": "toilet",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85253,
+            -3.62829
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "abla",
+      "name": "Toilet at the agriculture department",
+      "type": "toilet",
+      "condition": "fair",
+      "note": "Finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8514,
+            -3.63788
+          ],
+          "zone": null,
+          "condition": "fair",
+          "note": "Finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "libt",
+      "name": "Toilet block at Kilifi Library",
+      "type": "toilet",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85775,
+            -3.63445
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "kecd",
+      "name": "Kibaoni pre-school: 2 classrooms",
+      "type": "school",
+      "condition": "good",
+      "note": "Listed twice with different results: finished, in use, excellent condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85414,
+            -3.6206
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.85397,
+            -3.62246
+          ],
+          "zone": "kibaoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "edc4",
+      "name": "Kibaoni pre-school: 4 classrooms and toilets",
+      "type": "school",
+      "condition": "poor",
+      "note": "Not finished, not in use, poor condition.",
+      "entries": [
+        {
+          "status": "not finished, not in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85405,
+            -3.61963
+          ],
+          "zone": "kwa-mwango",
+          "condition": "poor",
+          "note": "Not finished, not in use, poor condition."
+        }
+      ]
+    },
+    {
+      "id": "kpec",
+      "name": "Kilifi Primary: 2 pre-school classrooms",
+      "type": "school",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85216,
+            -3.62829
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "stcl",
+      "name": "St Thomas Primary: 2 classrooms and 2 toilets",
+      "type": "school",
+      "condition": "mixed",
+      "note": "Listed 4 times with different results: finished, in use, fair condition; finished, in use, very poor condition; finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "very poor"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8617,
+            -3.63061
+          ],
+          "zone": "sokoni",
+          "condition": "mixed",
+          "note": "Listed 4 times with different results: finished, in use, fair condition; finished, in use, very poor condition; finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "beac",
+      "name": "Beach cleaning",
+      "type": "other",
+      "condition": "good",
+      "note": "Finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.8538,
+            -3.62984
+          ],
+          "zone": "sokoni",
+          "condition": "good",
+          "note": "Finished, in use, good condition."
+        }
+      ]
+    },
+    {
+      "id": "biog",
+      "name": "Biogas digesters",
+      "type": "other",
+      "condition": "fair",
+      "note": "Finished, not in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, not in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "boda",
+      "name": "Boda boda shades",
+      "type": "other",
+      "condition": "fair",
+      "note": "Finished, in use, fair condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86703,
+            -3.61509
+          ],
+          "zone": "kiwandani",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition."
+        }
+      ]
+    },
+    {
+      "id": "resc",
+      "name": "Fire station and rescue centre",
+      "type": "other",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85873,
+            -3.61231
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "Fire stations",
+      "type": "other",
+      "condition": "good",
+      "note": "Listed 4 times with different results: finished, in use, excellent condition; finished, in use, good condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "good"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.86046,
+            -3.61342
+          ],
+          "zone": "kiwandani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85809,
+            -3.61287
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, good condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85981,
+            -3.6116
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+        },
+        {
+          "at": [
+            39.85827,
+            -3.61441
+          ],
+          "zone": "kwa-mwango",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+        }
+      ]
+    },
+    {
+      "id": "gree",
+      "name": "Kilifi town greening, phase one",
+      "type": "other",
+      "condition": "good",
+      "note": "Finished, in use, excellent condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "excellent"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85019,
+            -3.63094
+          ],
+          "zone": "mtaani",
+          "condition": "good",
+          "note": "Finished, in use, excellent condition."
+        }
+      ]
+    },
+    {
+      "id": "tent",
+      "name": "Tents",
+      "type": "other",
+      "condition": "mixed",
+      "note": "Listed twice with different results: finished, in use, fair condition; finished, in use, poor condition.",
+      "entries": [
+        {
+          "status": "finished, in use",
+          "condition": "fair"
+        },
+        {
+          "status": "finished, in use",
+          "condition": "poor"
+        }
+      ],
+      "spots": [
+        {
+          "at": [
+            39.85079,
+            -3.6242
+          ],
+          "zone": "kibaoni",
+          "condition": "fair",
+          "note": "Finished, in use, fair condition. This is 1 of 2 entries on the list."
+        },
+        {
+          "at": [
+            39.84814,
+            -3.63256
+          ],
+          "zone": "mtaani",
+          "condition": "poor",
+          "note": "Finished, in use, poor condition. This is 1 of 2 entries on the list."
+        }
+      ]
+    }
+  ]
+}

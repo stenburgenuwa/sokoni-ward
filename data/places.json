@@ -1,0 +1,745 @@
+{
+  "source": "osm",
+  "collected": "2026-12-21",
+  "categories": [
+    {
+      "id": "health",
+      "name": "Health",
+      "icon": "M12 5v14M5 12h14",
+      "color": "#C2412D"
+    },
+    {
+      "id": "school",
+      "name": "Schools",
+      "icon": "M3 9l9-5 9 5-9 5zM7 12v5c3 2 7 2 10 0v-5",
+      "color": "#7A4FA3"
+    },
+    {
+      "id": "bank",
+      "name": "Banks",
+      "icon": "M4 10h16L12 4zM6 10v8M10 10v8M14 10v8M18 10v8M4 20h16",
+      "color": "#0B5C94"
+    },
+    {
+      "id": "market",
+      "name": "Markets",
+      "icon": "M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6",
+      "color": "#A85F00"
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "icon": "M6 4h12v13H6zM6 11h12M8 17v3M16 17v3",
+      "color": "#35505F"
+    },
+    {
+      "id": "justice",
+      "name": "Police and court",
+      "icon": "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",
+      "color": "#1D3F8A"
+    },
+    {
+      "id": "park",
+      "name": "Parks",
+      "icon": "M12 21v-7M12 3l6 11H6z",
+      "color": "#23795B"
+    },
+    {
+      "id": "sport",
+      "name": "Sports grounds",
+      "icon": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4 12h16M12 4v16",
+      "color": "#3B7D23"
+    },
+    {
+      "id": "worship",
+      "name": "Worship",
+      "icon": "M12 3v7M9 6h6M5 21v-7l7-4 7 4v7z",
+      "color": "#6B5B4B"
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "icon": "M12 6c-3-2-6-2-8-1v13c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v13",
+      "color": "#8A3B6E"
+    },
+    {
+      "id": "light",
+      "name": "Street lights on the county list",
+      "icon": "M9 21h6M12 21V9M12 9a4 4 0 0 1 4-4h2M4 11l4-3",
+      "color": "#9A6A00"
+    },
+    {
+      "id": "office",
+      "name": "Public offices",
+      "icon": "M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16",
+      "color": "#0B3A5B"
+    },
+    {
+      "id": "water",
+      "name": "Water projects",
+      "icon": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",
+      "color": "#0A7196"
+    }
+  ],
+  "places": [
+    {
+      "name": "Kilifi County Hospital",
+      "category": "health",
+      "zone": "sokoni",
+      "at": [
+        39.85736,
+        -3.63099
+      ]
+    },
+    {
+      "name": "KEMRI research centre",
+      "category": "health",
+      "zone": "sokoni",
+      "at": [
+        39.85587,
+        -3.62985
+      ]
+    },
+    {
+      "name": "Moonlight Chemist",
+      "category": "health",
+      "zone": "mtaani",
+      "at": [
+        39.85359,
+        -3.6308
+      ]
+    },
+    {
+      "name": "Palmland Pharmacy",
+      "category": "health",
+      "zone": "mtaani",
+      "at": [
+        39.8532,
+        -3.63068
+      ]
+    },
+    {
+      "name": "Pwani Secondary School for the Deaf",
+      "category": "school",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85252,
+        -3.61101
+      ]
+    },
+    {
+      "name": "Kilifi Primary School",
+      "category": "school",
+      "zone": "mtaani",
+      "at": [
+        39.85205,
+        -3.62868
+      ]
+    },
+    {
+      "name": "Kibaoni Primary School",
+      "category": "school",
+      "zone": "kibaoni",
+      "at": [
+        39.85374,
+        -3.6218
+      ]
+    },
+    {
+      "name": "Post Bank",
+      "category": "bank",
+      "zone": "mtaani",
+      "at": [
+        39.85334,
+        -3.63066
+      ]
+    },
+    {
+      "name": "Diamond Trust Bank",
+      "category": "bank",
+      "zone": "mtaani",
+      "at": [
+        39.84725,
+        -3.6327
+      ]
+    },
+    {
+      "name": "Equity Bank",
+      "category": "bank",
+      "zone": "mtaani",
+      "at": [
+        39.854,
+        -3.63066
+      ]
+    },
+    {
+      "name": "Kenya Commercial Bank",
+      "category": "bank",
+      "zone": "sokoni",
+      "at": [
+        39.85448,
+        -3.63124
+      ]
+    },
+    {
+      "name": "Bank mapped as Barclays",
+      "category": "bank",
+      "zone": "mtaani",
+      "at": [
+        39.85348,
+        -3.63036
+      ]
+    },
+    {
+      "name": "Kilifi Market",
+      "category": "market",
+      "zone": "mtaani",
+      "at": [
+        39.85332,
+        -3.63227
+      ]
+    },
+    {
+      "name": "Naivas supermarket",
+      "category": "market",
+      "zone": "mtaani",
+      "at": [
+        39.84761,
+        -3.63212
+      ]
+    },
+    {
+      "name": "Kilifi bus stage",
+      "category": "transport",
+      "zone": "mtaani",
+      "at": [
+        39.85206,
+        -3.63293
+      ]
+    },
+    {
+      "name": "Kilifi Police Station",
+      "category": "justice",
+      "zone": "mtaani",
+      "at": [
+        39.85512,
+        -3.63424
+      ]
+    },
+    {
+      "name": "Kilifi Law Court",
+      "category": "justice",
+      "zone": "sokoni",
+      "at": [
+        39.85552,
+        -3.63318
+      ]
+    },
+    {
+      "name": "Mazingira Park",
+      "category": "park",
+      "zone": "sokoni",
+      "at": [
+        39.85939,
+        -3.6363
+      ]
+    },
+    {
+      "name": "Karisa Maitha Stadium",
+      "category": "sport",
+      "zone": "mtaani",
+      "at": [
+        39.85412,
+        -3.63364
+      ]
+    },
+    {
+      "name": "KMTC sports field",
+      "category": "sport",
+      "zone": "sokoni",
+      "at": [
+        39.85818,
+        -3.63254
+      ]
+    },
+    {
+      "name": "MPC Kilifi Church",
+      "category": "worship",
+      "zone": "sokoni",
+      "at": [
+        39.86308,
+        -3.63387
+      ]
+    },
+    {
+      "name": "St Thomas Church",
+      "category": "worship",
+      "zone": "sokoni",
+      "at": [
+        39.85827,
+        -3.63392
+      ]
+    },
+    {
+      "name": "Full Gospel Church",
+      "category": "worship",
+      "zone": "kibaoni",
+      "at": [
+        39.85442,
+        -3.62391
+      ]
+    },
+    {
+      "name": "Kilifi Mosque",
+      "category": "worship",
+      "zone": "mtaani",
+      "at": [
+        39.85332,
+        -3.63264
+      ]
+    },
+    {
+      "name": "Public library",
+      "category": "library",
+      "zone": "sokoni",
+      "at": [
+        39.85724,
+        -3.63431
+      ]
+    },
+    {
+      "name": "Mtondia Medical Centre",
+      "category": "health",
+      "zone": "kibaoni",
+      "at": [
+        39.8559,
+        -3.62248
+      ],
+      "source": "gmhealth"
+    },
+    {
+      "name": "Mephi Hospital",
+      "category": "health",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85344,
+        -3.61995
+      ],
+      "source": "gmhealth"
+    },
+    {
+      "name": "Mwananchi Maternity and Nursing Home",
+      "category": "health",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85609,
+        -3.61794
+      ],
+      "source": "gmhealth"
+    },
+    {
+      "name": "Olow Medical Centre",
+      "category": "health",
+      "zone": "kibaoni",
+      "at": [
+        39.84965,
+        -3.62233
+      ],
+      "source": "gmhealth"
+    },
+    {
+      "name": "Kiwandani Dispensary (approximate spot)",
+      "category": "health",
+      "zone": "kiwandani",
+      "at": [
+        39.86324,
+        -3.61218
+      ],
+      "source": "cgdata"
+    },
+    {
+      "name": "County Governor’s Office",
+      "category": "office",
+      "zone": "mtaani",
+      "at": [
+        39.85532,
+        -3.63462
+      ]
+    },
+    {
+      "name": "Kilifi County Council",
+      "category": "office",
+      "zone": "mtaani",
+      "at": [
+        39.85364,
+        -3.63425
+      ]
+    },
+    {
+      "name": "Huduma Centre",
+      "category": "office",
+      "zone": "sokoni",
+      "at": [
+        39.85622,
+        -3.63434
+      ]
+    },
+    {
+      "name": "Kilifi Post Office",
+      "category": "office",
+      "zone": "mtaani",
+      "at": [
+        39.8537,
+        -3.63231
+      ]
+    },
+    {
+      "name": "Kilifi Town Hall",
+      "category": "office",
+      "zone": "sokoni",
+      "at": [
+        39.8568,
+        -3.63339
+      ]
+    },
+    {
+      "name": "Kilifi Prison",
+      "category": "office",
+      "zone": "kiwandani",
+      "at": [
+        39.86064,
+        -3.62057
+      ]
+    },
+    {
+      "name": "Borehole at the water company compound",
+      "category": "water",
+      "zone": "kibaoni",
+      "at": [
+        39.84993,
+        -3.62008
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition."
+    },
+    {
+      "name": "Borehole with hand pump, Kisumu Ndogo",
+      "category": "water",
+      "zone": "kibaoni",
+      "at": [
+        39.84881,
+        -3.62366
+      ],
+      "source": "cgdata",
+      "note": "Finished, not in use, very poor condition."
+    },
+    {
+      "name": "Two Sokoni boreholes",
+      "category": "water",
+      "zone": "kibaoni",
+      "at": [
+        39.84749,
+        -3.62748
+      ],
+      "source": "cgdata",
+      "note": "Not finished, not in use, fair condition."
+    },
+    {
+      "name": "Water pipe, Kenga wa Mumba to Kilifi Bay",
+      "category": "water",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85466,
+        -3.61115
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 3 entries on the list."
+    },
+    {
+      "name": "Water pipes, Pwani University",
+      "category": "water",
+      "zone": "kibaoni",
+      "at": [
+        39.84934,
+        -3.62092
+      ],
+      "source": "cgdata",
+      "note": "Not finished, not in use, very poor condition."
+    },
+    {
+      "name": "Water storage tanks",
+      "category": "water",
+      "zone": "sokoni",
+      "at": [
+        39.85697,
+        -3.63248
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition."
+    },
+    {
+      "name": "Water tower at the County Treasury",
+      "category": "water",
+      "zone": "sokoni",
+      "at": [
+        39.85703,
+        -3.63312
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition."
+    },
+    {
+      "name": "11 solar street lights, Charo wa Mae to Public Works",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85037,
+        -3.62349
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition."
+    },
+    {
+      "name": "15 street lights, Mnarani Township",
+      "category": "light",
+      "zone": "mtaani",
+      "at": [
+        39.85072,
+        -3.62861
+      ],
+      "source": "cgdata",
+      "note": "Not finished, in use, good condition."
+    },
+    {
+      "name": "9 solar street lights, Marembo to Prison Road",
+      "category": "light",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85466,
+        -3.61698
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition."
+    },
+    {
+      "name": "Floodlight at Mkoroshoni Trading Centre",
+      "category": "light",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85518,
+        -3.61013
+      ],
+      "source": "cgdata",
+      "note": "Finished, not in use, very poor condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Floodlights at Mkoroshoni and Cassava Trading Centres",
+      "category": "light",
+      "zone": "kwa-mwango",
+      "at": [
+        39.85655,
+        -3.60944
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition."
+    },
+    {
+      "name": "Four tall lights: Ndodo, Mtaani, Mbuyuni, Mama Rebecca, spot 1",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85261,
+        -3.6276
+      ],
+      "source": "cgdata",
+      "note": "Finished, not in use, good condition. This is 1 of 3 entries on the list."
+    },
+    {
+      "name": "Four tall lights: Ndodo, Mtaani, Mbuyuni, Mama Rebecca, spot 2",
+      "category": "light",
+      "zone": "mtaani",
+      "at": [
+        39.85021,
+        -3.62951
+      ],
+      "source": "cgdata",
+      "note": "Listed twice with different results: finished, not in use, poor condition; finished, not in use, very poor condition. This is 2 of 3 entries on the list."
+    },
+    {
+      "name": "Kibarani Ward street lights",
+      "category": "light",
+      "zone": "kiwandani",
+      "at": [
+        39.85754,
+        -3.62199
+      ],
+      "source": "cgdata",
+      "note": "Listed twice with different results: finished, in use, good condition; finished, in use, excellent condition."
+    },
+    {
+      "name": "Solar street lights in Kilifi town",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85689,
+        -3.62332
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition."
+    },
+    {
+      "name": "Solar street lights to Vidazini, spot 1",
+      "category": "light",
+      "zone": "kiwandani",
+      "at": [
+        39.86384,
+        -3.61426
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Solar street lights to Vidazini, spot 2",
+      "category": "light",
+      "zone": "kiwandani",
+      "at": [
+        39.86754,
+        -3.61578
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Solar street lights, Kiwandani to Kwa Mwango road, spot 1",
+      "category": "light",
+      "zone": "kiwandani",
+      "at": [
+        39.86419,
+        -3.61423
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Solar street lights, Kiwandani to Kwa Mwango road, spot 2",
+      "category": "light",
+      "zone": "sokoni",
+      "at": [
+        39.85957,
+        -3.63163
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Solar street lights, Mephi to Prison Road",
+      "category": "light",
+      "zone": "kwa-mwango",
+      "at": [
+        39.8514,
+        -3.61852
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition."
+    },
+    {
+      "name": "Street lights along Kaya Road, spot 1",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.8538,
+        -3.62092
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+    },
+    {
+      "name": "Street lights along Kaya Road, spot 2",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85433,
+        -3.62648
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 4 entries on the list."
+    },
+    {
+      "name": "Street lights along Kaya Road, spot 3",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85297,
+        -3.62761
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition. This is 1 of 4 entries on the list."
+    },
+    {
+      "name": "Street lights along Kaya Road, spot 4",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85186,
+        -3.62515
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, good condition. This is 1 of 4 entries on the list."
+    },
+    {
+      "name": "Street lights, Marembo to Prison Road",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85655,
+        -3.62212
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition."
+    },
+    {
+      "name": "Tall light at Charo wa Mae Market, spot 1",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85449,
+        -3.6271
+      ],
+      "source": "cgdata",
+      "note": "Finished, in use, excellent condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Tall light at Charo wa Mae Market, spot 2",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85213,
+        -3.62731
+      ],
+      "source": "cgdata",
+      "note": "Not finished, in use, good condition. This is 1 of 2 entries on the list."
+    },
+    {
+      "name": "Tall lights (no place given), spot 1",
+      "category": "light",
+      "zone": "kiwandani",
+      "at": [
+        39.86359,
+        -3.6139
+      ],
+      "source": "cgdata",
+      "note": "Finished, not in use, good condition. This is 1 of 3 entries on the list."
+    },
+    {
+      "name": "Tall lights (no place given), spot 2",
+      "category": "light",
+      "zone": "kibaoni",
+      "at": [
+        39.85363,
+        -3.62314
+      ],
+      "source": "cgdata",
+      "note": "Finished, not in use, poor condition. This is 1 of 3 entries on the list."
+    }
+  ]
+}

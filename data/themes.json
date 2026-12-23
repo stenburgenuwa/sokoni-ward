@@ -1,0 +1,1703 @@
+[
+  {
+    "id": "home",
+    "name": "Overview / Home map",
+    "short": "Overview",
+    "keywords": "home map ward area",
+    "headline": "Sokoni drives Kilifi’s economy, but basic services have not kept up.",
+    "figures": [
+      {
+        "value": "35,027",
+        "label": "residents when ward limits were set, 2012",
+        "source": "order"
+      },
+      {
+        "value": "23,955",
+        "label": "registered voters, 2022",
+        "source": "voters"
+      },
+      {
+        "value": "No sewers",
+        "label": "anywhere in the municipality, 2024",
+        "source": "plan"
+      }
+    ],
+    "items": [
+      {
+        "zone": "sokoni",
+        "status": "challenge",
+        "title": "Floods when it rains",
+        "detail": "Sokoni town is named as a flood hotspot, with damage to property and loss of life. Poor drainage is one of the causes.",
+        "source": "plan",
+        "topic": null
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Shared toilets, distant water",
+        "detail": "More homes share toilets here, and some fetch water from over 100 m away.",
+        "source": "un",
+        "topic": null
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Crowded, water is far",
+        "detail": "One of the most crowded settlements surveyed in Kilifi town, with some homes more than 100 m from water.",
+        "source": "un",
+        "topic": null
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Land dispute",
+        "detail": "Residents of the airstrip land face an ownership dispute. The Governor said no one will be evicted and a purchase is being worked on.",
+        "source": "gov",
+        "topic": null
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "Floods, drains far away",
+        "detail": "About 7 ha is mapped as flood-prone, near Prison Road. The nearest surveyed drain is more than 400 m away. The 9 drain points in this zone are further north, near Malindi Road.",
+        "source": "gmdrain",
+        "topic": null
+      }
+    ],
+    "chart": {
+      "title": "The municipality could grow by almost half by 2034",
+      "unit": "Residents, Kilifi Municipality",
+      "note": "* Projection",
+      "source": "plan",
+      "highlight": 3,
+      "rows": [
+        {
+          "label": "2019",
+          "value": 64019
+        },
+        {
+          "label": "2024*",
+          "value": 71320
+        },
+        {
+          "label": "2029*",
+          "value": 81629
+        },
+        {
+          "label": "2034*",
+          "value": 93427
+        }
+      ]
+    },
+    "gaps": [],
+    "layers": [],
+    "maps": [
+      "buildings",
+      "growth",
+      "mapped",
+      "drains"
+    ],
+    "question": "What is {area} like?",
+    "icon": "M3 11l9-8 9 8M5 9v12h14V9"
+  },
+  {
+    "id": "econ",
+    "name": "Financial & Economic Activity",
+    "short": "Economy",
+    "keywords": "money jobs business market income bank land price",
+    "headline": "Banks and markets cluster in a few town streets, while jobs and incomes go unmeasured.",
+    "figures": [
+      {
+        "value": "KES 1 million",
+        "label": "average price of a 50 by 100 ft plot in the town centre, 2024",
+        "source": "plan"
+      },
+      {
+        "value": "5",
+        "label": "banks on the open map, most within a few hundred metres of each other",
+        "source": "osm"
+      },
+      {
+        "value": "Leasehold",
+        "label": "is the main form of land holding in the town centre",
+        "source": "plan"
+      }
+    ],
+    "items": [
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Market and shops",
+        "detail": "Kilifi Market and Naivas supermarket are mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "4 mapped banks",
+        "detail": "Post Bank, Diamond Trust Bank, Equity Bank and Bank mapped as Barclays are mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "1 mapped bank",
+        "detail": "Kenya Commercial Bank is mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Light industry",
+        "detail": "The draft plan records light industries in the town centre.",
+        "source": "plan",
+        "topic": "land"
+      }
+    ],
+    "chart": null,
+    "gaps": [
+      "Jobs and unemployment by zone",
+      "Household income",
+      "Number and type of businesses",
+      "Market revenue"
+    ],
+    "layers": [
+      "bank",
+      "market",
+      "transport"
+    ],
+    "maps": [
+      "buildings"
+    ],
+    "question": "Where do people trade and bank in {area}?",
+    "icon": "M4 9h16l-1-5H5zM5 9v11h14V9"
+  },
+  {
+    "id": "flood",
+    "name": "Elevation & Flood Mapping",
+    "short": "Floods",
+    "keywords": "flood floods rain drainage height elevation water risk hollow rainfall drains survey geomodel",
+    "headline": "Surveyors mapped flood areas in three zones, and Kwa Mwango’s are far from any mapped drain.",
+    "figures": [
+      {
+        "value": "20 ha",
+        "label": "mapped as flood-prone across the ward, in 19 patches",
+        "source": "gmflood"
+      },
+      {
+        "value": "Over 400 m",
+        "label": "from Kwa Mwango’s flood areas to the nearest surveyed drain",
+        "source": "gmdrain"
+      },
+      {
+        "value": "65%",
+        "label": "of the mapped flood land also scored higher risk in our own estimate",
+        "source": "risk"
+      }
+    ],
+    "items": [
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "Floods, drains far away",
+        "detail": "About 7 ha is mapped as flood-prone, near Prison Road. The nearest surveyed drain is more than 400 m away. The 9 drain points in this zone are further north, near Malindi Road.",
+        "source": "gmdrain",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Largest mapped flood area",
+        "detail": "About 9 ha is mapped as flood-prone. Only 7 drain points were found, nearly all in Kisumu Ndogo. Some flood areas are more than 400 m from the nearest one.",
+        "source": "gmflood",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Dirty drains",
+        "detail": "Surveyors left notes on all 7 drain points here in September 2022. Five were called dirty, smelly, swampy or badly kept, one open pit needed a cover, and one was clean.",
+        "source": "gmdrain",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Named flood hotspot",
+        "detail": "The 2024 draft plan names Kisumu Ndogo as one of two flood hotspots in the town.",
+        "source": "plan",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Floods even with drains nearby",
+        "detail": "About 3 ha is mapped as flood-prone. Every patch is within about 80 m of a surveyed drain, so check whether drains are blocked or too small.",
+        "source": "gmdrain",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Most of the mapped drains",
+        "detail": "26 of the 42 drain points found in the ward are here. Surveyors left no notes on their condition.",
+        "source": "gmdrain",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Mostly not surveyed",
+        "detail": "Only one small flood patch is mapped, on the Kwa Mwango side. The survey did not cover the rest of the zone.",
+        "source": "gmflood",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "No flood survey yet",
+        "detail": "The survey did not cover this zone, so a blank map does not mean it is safe.",
+        "source": "gmflood",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "Low strip near Malindi Road",
+        "detail": "A higher-risk strip starts here and runs south across Prison Road. About 1,000 of 2,500 buildings stand on higher-risk land.",
+        "source": "risk",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Low ground south of Prison Road",
+        "detail": "The strip from Kwa Mwango continues here, and a second area lies on the Mtaani side. About 1,100 of 3,600 buildings stand on higher-risk land.",
+        "source": "risk",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Two large low areas",
+        "detail": "One lies near the northern ward line, the other beside the Sokoni boundary. About 1,600 of 3,900 buildings stand on higher-risk land.",
+        "source": "risk",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Low land in the town grid",
+        "detail": "Much of the northern town grid is low, flat and built up. About 600 of 1,500 buildings stand on higher-risk land.",
+        "source": "risk",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Lowest estimated share",
+        "detail": "The estimate leaves out blocked drains, which the plan names as one cause of town flooding. About 100 of 900 buildings stand on higher-risk land.",
+        "source": "risk",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "challenge",
+        "title": "Flood hotspot",
+        "detail": "Sokoni town is named as a flood hotspot, with damage to property and loss of life. Poor drainage is one of the causes.",
+        "source": "plan",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Lowest zone",
+        "detail": "Average land height is about 16 m, falling towards the beach.",
+        "source": "dem",
+        "topic": "land"
+      }
+    ],
+    "chart": {
+      "title": "The five wettest months",
+      "unit": "Average rainfall in mm, 2001 to 2025",
+      "note": "One value for the whole ward, so it cannot compare zones.",
+      "source": "chirps",
+      "highlight": 0,
+      "rows": [
+        {
+          "label": "May",
+          "value": 338
+        },
+        {
+          "label": "April",
+          "value": 154
+        },
+        {
+          "label": "November",
+          "value": 134
+        },
+        {
+          "label": "June",
+          "value": 132
+        },
+        {
+          "label": "July",
+          "value": 124
+        }
+      ]
+    },
+    "gaps": [
+      "Whether existing drains work today",
+      "Flood dates and depths",
+      "A flood survey for Sokoni and Kiwandani"
+    ],
+    "layers": [],
+    "maps": [
+      "mapped",
+      "drains",
+      "at-risk",
+      "risk",
+      "height"
+    ],
+    "question": "Where does water collect in {area}?",
+    "icon": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"
+  },
+  {
+    "id": "safe",
+    "name": "Security & Poverty Matrix",
+    "short": "Safety",
+    "keywords": "security safety crime poverty police fire informal settlement eviction land",
+    "headline": "About half the town or more lives in informal settlements, often with uncertain land rights.",
+    "figures": [
+      {
+        "value": "Over 50%",
+        "label": "of Kilifi town lives in informal settlements, estimate, 2020",
+        "source": "un"
+      },
+      {
+        "value": "6,000+",
+        "label": "people on the disputed airstrip land, 2026",
+        "source": "gov"
+      },
+      {
+        "value": "1",
+        "label": "fire station for the whole municipality, 2024",
+        "source": "plan"
+      }
+    ],
+    "items": [
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Informal settlement",
+        "detail": "Mtaani is one of 11 informal settlements surveyed in Kilifi town.",
+        "source": "un",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Informal settlement",
+        "detail": "Kibaoni is one of 11 informal settlements surveyed in Kilifi town.",
+        "source": "un",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Land dispute",
+        "detail": "Residents of the airstrip land face an ownership dispute. The Governor said no one will be evicted and a purchase is being worked on.",
+        "source": "gov",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Informal settlement",
+        "detail": "Kiwandani is one of 11 informal settlements surveyed in Kilifi town.",
+        "source": "un",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Law court",
+        "detail": "Kilifi Law Court is mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Police station",
+        "detail": "Kilifi Police Station is mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "Fire and rescue station",
+        "detail": "The municipality lists a fire station and rescue centre at the Jua Kali grounds in Kwa Mwango, under the World Bank funded urban programme.",
+        "source": "works",
+        "topic": "projects"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Safety concerns mapped",
+        "detail": "Community mapping recorded theft, assault and drug-related concerns. Exact places are not shown here.",
+        "source": "gis",
+        "topic": "community"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Safety concerns mapped",
+        "detail": "Community mapping recorded theft, assault and drug-related concerns. Exact places are not shown here.",
+        "source": "gis",
+        "topic": "community"
+      }
+    ],
+    "chart": null,
+    "gaps": [
+      "Crime numbers and dates",
+      "Household poverty",
+      "Street lights working today",
+      "Land ownership status"
+    ],
+    "layers": [
+      "justice",
+      "light"
+    ],
+    "maps": [
+      "crowd"
+    ],
+    "question": "How secure are homes in {area}?",
+    "icon": "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"
+  },
+  {
+    "id": "green",
+    "name": "Urban Development & Green Space",
+    "short": "Green space",
+    "keywords": "urban park open space trees housing growth tree shade",
+    "headline": "Trees line the coast, while Kibaoni and Kwa Mwango have little shade.",
+    "figures": [
+      {
+        "value": "About 40%",
+        "label": "of the ward is under trees, palms or leafy gardens, 2021",
+        "source": "trees"
+      },
+      {
+        "value": "Under 2%",
+        "label": "of land in Kibaoni and Kiwandani is public open space, 2020",
+        "source": "un"
+      },
+      {
+        "value": "0.5 ha",
+        "label": "Mazingira Park, off Bofa Road",
+        "source": "plan"
+      }
+    ],
+    "items": [
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Trees on about 75% of the land",
+        "detail": "Counted from satellite pictures, 2021. Palms and gardens are included, so this may be generous.",
+        "source": "trees",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Trees on about 35% of the land",
+        "detail": "Counted from satellite pictures, 2021. Palms and gardens are included, so this may be generous.",
+        "source": "trees",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Trees on about 15% of the land",
+        "detail": "Counted from satellite pictures, 2021. Palms and gardens are included, so this may be generous.",
+        "source": "trees",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Trees on about 50% of the land",
+        "detail": "Counted from satellite pictures, 2021. Palms and gardens are included, so this may be generous.",
+        "source": "trees",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "Trees on about 20% of the land",
+        "detail": "Counted from satellite pictures, 2021. Palms and gardens are included, so this may be generous.",
+        "source": "trees",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Mazingira Park",
+        "detail": "A small public park of about half a hectare near the creek.",
+        "source": "plan",
+        "topic": null
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Little open space",
+        "detail": "Less than 2% of the land is public open space.",
+        "source": "un",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Little open space",
+        "detail": "Less than 2% of the land is public open space.",
+        "source": "un",
+        "topic": "land"
+      }
+    ],
+    "chart": null,
+    "gaps": [
+      "Trees planted and lost each year",
+      "Condition of public spaces",
+      "New building approvals"
+    ],
+    "layers": [
+      "park",
+      "sport"
+    ],
+    "maps": [
+      "trees",
+      "heat"
+    ],
+    "question": "Where is the shade in {area}?",
+    "icon": "M12 21v-7M12 3l6 11H6z"
+  },
+  {
+    "id": "infra",
+    "name": "Basic Infrastructure",
+    "short": "Services",
+    "keywords": "water toilet sewer road health clinic hospital school sanitation services transport storm drains market police court tarmac murram mosque church stage",
+    "headline": "Water is short across the town, and public water points are unevenly spread.",
+    "figures": [
+      {
+        "value": "4 days",
+        "label": "of water a week on average in surveyed settlements, 2020",
+        "source": "un"
+      },
+      {
+        "value": "About 46%",
+        "label": "of daily water demand is met, Kilifi North",
+        "source": "plan"
+      },
+      {
+        "value": "No sewers",
+        "label": "anywhere in the municipality, 2024",
+        "source": "plan"
+      }
+    ],
+    "items": [
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Few water points",
+        "detail": "The survey map shows 1 public water point in Kibaoni and 2 in Kalolo, each with about 600 households. Kisumu Ndogo has about 12.",
+        "source": "gis",
+        "topic": "services"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Distant water",
+        "detail": "Some homes fetch water from more than 100 m away.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Shared toilets",
+        "detail": "More homes share toilets here than in most settlements surveyed.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Distant water",
+        "detail": "Some homes fetch water from more than 100 m away.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Health care is far",
+        "detail": "At least 30% of residents have no health facility within 500 m.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Weak transport links",
+        "detail": "The survey found that public transport connections need to improve.",
+        "source": "un",
+        "topic": "roads"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Finish date unconfirmed",
+        "detail": "The county’s settlement upgrades were about 50% done overall in November 2024 and due by February 2025. No completion report was found.",
+        "source": "kbc",
+        "topic": "roads"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Finish date unconfirmed",
+        "detail": "The county’s settlement upgrades were about 50% done overall in November 2024 and due by February 2025. No completion report was found.",
+        "source": "kbc",
+        "topic": "roads"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "About 7 water points",
+        "detail": "Mapped in Baya Magonzi, which has about 850 households. About 5 flood lights are also marked.",
+        "source": "gis",
+        "topic": "services"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "About 4 water points",
+        "detail": "Mapped for about 600 households.",
+        "source": "gis",
+        "topic": "services"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "County hospital",
+        "detail": "Kilifi County Hospital and the KEMRI research centre are in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "Special school",
+        "detail": "Pwani Secondary School for the Deaf is mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Dispensary maternity wing",
+        "detail": "KES 5 million was set aside for phase two of a maternity wing at Kiwandani Dispensary.",
+        "source": "budget",
+        "topic": "services"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Primary school",
+        "detail": "Kiwandani Primary School is a listed polling centre in Sokoni Ward. It is not yet on this map.",
+        "source": "polls",
+        "topic": "services"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Waste bin site",
+        "detail": "Kiwandani is on the municipality’s list of places given waste bins.",
+        "source": "letter",
+        "topic": "services"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Cancer centre",
+        "detail": "A 10-bed cancer centre was reported open at the county hospital in June 2026.",
+        "source": "guide",
+        "topic": "services"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Roads, drains and solar lights",
+        "detail": "Mtaani is in the World Bank funded settlement upgrade, for roads, drains, water and sewer lines, and solar street lights.",
+        "source": "notice",
+        "topic": "roads"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Town drain repaired",
+        "detail": "The drain from Almasi to Kilifi Stage was rehabilitated in 2022/23.",
+        "source": "works",
+        "topic": "roads"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Street lights repaired",
+        "detail": "Mtaani was among the areas where broken street lights were repaired or replaced in 2023.",
+        "source": "letter",
+        "topic": "roads"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Roads, drains and water lines",
+        "detail": "Kibaoni is in the World Bank funded settlement upgrade, for roads, drains, water and sewer lines.",
+        "source": "notice",
+        "topic": "roads"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Street lights repaired",
+        "detail": "Lights from Kibaoni Stage to the Prison Road junction were rehabilitated in 2022/23.",
+        "source": "works",
+        "topic": "roads"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Mabirikani road repaired",
+        "detail": "The road from Barclays to Mabirikani was maintained and rehabilitated in 2023/24.",
+        "source": "works",
+        "topic": "roads"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Road grading listed",
+        "detail": "The Kiwandani to Mkoroshoni road is listed for grading and gravel.",
+        "source": "budget",
+        "topic": "roads"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Beach access road",
+        "detail": "A road links Bofa Road at Mazingira Park to the creek.",
+        "source": "letter",
+        "topic": "roads"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Two health facilities",
+        "detail": "Mtondia Medical Centre and Olow Medical Centre were recorded in 2022. Check that they are still open.",
+        "source": "gmhealth",
+        "topic": "services"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "Two health facilities",
+        "detail": "Mephi Hospital and Mwananchi Maternity and Nursing Home were recorded in 2022. Two more are just north of the ward line: Tumaini Medical Centre and Wanachi Maternity and Nursing Home. Check that they are still open.",
+        "source": "gmhealth",
+        "topic": "services"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Dirty drains",
+        "detail": "In September 2022, five of the 7 drain points here were called dirty, smelly, swampy or badly kept, and one open pit needed a cover.",
+        "source": "gmdrain",
+        "topic": "roads"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "26 storm drain points",
+        "detail": "Found by surveyors in September 2022. Whether they work today is not known.",
+        "source": "gmdrain",
+        "topic": "roads"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "9 storm drain points",
+        "detail": "All are in the north of the zone, far from the mapped flood areas. Four more lie just north of the ward line.",
+        "source": "gmdrain",
+        "topic": "roads"
+      }
+    ],
+    "chart": {
+      "title": "Public water points by settlement",
+      "unit": "Mapped water points, 2025",
+      "note": "Counted from a public map, so approximate. Home connections are not counted.",
+      "source": "gis",
+      "highlight": 4,
+      "rows": [
+        {
+          "label": "Kisumu Ndogo",
+          "value": 12
+        },
+        {
+          "label": "Baya Magonzi",
+          "value": 7
+        },
+        {
+          "label": "Mtaani",
+          "value": 4
+        },
+        {
+          "label": "Kalolo",
+          "value": 2
+        },
+        {
+          "label": "Kibaoni",
+          "value": 1
+        }
+      ]
+    },
+    "gaps": [],
+    "layers": [
+      "health",
+      "school",
+      "market",
+      "transport",
+      "water",
+      "office",
+      "light",
+      "justice",
+      "sport",
+      "worship",
+      "library"
+    ],
+    "maps": [
+      "roads",
+      "near-health",
+      "drains",
+      "buildings"
+    ],
+    "question": "What public services are in {area}?",
+    "icon": "M7 21L10 3M17 21L14 3M12 6v2M12 11v2M12 16v2"
+  },
+  {
+    "id": "climate",
+    "name": "Climate Risk Profile",
+    "short": "Climate",
+    "keywords": "climate waste rubbish garbage compost heat sea hot temperature erosion shoreline",
+    "headline": "The built-up side of the ward runs hotter than the leafy coast.",
+    "figures": [
+      {
+        "value": "About 2°C",
+        "label": "cooler where trees cover most of the ground, measured from space",
+        "source": "heat"
+      },
+      {
+        "value": "80%",
+        "label": "of municipal waste can be composted",
+        "source": "plan"
+      },
+      {
+        "value": "14 of 77",
+        "label": "waste collection points have bins, 2020",
+        "source": "un"
+      }
+    ],
+    "items": [
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "5% is hotter than average",
+        "detail": "About 5% of this zone is hotter than the ward average on clear mornings in the hot season.",
+        "source": "heat",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "50% is hotter than average",
+        "detail": "About 50% of this zone is hotter than the ward average on clear mornings in the hot season.",
+        "source": "heat",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "80% is hotter than average",
+        "detail": "About 80% of this zone is hotter than the ward average on clear mornings in the hot season.",
+        "source": "heat",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "40% is hotter than average",
+        "detail": "About 40% of this zone is hotter than the ward average on clear mornings in the hot season.",
+        "source": "heat",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "90% is hotter than average",
+        "detail": "About 90% of this zone is hotter than the ward average on clear mornings in the hot season.",
+        "source": "heat",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Waste collected",
+        "detail": "Mtaani had households with collected or designated waste disposal in 2020.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Waste burned or dumped",
+        "detail": "Most households surveyed outside Mtaani and southern Kisumu Ndogo burned or dumped their waste.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Waste burned or dumped",
+        "detail": "Most households surveyed outside Mtaani and southern Kisumu Ndogo burned or dumped their waste.",
+        "source": "un",
+        "topic": "services"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Low coast",
+        "detail": "About 11% of this zone lies less than 10 m above the sea.",
+        "source": "dem",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "No clear shoreline change",
+        "detail": "Satellite pictures from 2002 to 2025 show no shift large enough to measure. Small erosion could be missed, so check on the ground.",
+        "source": "coast",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "No clear shoreline change",
+        "detail": "Satellite pictures from 2002 to 2025 show no shift large enough to measure. Small erosion could be missed, so check on the ground.",
+        "source": "coast",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "7 ha mapped as flood-prone",
+        "detail": "Near Prison Road, far from the nearest surveyed drain.",
+        "source": "gmflood",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "9 ha mapped as flood-prone",
+        "detail": "The largest mapped flood area of the three surveyed zones.",
+        "source": "gmflood",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "3 ha mapped as flood-prone",
+        "detail": "In patches close to the storm drains.",
+        "source": "gmflood",
+        "topic": "land"
+      }
+    ],
+    "chart": {
+      "title": "Waste doubles in 15 years",
+      "unit": "Tonnes a year, Kilifi Municipality, projected",
+      "note": "",
+      "source": "plan",
+      "highlight": 3,
+      "rows": [
+        {
+          "label": "2019",
+          "value": 6238
+        },
+        {
+          "label": "2024",
+          "value": 7961
+        },
+        {
+          "label": "2029",
+          "value": 10161
+        },
+        {
+          "label": "2034",
+          "value": 12968
+        }
+      ]
+    },
+    "gaps": [
+      "Air temperature in each zone",
+      "Heat-related illness",
+      "Small-scale beach erosion"
+    ],
+    "layers": [],
+    "maps": [
+      "heat",
+      "trees",
+      "mapped",
+      "height"
+    ],
+    "question": "How hot does {area} get?",
+    "icon": "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"
+  },
+  {
+    "id": "proj",
+    "name": "Project & Budget Allocations",
+    "short": "Projects",
+    "keywords": "project budget money road drainage plan funding county built roads market stadium lights completed unfinished",
+    "headline": "The county list names about 116 projects. Most are finished and in use, but about 1 in 5 is not being used.",
+    "figures": [
+      {
+        "value": "116",
+        "label": "different projects, listed 180 times because some appear more than once, September 2025",
+        "source": "cgdata"
+      },
+      {
+        "value": "6 in 10",
+        "label": "are finished and in use (71 projects)",
+        "source": "cgdata",
+        "tens": 6,
+        "shape": "box"
+      },
+      {
+        "value": "2 in 10",
+        "label": "are not in use, finished or not (21 projects)",
+        "source": "cgdata",
+        "tens": 2,
+        "shape": "box"
+      }
+    ],
+    "items": [
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "Market opposite Mephi not finished",
+        "detail": "Phase one is in use but listed as incomplete and in very poor condition.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "Solar street lights, Mephi to Prison Road",
+        "detail": "The list says finished, in use and good. Residents at a public meeting said lights were put up but never connected.",
+        "source": "baraza",
+        "topic": "projects"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Charo wa Mae market works not finished",
+        "detail": "Drains, cabro and walkways are listed three times: very poor and not finished, fair, and excellent.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Stadium at Water Ground not finished",
+        "detail": "Listed as incomplete, not in use and in very poor condition. The fence around the ground is listed four times, from poor to excellent.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Kibaoni Social Hall built",
+        "detail": "Finished, in use and in excellent condition.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "New market stalls and toilets planned",
+        "detail": "Stalls in Kalolo and toilets at Charo wa Mae Market are on the World Bank supported list. Progress was not stated.",
+        "source": "kash",
+        "topic": "projects"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Maternity wing not finished",
+        "detail": "Phase two at Kiwandani Dispensary is incomplete, not in use and in very poor condition.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "3 km of Kiwandani roads",
+        "detail": "Listed three times: good, fair and poor. All three say the roads are in use.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "challenge",
+        "title": "Market at Prison, Kiwandani not finished",
+        "detail": "Incomplete, not in use and in very poor condition.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "mtaani",
+        "status": "challenge",
+        "title": "Four tall street lights not in use",
+        "detail": "Mulika mwizi lights around Ndodo, Mtaani, Mbuyuni and Mama Rebecca are finished but not in use. Two of the three entries say poor or very poor condition.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Equity Bank to Prison Gate road",
+        "detail": "Grading and murram are finished and in use, but the road is now in poor condition.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "sokoni",
+        "status": "challenge",
+        "title": "Hospital complex, phase two",
+        "detail": "Listed twice: once not finished, not in use and poor, once finished, in use and excellent.",
+        "source": "cgdata",
+        "topic": "projects"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Mazingira Park play area planned",
+        "detail": "A recreation space is on the World Bank supported list. Progress was not stated.",
+        "source": "kash",
+        "topic": "projects"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "Fire and rescue station",
+        "detail": "The municipality lists a fire station and rescue centre at the Jua Kali grounds in Kwa Mwango, under the World Bank funded urban programme.",
+        "source": "works",
+        "topic": "projects"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "15 km of roads designed",
+        "detail": "About 15 km of roads and paths with drains were designed for Kibaoni, Baya Magonzi and Kalolo together.",
+        "source": "rap",
+        "topic": "projects"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Land registration",
+        "detail": "KES 3 million is listed to register plots in the Kibaoni, Kalolo and Baya Magonzi scheme, and KES 3 million for Mabirikani.",
+        "source": "budget",
+        "topic": "projects"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "1.6 km of roads designed",
+        "detail": "Planned for Mtaani and Kisumu Ndogo together, with 86 street lights and shared toilet blocks.",
+        "source": "rap",
+        "topic": "projects"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Market upkeep",
+        "detail": "KES 13 million is listed for maintaining Mekatilili Market.",
+        "source": "budget",
+        "topic": "projects"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Container market parking",
+        "detail": "KES 6 million is listed for cabro paving at the Mtaani container market.",
+        "source": "budget",
+        "topic": "projects"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Land registration",
+        "detail": "KES 3 million is listed to register plots in the Mtaani and Kisumu Ndogo scheme.",
+        "source": "budget",
+        "topic": "projects"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Dispensary maternity wing",
+        "detail": "KES 5 million was set aside for phase two of a maternity wing at Kiwandani Dispensary.",
+        "source": "budget",
+        "topic": "services"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Hospital upgrade",
+        "detail": "KES 40 million is listed for upgrading Kilifi County Hospital.",
+        "source": "budget",
+        "topic": "projects"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Traffic changes proposed",
+        "detail": "The draft plan proposes bus stops, roundabouts and parking for Sokoni Ward.",
+        "source": "plan",
+        "topic": "projects"
+      }
+    ],
+    "chart": {
+      "title": "Are the projects finished and used?",
+      "unit": "Number of projects, out of 116",
+      "note": "“Results differ” means the list gives more than one answer",
+      "source": "cgdata",
+      "highlight": 0,
+      "rows": [
+        {
+          "label": "Finished, in use",
+          "value": 71
+        },
+        {
+          "label": "Not in use",
+          "value": 21
+        },
+        {
+          "label": "In use, not finished",
+          "value": 13
+        },
+        {
+          "label": "Results differ",
+          "value": 11
+        }
+      ]
+    },
+    "gaps": [
+      "Money spent to date",
+      "Cost of each project",
+      "When each project was built",
+      "What changed since September 2025"
+    ],
+    "layers": [],
+    "maps": [
+      "works",
+      "roads",
+      "growth"
+    ],
+    "question": "What has the county built in {area}?",
+    "icon": "M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5",
+    "chart2": {
+      "title": "Money the county planned for the ward",
+      "unit": "KES million, budget estimates 2025/26",
+      "note": "Five largest amounts found. Planned is not the same as spent",
+      "source": "budget",
+      "highlight": 0,
+      "rows": [
+        {
+          "label": "Office",
+          "value": 125
+        },
+        {
+          "label": "Hospital",
+          "value": 40
+        },
+        {
+          "label": "Medical",
+          "value": 23
+        },
+        {
+          "label": "Cabro road",
+          "value": 15
+        },
+        {
+          "label": "Market",
+          "value": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "people",
+    "name": "Population Demographic Matrix",
+    "short": "People",
+    "keywords": "population people youth voters households demographic growth new crowded children women age density how many live",
+    "headline": "About 40,000 people. More than half live in Kibaoni and Kiwandani, and about 4 in 10 are children.",
+    "figures": [
+      {
+        "value": "40,000",
+        "label": "people or so, estimate for 2020",
+        "source": "worldpop"
+      },
+      {
+        "value": "4 in 10",
+        "label": "are children under 15, estimate",
+        "source": "worldpop",
+        "tens": 4
+      },
+      {
+        "value": "7.5",
+        "label": "people in each home on average, in surveyed settlements, 2020",
+        "source": "un"
+      }
+    ],
+    "items": [
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "About 3,900 people",
+        "detail": "A computer estimate for 2020, made from the census and satellite pictures of buildings.",
+        "source": "worldpop",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "About 5,900 people",
+        "detail": "A computer estimate for 2020, made from the census and satellite pictures of buildings.",
+        "source": "worldpop",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "About 11,800 people",
+        "detail": "A computer estimate for 2020, made from the census and satellite pictures of buildings.",
+        "source": "worldpop",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "About 10,500 people",
+        "detail": "A computer estimate for 2020, made from the census and satellite pictures of buildings.",
+        "source": "worldpop",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "About 7,700 people",
+        "detail": "A computer estimate for 2020, made from the census and satellite pictures of buildings.",
+        "source": "worldpop",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "About 600 households",
+        "detail": "In the surveyed settlement of Mtaani.",
+        "source": "gis",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "About 1,600 households",
+        "detail": "Kibaoni 600, Kalolo 600 and Kisumu Ndogo 400.",
+        "source": "gis",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "About 850 households",
+        "detail": "In Baya Magonzi. The rest of the zone has not been counted.",
+        "source": "gis",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "challenge",
+        "title": "Very crowded",
+        "detail": "About 13 people live in each 900 square metres, among the highest in Kilifi town.",
+        "source": "un",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Over 6,000 people",
+        "detail": "The Governor said the disputed airstrip land is home to over 6,000 people.",
+        "source": "gov",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "About 900 buildings",
+        "detail": "Counted from satellite pictures by Google. This includes shops, stores and other buildings, not only homes.",
+        "source": "gob",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "About 1,500 buildings",
+        "detail": "Counted from satellite pictures by Google. This includes shops, stores and other buildings, not only homes.",
+        "source": "gob",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "About 3,600 buildings",
+        "detail": "Counted from satellite pictures by Google. This includes shops, stores and other buildings, not only homes.",
+        "source": "gob",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "About 3,900 buildings",
+        "detail": "Counted from satellite pictures by Google. This includes shops, stores and other buildings, not only homes.",
+        "source": "gob",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "About 2,500 buildings",
+        "detail": "Counted from satellite pictures by Google. This includes shops, stores and other buildings, not only homes.",
+        "source": "gob",
+        "topic": "land"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "16% of building area looks new",
+        "detail": "Compared with satellite pictures from 2016. The satellite can miss small extensions.",
+        "source": "growth",
+        "topic": "land"
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "6% of building area looks new",
+        "detail": "Compared with satellite pictures from 2016. The satellite can miss small extensions.",
+        "source": "growth",
+        "topic": "land"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "12% of building area looks new",
+        "detail": "Compared with satellite pictures from 2016. The satellite can miss small extensions.",
+        "source": "growth",
+        "topic": "land"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "24% of building area looks new",
+        "detail": "Compared with satellite pictures from 2016. The satellite can miss small extensions.",
+        "source": "growth",
+        "topic": "land"
+      },
+      {
+        "zone": "kwa-mwango",
+        "status": "info",
+        "title": "15% of building area looks new",
+        "detail": "Compared with satellite pictures from 2016. The satellite can miss small extensions.",
+        "source": "growth",
+        "topic": "land"
+      }
+    ],
+    "chart": {
+      "title": "How old are people here?",
+      "unit": "Out of every 100 people, estimate for 2020",
+      "note": null,
+      "source": "worldpop",
+      "highlight": 0,
+      "rows": [
+        {
+          "label": "Under 15",
+          "value": 44
+        },
+        {
+          "label": "15 to 24",
+          "value": 19
+        },
+        {
+          "label": "25 to 64",
+          "value": 34
+        },
+        {
+          "label": "65 and over",
+          "value": 3
+        }
+      ]
+    },
+    "gaps": [
+      "People counted by zone",
+      "People living with disabilities",
+      "Income and work"
+    ],
+    "layers": [],
+    "maps": [
+      "people",
+      "density",
+      "near-health",
+      "growth"
+    ],
+    "question": "Who lives in {area}, and where?",
+    "icon": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3.500 2.800 3.500 6",
+    "chart2": {
+      "title": "Households by settlement",
+      "unit": "Rounded counts, 2025",
+      "note": null,
+      "source": "gis",
+      "highlight": 0,
+      "rows": [
+        {
+          "label": "Baya Magonzi",
+          "value": 850
+        },
+        {
+          "label": "Kibaoni",
+          "value": 600
+        },
+        {
+          "label": "Kalolo",
+          "value": 600
+        },
+        {
+          "label": "Mtaani",
+          "value": 600
+        },
+        {
+          "label": "Kisumu Ndogo",
+          "value": 400
+        }
+      ]
+    }
+  },
+  {
+    "id": "voice",
+    "name": "Community Engagement Tracker",
+    "short": "Community",
+    "keywords": "community meeting baraza participation engagement forum library",
+    "headline": "Residents have been asked, but many said they did not know about projects in their own area.",
+    "figures": [
+      {
+        "value": "25+",
+        "label": "community organisations in Kilifi town, 2020",
+        "source": "un"
+      },
+      {
+        "value": "21 Aug 2024",
+        "label": "county budget forum held for Sokoni Ward",
+        "source": "forum"
+      },
+      {
+        "value": "Many",
+        "label": "projects could not be traced by residents at a public meeting, date not given",
+        "source": "baraza"
+      }
+    ],
+    "items": [
+      {
+        "zone": "kwa-mwango",
+        "status": "challenge",
+        "title": "Mephi Junction to Marembo road",
+        "detail": "Residents reported the road as unfinished, with gravel laid only in parts.",
+        "source": "baraza",
+        "topic": "community"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Market upgrades requested",
+        "detail": "Upgrades to Charo wa Mae and Kibaoni markets, and nursery classrooms at Kibaoni Primary, were discussed.",
+        "source": "baraza",
+        "topic": "community"
+      },
+      {
+        "zone": "kibaoni",
+        "status": "info",
+        "title": "Social hall",
+        "detail": "Kibaoni Community Social Hall is a public meeting place.",
+        "source": "plan",
+        "topic": "community"
+      },
+      {
+        "zone": "kiwandani",
+        "status": "info",
+        "title": "Leaders met residents",
+        "detail": "County leaders met residents about the airstrip land in March 2026.",
+        "source": "gov",
+        "topic": "community"
+      },
+      {
+        "zone": "sokoni",
+        "status": "info",
+        "title": "Library and churches",
+        "detail": "The public library and two churches are mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      },
+      {
+        "zone": "mtaani",
+        "status": "info",
+        "title": "Stadium and mosque",
+        "detail": "Karisa Maitha Stadium and Kilifi Mosque are mapped in this zone.",
+        "source": "osm",
+        "topic": null
+      }
+    ],
+    "chart": null,
+    "gaps": [
+      "Issues raised by zone",
+      "Issues resolved",
+      "Meeting attendance",
+      "Response times"
+    ],
+    "layers": [
+      "worship",
+      "library",
+      "sport",
+      "office"
+    ],
+    "maps": [
+      "buildings"
+    ],
+    "question": "Are people in {area} being heard?",
+    "icon": "M4 5h16v11H10l-5 4v-4H4z"
+  }
+]

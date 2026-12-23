@@ -1,0 +1,126 @@
+{
+  "order": {
+    "name": "Ward boundaries order, 2012",
+    "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/LegalNotices/14-NationalAssemblyConstituenciesandCountyAssemblyWardsOrders2012.pdf"
+  },
+  "voters": {
+    "name": "IEBC voter register, 2022",
+    "url": "https://businessradar.co.ke/full-list-of-all-wards-in-kilifi-county-everything-you-need-to-know/"
+  },
+  "plan": {
+    "name": "Municipality draft plan, 2024",
+    "url": "https://kilifimunicipality.go.ke/wp-content/uploads/2024/12/KILIFI-ISUDP-DRAFT-PROPOSAL-REPORT_-2024-MARCH-Rev.pdf"
+  },
+  "un": {
+    "name": "UN-Habitat survey, 2020",
+    "url": "https://unhabitat.org/sites/default/files/2021/08/the_case_of_kilifi_opt.pdf"
+  },
+  "gov": {
+    "name": "Governor’s statement, March 2026",
+    "url": "https://x.com/GideonMungaroM/status/2034702181190832171"
+  },
+  "forum": {
+    "name": "County participation report, 2024",
+    "url": "https://kilifi.go.ke/Final%205%20-%20PUBLIC%20PARTICIPATION%20REPORT%20ADP%202025-2026.pdf"
+  },
+  "osm": {
+    "name": "OpenStreetMap, 2026",
+    "url": "https://www.openstreetmap.org/#map=15/-3.6219/39.8599"
+  },
+  "notice": {
+    "name": "Upgrade tender notice, 2023",
+    "url": "https://invest.kilifi.go.ke/wp-content/uploads/2024/01/Specific-Procurement-Notice-KILIFI-with-WB-Comments-4.pdf"
+  },
+  "rap": {
+    "name": "Upgrade resettlement plan, 2023",
+    "url": "https://www.kisip.go.ke/sites/default/files/2024-02/RAP%20Report%20For%20Kilifi%20.pdf"
+  },
+  "kbc": {
+    "name": "KBC, November 2024",
+    "url": "https://www.kbc.co.ke/kilifis-informal-settlements-to-receive-ksh-1-2b-upgrade/"
+  },
+  "works": {
+    "name": "Municipality projects page",
+    "url": "https://kilifimunicipality.go.ke/kilifi-municipality-projects/"
+  },
+  "letter": {
+    "name": "Municipality newsletter, June 2024",
+    "url": "https://kilifimunicipality.go.ke/wp-content/uploads/2024/11/MUNICIPALITY-OF-KILIFI-NEWSLETTER-4TH-EDITION-1.pdf"
+  },
+  "budget": {
+    "name": "County budget estimates, 2025/26",
+    "url": "https://kilifiassembly.go.ke/images/KCPBB_FY_2025-2026.pdf"
+  },
+  "polls": {
+    "name": "IEBC polling stations, 2021",
+    "url": "https://www.iebc.or.ke/uploads/resources/bM6kvaJwUH.pdf"
+  },
+  "guide": {
+    "name": "Kilifi town guide, October 2026",
+    "url": "https://streamlinefeed.co.ke/news/living-in-kilifi-town-highway-water-housing-costs"
+  },
+  "gis": {
+    "name": "GeoModel settlement survey map, October 2025",
+    "url": "https://geoportal.geomodelconsultant.co.ke/maps/kilifi-county-cdpkash"
+  },
+  "dem": {
+    "name": "Copernicus land height, 30 m",
+    "url": "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30"
+  },
+  "risk": {
+    "name": "Our estimate in Google Earth Engine, December 2026",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30_2024_1"
+  },
+  "chirps": {
+    "name": "CHIRPS satellite rainfall, 2001 to 2025",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY"
+  },
+  "gob": {
+    "name": "Google Open Buildings, 2023",
+    "url": "https://sites.research.google/open-buildings/"
+  },
+  "heat": {
+    "name": "Landsat heat pictures, December to March, 2021 to 2025",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_TOA"
+  },
+  "trees": {
+    "name": "ESA WorldCover land cover, 2021",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200"
+  },
+  "growth": {
+    "name": "Google Open Buildings over time, 2016 to 2023",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+  },
+  "coast": {
+    "name": "Landsat and Sentinel-2 shoreline check, 2002 to 2025",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/landsat"
+  },
+  "gmflood": {
+    "name": "GeoModel flood-prone areas, published October 2025",
+    "url": "https://geoportal.geomodelconsultant.co.ke/datasets/flood-prone-areas-kilifi-informal-settlements"
+  },
+  "gmdrain": {
+    "name": "GeoModel storm drains, surveyed September 2022",
+    "url": "https://geoportal.geomodelconsultant.co.ke/datasets/storm-water-drainage-facilities-kilifi-informal-settlements"
+  },
+  "gmhealth": {
+    "name": "GeoModel health facilities, surveyed September 2022",
+    "url": "https://geoportal.geomodelconsultant.co.ke/datasets/health-facilities-kilifi-informal-settlements"
+  },
+  "cgdata": {
+    "name": "Kilifi Citizen Data projects list, September 2025 (CC BY-SA 4.0)",
+    "url": "https://kilifi.cgdata.ke/projects?sub_county=KILIFI+NORTH&ward=SOKONI"
+  },
+  "baraza": {
+    "name": "Kilifi Citizen Data, Sokoni residents’ meeting notes",
+    "url": "https://kilifi.cgdata.ke/community-engagement"
+  },
+  "kash": {
+    "name": "KASH, April 2026",
+    "url": "https://www.kash.or.ke/kash-engages-with-kilifi-county-leadership-and-world-bank-on-kisip-ii-cdp-projects/"
+  },
+  "worldpop": {
+    "name": "WorldPop population model, 2020",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop_age_sex_cons_unadj"
+  }
+}

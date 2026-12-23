@@ -1,0 +1,92 @@
+{
+  "image": "assets/basemap.webp",
+  "width": 2700,
+  "height": 1840,
+  "northWest": [
+    39.829001,
+    -3.60429
+  ],
+  "southEast": [
+    39.886937,
+    -3.643694
+  ],
+  "home": [
+    39.859471,
+    -3.622921
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "labels": [
+    {
+      "name": "Pwani University",
+      "at": [
+        39.844022,
+        -3.618253
+      ],
+      "rotate": 0,
+      "hideOnPhone": true
+    },
+    {
+      "name": "Kilifi Creek",
+      "at": [
+        39.853034,
+        -3.637162
+      ],
+      "rotate": 0,
+      "hideOnPhone": false
+    },
+    {
+      "name": "Indian Ocean",
+      "at": [
+        39.877496,
+        -3.632772
+      ],
+      "rotate": 0,
+      "hideOnPhone": true
+    },
+    {
+      "name": "Malindi Road",
+      "at": [
+        39.84797,
+        -3.622879
+      ],
+      "rotate": -62,
+      "hideOnPhone": false
+    },
+    {
+      "name": "Prison Road",
+      "at": [
+        39.861531,
+        -3.623478
+      ],
+      "rotate": 26,
+      "hideOnPhone": false
+    },
+    {
+      "name": "Bofa Road",
+      "at": [
+        39.868011,
+        -3.630973
+      ],
+      "rotate": -38,
+      "hideOnPhone": false
+    },
+    {
+      "name": "Bofa Village Road",
+      "at": [
+        39.869127,
+        -3.616283
+      ],
+      "rotate": 19,
+      "hideOnPhone": true
+    },
+    {
+      "name": "Kilifi Bridge",
+      "at": [
+        39.847627,
+        -3.636413
+      ],
+      "rotate": 74,
+      "hideOnPhone": true
+    }
+  ]
+}
