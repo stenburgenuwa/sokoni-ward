@@ -5,7 +5,15 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const NONE = 'No data yet';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const [themes, sources, messages, geo, mapInfo, spots, profiles, pictures, works] = await Promise.all(['themes.json', 'sources.json', 'messages.json', 'zones.geojson', 'map.json', 'places.json', 'profiles.json', 'layers.json', 'projects.json'].map(load));
+const [themes, sources, messages, geo, mapInfo, spots, profiles, pictures, works] = await Promise.all(['themes.json', 'sources.json', 'messages.json', 'zones.geojson', 'map.json', 'places.json', 'profiles.json', 'layers.json', 'projects.json'].map(load)).catch((error) => {
+  /* Without its data the page cannot be drawn, so say so and offer another try */
+  $('app').classList.add('failed'); $('lead').setAttribute('role', 'alert');
+  $('question').textContent = 'The dashboard could not load';
+  $('headline').textContent = 'Some information did not arrive. Check your internet connection, then try again.';
+  $('lead').insertAdjacentHTML('beforeend', '<button type="button" id="retry" class="full">Try again</button>');
+  $('retry').onclick = () => location.reload();
+  throw error;
+});
 const ward = geo.features.find((f) => f.properties.id === 'ward');
 const zones = geo.features.filter((f) => f !== ward).map((f) => ({ ...f.properties, ring: f.geometry.coordinates[0] }));
 const category = Object.fromEntries(spots.categories.map((c) => [c.id, c]));
@@ -32,6 +40,18 @@ const NAMES = /^(Mephi|Equity|Charo)\b/;
 const itemsIn = (t, zone) => t.items.filter((i) => i.zone === zone);
 const link = (id) => `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].name)}</a>`;
 const replay = (el) => { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); };
+
+/* Redrawing replaces buttons. Put keyboard focus back on the same button, or on the nearest thing that makes sense */
+const focusFirst = (list) => list.some((el) => { el?.focus({ preventScroll: true }); return !!el && document.activeElement === el; });
+const fallback = () => [$('question'), $('tabs').querySelector('[aria-pressed=true]')];
+function keepFocus(redraw, leaving) {
+  const was = document.activeElement, box = was?.closest('#pictures, #details, #layers, #points'), keys = Object.entries(was?.dataset ?? {});
+  redraw();
+  if (!box || was.isConnected) return;
+  const same = keys.length ? [...box.querySelectorAll('button')].find((b) => keys.every(([k, v]) => b.dataset[k] === v)) : null;
+  focusFirst([same, box.querySelector('.back'), leaving && box.querySelector(`[data-go-zone="${leaving}"]`), ...fallback()]);
+}
+$('question').tabIndex = -1;
 
 const icon = (path, size) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 const withUnit = (v, unit) => v === null ? 'Not surveyed' : `${v.toLocaleString('en-KE')}${unit === '%' ? '%' : unit ? ` ${unit}` : ''}`;
@@ -138,7 +158,9 @@ function lead(t, p) {
   if (p.compare) return { headline: `${sentence(p, z)}.`, figures: p.values[z.id] === null ? [] : [{ value: amount(p, z.id), label: `in ${z.name}, ${rank(p, z)}`, source: p.source }, { value: withUnit(p.ward, p.unit), label: p.wardLabel ?? 'for the whole ward', source: p.source }] };
   return { headline: first ? `${z.name}: ${NAMES.test(first.title) ? first.title : first.title.charAt(0).toLowerCase() + first.title.slice(1)}` : `Nothing has been published on this topic for ${z.name} yet`, figures: [] };
 }
-function draw() {
+let drawnZone = null;
+function draw() { keepFocus(drawAll, drawnZone); drawnZone = state.zone; }
+function drawAll() {
   const t = theme(), pro = profile(), p = picture(), top = lead(t, p), z = zoneById[state.zone];
   for (const id of ['areas', 'phone-areas']) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.area === (state.zone ?? '')));
   
@@ -152,7 +174,7 @@ function draw() {
   $('map').classList.toggle('dotted', !!p.dots || t.layers.length > 0); $('app').classList.toggle('many', t.maps.length > 1); $('shows').hidden = t.maps.length < 2;
   $('pictures').innerHTML = t.maps.map((id) => `<button type="button" data-map="${id}" aria-pressed="${state.map === id}">${esc(pictureById[id].name)}</button>`).join('');
   const used = [...new Set([p.source, ...top.figures.map((f) => f.source), ...(pro ? profiles.glance.map((id) => pictureById[id].source) : []), ...(!z ? [t.chart, t.chart2].filter(Boolean).map((c) => c.source) : []), ...(t.layers.length || pro ? [spots.source, ...spots.places.filter((s) => s.source && (!z || s.zone === z.id) && (pro || t.layers.includes(s.category))).map((s) => s.source)] : [])])];
-  $('sources').innerHTML = `Sources: ${used.map(link).join(' ')} Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a> Zone lines are provisional.`;
+  $('sources').innerHTML = `Sources: ${used.map(link).join(' ')}`;
   $('phone-sources').innerHTML = `<p>Where this information comes from</p>${used.map(link).join('')}<p>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a>. Zone lines are provisional.</p>`;
   for (const one of zones) document.querySelector(`.label[data-zone="${one.id}"] small`).textContent = p.compare ? amount(p, one.id) : '';
   /* A chosen zone is shown alone: everything outside its line is covered */
@@ -169,7 +191,8 @@ function draw() {
 /* A circle on the map. Its label opens below when it sits near the top edge, or on phones in the upper part of the screen */
 const opensBelow = (p) => { const y = frac(p.at)[1]; return phone.matches && state.spot ? 0.5 * $('map').clientHeight + (y - state.view.y) * state.view.k * $('layer').offsetHeight < 0.55 * $('map').clientHeight : y < 0.3; };
 const pin = (p, id, kind, color, sign) => `<button type="button" class="pin spot ${kind}${opensBelow(p) ? ' under' : ''}" data-spot="${esc(id)}" aria-label="${esc(p.note ? `${p.name}. ${p.note}` : p.name)}" aria-pressed="${state.spot === id}" style="${at(p.at)};background:${color}">${sign}<span>${esc(p.name)}${p.note ? `<small>${esc(p.note)}</small>` : ''}</span></button>`;
-function drawSpots() {
+function drawSpots() { keepFocus(drawPins); }
+function drawPins() {
   $('map').classList.toggle('spotted', !!state.spot);
   const t = theme(), here = (p) => !state.zone || p.zone === state.zone, count = (c) => spots.places.filter((p) => p.category === c && here(p)).length;
   const dots = picture().dots, seen = works.points.filter((p) => here(p));
@@ -219,11 +242,14 @@ function glance(z) {
     return `<div class="compare"><span>${esc(p.title)}</span><b>${amount(p, z.id)}</b><div class="track">${p.values[z.id] === null ? '' : `<i style="width:${pc(p.values[z.id])}"></i><u style="left:${pc(p.ward)}"></u>`}</div><small>${p.wardLabel ? 'Surveyed' : 'Ward'} ${withUnit(p.ward, p.unit)}</small></div>`;
   }).join('')}`;
 }
+/* "!" for a problem, "i" for information, with the same words for screen readers */
+const STATUS = { challenge: 'Problem reported', info: 'Information' };
+const dot = (status) => `<i class="dot ${status ?? 'none'}">${STATUS[status] ? `<span class="sr">${STATUS[status]}: </span>` : ''}</i>`;
 const signs = '<p class="signs"><span><i class="dot challenge"></i>Problem reported</span><span><i class="dot info"></i>Information</span></p>';
 function wardView(t, p) {
   const rows = zones.map((z) => {
     const list = itemsIn(t, z.id), first = list[0];
-    return `<button type="button" class="row" data-go-zone="${z.id}"><i class="dot ${first?.status ?? 'none'}"></i><b>${esc(z.name)}</b><span class="${first ? '' : 'muted'}">${esc(first?.title ?? NONE)}${list.length > 1 ? ` +${list.length - 1}` : ''}</span></button>`;
+    return `<button type="button" class="row" data-go-zone="${z.id}">${dot(first?.status)}<b>${esc(z.name)}</b><span class="${first ? '' : 'muted'}">${esc(first?.title ?? NONE)}${list.length > 1 ? ` +${list.length - 1}` : ''}</span></button>`;
   }).join('');
   return `${p.compare ? metric(p) : `<div class="card"><h2>What we know by area</h2>${signs}${rows}</div>`}${p.dots ? projectList() : ''}${[t.chart, t.chart2].filter(Boolean).map(chart).join('')}${t.gaps.length ? gaps(t.gaps) : ''}`;
 }
@@ -232,7 +258,7 @@ function chart(c) {
   return `<div class="card"><h2>${esc(c.title)}</h2><p class="unit">${esc(c.unit)}${c.note ? `. ${esc(c.note)}` : ''}</p>${c.rows.map((r, i) => `<div class="bar${i === c.highlight ? ' on' : ''}"><span>${esc(r.label)}</span><div class="track"><i style="width:${(r.value / max) * 100}%"></i></div><em>${r.value.toLocaleString('en-KE')}</em></div>`).join('')}</div>`;
 }
 const gaps = (list) => `<div class="card gaps"><h2>What we still do not know</h2><ul>${list.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>`;
-const fact = (i) => `<div class="fact"><i class="dot ${i.status}"></i><div><h3>${esc(i.title)}</h3><p>${esc(i.detail)}${i.source === 'un' ? ' (Surveyed settlement only.)' : ''} ${link(i.source)}</p></div></div>`;
+const fact = (i) => `<div class="fact">${dot(i.status)}<div><h3>${esc(i.title)}</h3><p>${esc(i.detail)}${i.source === 'un' ? ' (Surveyed settlement only.)' : ''} ${link(i.source)}</p></div></div>`;
 function profileView(pro, z) {
   const here = spots.places.filter((p) => p.zone === z.id), seen = new Set();
   const places = spots.categories.map((c) => [c, here.filter((p) => p.category === c.id)]).filter(([, l]) => l.length)
@@ -275,11 +301,19 @@ $('themes').innerHTML = themes.map((t) => `<button type="button" class="topic" d
 $('themes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go({ theme: b.dataset.theme }); });
 
 /* Phone: side menu, tabs and panel size */
-function setMenu(on) { $('app').classList.toggle('menu-open', on); $('menu').setAttribute('aria-expanded', on); }
+/* While the menu is open, nothing behind it can be reached. Focus moves in, and back to the menu button on closing */
+function setMenu(on) {
+  if (on === $('app').classList.contains('menu-open')) return;
+  const inMenu = $('drawer').contains(document.activeElement);
+  $('app').classList.toggle('menu-open', on); $('menu').setAttribute('aria-expanded', on);
+  document.querySelectorAll('.top, .main, .messages').forEach((el) => { el.inert = on; });
+  if (on) $('menu-close').focus({ preventScroll: true }); else if (inMenu || document.activeElement === document.body) $('menu').focus({ preventScroll: true });
+}
+phone.addEventListener('change', () => setMenu(false));
 function setTab(name) { for (const n of ['summary', 'details', 'sources']) $('app').classList.toggle(`tab-${n}`, n === name); $('tabs').querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name)); $('sheet').scrollTop = 0; }
 function setBig(on) { $('app').classList.toggle('big', on); $('grow').setAttribute('aria-expanded', on); $('grow').setAttribute('aria-label', on ? 'Show more map' : 'Show more text'); }
-$('menu').onclick = $('where').onclick = () => { setMenu(true); $('menu-close').focus(); };
-$('menu-close').onclick = $('scrim').onclick = () => { setMenu(false); $('menu').focus(); };
+$('menu').onclick = $('where').onclick = () => setMenu(true);
+$('menu-close').onclick = $('scrim').onclick = () => setMenu(false);
 $('grow').onclick = () => setBig(!$('app').classList.contains('big'));
 $('tabs').addEventListener('click', (e) => { const tab = e.target.closest('[data-tab]')?.dataset.tab; if (tab) setTab(tab); });
 $('find').onclick = () => { if ($('app').classList.toggle('finding')) $('search').focus(); else closeSearch(); };
@@ -299,7 +333,7 @@ function search() {
   $('results').hidden = !q;
   $('results').innerHTML = found.map((r, n) => `<button type="button" data-n="${n}"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></button>`).join('') || '<p>Nothing found. Try “water” or “Kibaoni”.</p>';
 }
-const open = (r) => { closeSearch(); if (r.spot) showSpot(r.spot); else if (r.to) go(r.to); else { go({ theme: 'proj', zone: null, map: 'works' }); if (r.off) setTab('details'); else isolate(r.project, 2.6); } };
+const open = (r) => { closeSearch(); if (r.spot) showSpot(r.spot); else if (r.to) go(r.to); else { go({ theme: 'proj', zone: null, map: 'works' }); if (r.off) setTab('details'); else isolate(r.project, 2.6); } if (!document.activeElement?.offsetParent) focusFirst(fallback()); };
 const closeSearch = () => { $('search').value = ''; search(); };
 $('search').addEventListener('input', search);
 $('search').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); if (e.key === 'Enter' && found[0]) open(found[0]); });
@@ -332,5 +366,7 @@ startTimer();
 
 const [startTheme, startZone] = location.hash.slice(1).split('/');
 buildMap();
+/* The map licence and the zone note must always be on screen */
+$('credit').innerHTML = `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a> <span>Zone lines are provisional</span>`;
 go({ theme: themes.some((t) => t.id === startTheme) ? startTheme : themes[0].id, zone: zoneById[startZone] ? startZone : null });
 showMessage(); setPaused(state.paused);
