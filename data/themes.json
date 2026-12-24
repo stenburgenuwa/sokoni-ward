@@ -1,20 +1,20 @@
 [
   {
     "id": "home",
-    "name": "Overview / Home map",
+    "name": "Overview",
     "short": "Overview",
     "keywords": "home map ward area",
-    "headline": "Sokoni drives Kilifi’s economy, but basic services have not kept up.",
+    "headline": "About 40,000 people live here. Water is short, and there are no sewers.",
     "figures": [
       {
-        "value": "35,027",
-        "label": "residents when ward limits were set, 2012",
-        "source": "order"
+        "value": "40,000",
+        "label": "people or so, estimate for 2020",
+        "source": "worldpop"
       },
       {
-        "value": "23,955",
-        "label": "registered voters, 2022",
-        "source": "voters"
+        "value": "4 days",
+        "label": "of water a week on average in surveyed settlements, 2020",
+        "source": "un"
       },
       {
         "value": "No sewers",
@@ -102,10 +102,10 @@
   },
   {
     "id": "econ",
-    "name": "Financial & Economic Activity",
-    "short": "Economy",
-    "keywords": "money jobs business market income bank land price",
-    "headline": "Banks and markets cluster in a few town streets, while jobs and incomes go unmeasured.",
+    "name": "Shops and jobs",
+    "short": "Shops",
+    "keywords": "money jobs business market income bank land price soko duka benki kazi biashara rent plot kodi",
+    "headline": "Most banks and markets sit in a few town streets. We found no figures on jobs or incomes.",
     "figures": [
       {
         "value": "KES 1 million",
@@ -119,7 +119,7 @@
       },
       {
         "value": "Leasehold",
-        "label": "is the main form of land holding in the town centre",
+        "label": "Most town-centre land is held on a lease, for a set number of years",
         "source": "plan"
       }
     ],
@@ -177,14 +177,14 @@
   },
   {
     "id": "flood",
-    "name": "Elevation & Flood Mapping",
+    "name": "Floods",
     "short": "Floods",
-    "keywords": "flood floods rain drainage height elevation water risk hollow rainfall drains survey geomodel",
-    "headline": "Surveyors mapped flood areas in three zones, and Kwa Mwango’s are far from any mapped drain.",
+    "keywords": "flood floods rain drainage height elevation water risk hollow rainfall drains survey geomodel mafuriko mvua mtaro",
+    "headline": "Flood areas are mapped in three zones. Most of the other two was not surveyed.",
     "figures": [
       {
         "value": "20 ha",
-        "label": "mapped as flood-prone across the ward, in 19 patches",
+        "label": "likely to flood, in 19 mapped patches. About 28 football pitches",
         "source": "gmflood"
       },
       {
@@ -367,10 +367,10 @@
   },
   {
     "id": "safe",
-    "name": "Security & Poverty Matrix",
-    "short": "Safety",
-    "keywords": "security safety crime poverty police fire informal settlement eviction land",
-    "headline": "About half the town or more lives in informal settlements, often with uncertain land rights.",
+    "name": "Homes, land and safety",
+    "short": "Homes",
+    "keywords": "security safety crime poverty police fire informal settlement eviction land usalama polisi ardhi nyumba taa lights",
+    "headline": "More than half of Kilifi town lives in informal settlements, often with uncertain land rights.",
     "figures": [
       {
         "value": "Over 50%",
@@ -481,10 +481,10 @@
   },
   {
     "id": "green",
-    "name": "Urban Development & Green Space",
-    "short": "Green space",
-    "keywords": "urban park open space trees housing growth tree shade",
-    "headline": "Trees line the coast, while Kibaoni and Kwa Mwango have little shade.",
+    "name": "Trees and shade",
+    "short": "Trees",
+    "keywords": "urban park open space trees housing growth tree shade miti",
+    "headline": "Trees line the coast. Kibaoni and Kwa Mwango have little shade.",
     "figures": [
       {
         "value": "About 40%",
@@ -587,10 +587,10 @@
   },
   {
     "id": "infra",
-    "name": "Basic Infrastructure",
+    "name": "Water, roads and services",
     "short": "Services",
-    "keywords": "water toilet sewer road health clinic hospital school sanitation services transport storm drains market police court tarmac murram mosque church stage",
-    "headline": "Water is short across the town, and public water points are unevenly spread.",
+    "keywords": "water toilet sewer road health clinic hospital school sanitation services transport storm drains market police court tarmac murram mosque church stage maji choo barabara mtaro shule hospitali zahanati soko taa lights umeme polisi",
+    "headline": "Water is short across the town. Some settlements have far fewer water points than others.",
     "figures": [
       {
         "value": "4 days",
@@ -896,10 +896,10 @@
   },
   {
     "id": "climate",
-    "name": "Climate Risk Profile",
-    "short": "Climate",
-    "keywords": "climate waste rubbish garbage compost heat sea hot temperature erosion shoreline",
-    "headline": "The built-up side of the ward runs hotter than the leafy coast.",
+    "name": "Heat and waste",
+    "short": "Heat",
+    "keywords": "climate waste rubbish garbage compost heat sea hot temperature erosion shoreline joto taka",
+    "headline": "The built-up side of the ward is hotter than the leafy coast.",
     "figures": [
       {
         "value": "About 2°C",
@@ -1073,10 +1073,10 @@
   },
   {
     "id": "proj",
-    "name": "Project & Budget Allocations",
+    "name": "County projects",
     "short": "Projects",
-    "keywords": "project budget money road drainage plan funding county built roads market stadium lights completed unfinished",
-    "headline": "The county list names about 116 projects. Most are finished and in use, but about 1 in 5 is not being used.",
+    "keywords": "project budget money road drainage plan funding county built roads market stadium lights completed unfinished mradi miradi barabara taa",
+    "headline": "The county list names about 116 projects. Most are finished and in use. About 1 in 5 is not in use.",
     "figures": [
       {
         "value": "116",
@@ -1355,10 +1355,10 @@
   },
   {
     "id": "people",
-    "name": "Population Demographic Matrix",
+    "name": "People",
     "short": "People",
-    "keywords": "population people youth voters households demographic growth new crowded children women age density how many live",
-    "headline": "About 40,000 people. More than half live in Kibaoni and Kiwandani, and about 4 in 10 are children.",
+    "keywords": "population people youth voters households demographic growth new crowded children women age density how many live watu watoto vijana",
+    "headline": "About 40,000 people live here. More than half live in Kibaoni and Kiwandani.",
     "figures": [
       {
         "value": "40,000",
@@ -1542,7 +1542,7 @@
     "chart": {
       "title": "How old are people here?",
       "unit": "Out of every 100 people, estimate for 2020",
-      "note": null,
+      "note": "The 2012 ward order gives 35,027 residents. The 40,000 is a newer computer estimate, not a count.",
       "source": "worldpop",
       "highlight": 0,
       "rows": [
@@ -1562,7 +1562,8 @@
           "label": "65 and over",
           "value": 3
         }
-      ]
+      ],
+      "noteSource": "order"
     },
     "gaps": [
       "People counted by zone",
@@ -1610,10 +1611,10 @@
   },
   {
     "id": "voice",
-    "name": "Community Engagement Tracker",
-    "short": "Community",
-    "keywords": "community meeting baraza participation engagement forum library",
-    "headline": "Residents have been asked, but many said they did not know about projects in their own area.",
+    "name": "Having a say",
+    "short": "Your say",
+    "keywords": "community meeting baraza participation engagement forum library mkutano",
+    "headline": "Residents were asked for their views. Many still did not know about projects in their own area.",
     "figures": [
       {
         "value": "25+",
@@ -1622,7 +1623,7 @@
       },
       {
         "value": "21 Aug 2024",
-        "label": "county budget forum held for Sokoni Ward",
+        "label": "county development plan meeting listed for Sokoni Ward",
         "source": "forum"
       },
       {

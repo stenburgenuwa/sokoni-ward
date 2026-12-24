@@ -1,7 +1,7 @@
 [
   {
     "tag": "Growing",
-    "text": "Sokoni Ward has about 12,400 buildings, and about 15% of the building area looks new since 2016.",
+    "text": "Sokoni Ward has about 12,400 buildings. About 15% of the building area looks new since 2016.",
     "theme": "home",
     "map": "growth",
     "zone": null
@@ -14,7 +14,7 @@
     "zone": null
   },
   {
-    "tag": "Hot",
+    "tag": "Heat",
     "text": "Built-up areas run hotter than the coast. Kwa Mwango and Kibaoni are the hottest.",
     "theme": "climate",
     "map": "heat",
@@ -38,12 +38,12 @@
     "tag": "Water",
     "text": "Kibaoni settlement has one mapped public water point for about 600 households.",
     "theme": "infra",
-    "map": "roads",
+    "map": "buildings",
     "zone": "kibaoni"
   },
   {
     "tag": "Land",
-    "text": "Kiwandani airstrip residents were told in March 2026 that no one will be evicted.",
+    "text": "The Governor said in March 2026: no evictions from the Kiwandani airstrip land.",
     "theme": "safe",
     "map": "crowd",
     "zone": "kiwandani"
@@ -61,5 +61,21 @@
     "theme": "home",
     "map": "buildings",
     "zone": null
+  },
+  {
+    "tag": "Shops",
+    "text": "Most mapped banks stand within a few hundred metres of each other.",
+    "theme": "econ",
+    "map": "buildings",
+    "zone": null,
+    "topicOnly": true
+  },
+  {
+    "tag": "Your say",
+    "text": "At a public meeting, residents could not trace many county projects.",
+    "theme": "voice",
+    "map": "buildings",
+    "zone": null,
+    "topicOnly": true
   }
 ]

@@ -2,22 +2,26 @@
 const load = (f) => fetch(`data/${f}`).then((r) => { if (!r.ok) throw new Error(`Could not load data/${f}`); return r.json(); });
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NONE = 'No data yet';
+const NONE = 'No data yet', NOT_ARRIVED = 'Some information did not arrive. Check your internet connection, then try again.';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const [themes, sources, messages, geo, mapInfo, spots, profiles, pictures, works] = await Promise.all(['themes.json', 'sources.json', 'messages.json', 'zones.geojson', 'map.json', 'places.json', 'profiles.json', 'layers.json', 'projects.json'].map(load)).catch((error) => {
+const [themes, sources, allMessages, geo, mapInfo, spots, profiles, pictures, works] = await Promise.all(['themes.json', 'sources.json', 'messages.json', 'zones.geojson', 'map.json', 'places.json', 'profiles.json', 'layers.json', 'projects.json'].map(load)).catch((error) => {
   /* Without its data the page cannot be drawn, so say so and offer another try */
   $('app').classList.add('failed'); $('lead').setAttribute('role', 'alert');
   $('question').textContent = 'The dashboard could not load';
-  $('headline').textContent = 'Some information did not arrive. Check your internet connection, then try again.';
+  $('headline').textContent = NOT_ARRIVED;
   $('lead').insertAdjacentHTML('beforeend', '<button type="button" id="retry" class="full">Try again</button>');
   $('retry').onclick = () => location.reload();
   throw error;
 });
+/* The story has nine steps. Two more messages belong to one topic each and are not part of it */
+const messages = allMessages.filter((m) => !m.topicOnly);
+let message = messages[0];
 const ward = geo.features.find((f) => f.properties.id === 'ward');
 const zones = geo.features.filter((f) => f !== ward).map((f) => ({ ...f.properties, ring: f.geometry.coordinates[0] }));
 const category = Object.fromEntries(spots.categories.map((c) => [c.id, c]));
 /* Every circle on the projects map: one project can have more than one */
+spots.places.forEach((p, i) => { p.id = `p${i}`; });
 works.points = works.projects.flatMap((project) => project.spots.map((s) => ({ ...s, project, name: project.name, type: project.type }))).map((s, i) => ({ ...s, id: `w${i}` }));
 const pictureById = Object.fromEntries(pictures.map((p) => [p.id, p]));
 const zoneById = Object.fromEntries(zones.map((z) => [z.id, z]));
@@ -30,8 +34,14 @@ const pathOf = (ring) => 'M' + ring.map((p) => { const [x, y] = frac(p); return 
 const at = (p) => { const [x, y] = frac(p); return `left:${(x * 100).toFixed(3)}%;top:${(y * 100).toFixed(3)}%`; };
 
 const phone = matchMedia('(max-width: 760px), (max-height: 480px) and (max-width: 960px)');
-const home = frac(mapInfo.home);
-const state = { theme: themes[0].id, zone: null, map: themes[0].maps[0], view: { x: home[0], y: home[1], k: 1 }, message: 0, paused: calm.matches, tour: false, kind: 'all', hidden: new Set(), spot: null };
+const wide = matchMedia('(min-width: 1240px)');
+const side = matchMedia('(max-height: 480px) and (min-width: 560px) and (max-width: 960px)'); /* a phone held sideways: the panel sits beside the map */
+/* The middle of the ward. Tablets use the point set in map.json */
+const middle = (ring) => { const p = ring.map(frac); return [0, 1].map((i) => (Math.min(...p.map((a) => a[i])) + Math.max(...p.map((a) => a[i]))) / 2); };
+const wardMiddle = middle(ward.geometry.coordinates[0]), home = () => (wide.matches || phone.matches ? wardMiddle : frac(mapInfo.home));
+const state = { theme: themes[0].id, zone: null, map: themes[0].maps[0], view: { x: home()[0], y: home()[1], k: 1 }, message: 0, paused: calm.matches, tour: false, kind: 'all', hidden: new Set(), spot: null, group: null };
+const picked = $('picked'); /* the chosen project, or a list of projects at one spot */
+let size = 'small'; /* phone panel: small, half or full */
 const theme = () => themes.find((t) => t.id === state.theme);
 /* Ten small figures, some filled in: 4 in 10 */
 const tens = (n, shape) => n ? `<div class="tens ${shape ?? ''}" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div>` : '';
@@ -43,7 +53,7 @@ const replay = (el) => { el.classList.remove('enter'); void el.offsetWidth; el.c
 
 /* Redrawing replaces buttons. Put keyboard focus back on the same button, or on the nearest thing that makes sense */
 const focusFirst = (list) => list.some((el) => { el?.focus({ preventScroll: true }); return !!el && document.activeElement === el; });
-const fallback = () => [$('question'), $('tabs').querySelector('[aria-pressed=true]')];
+const fallback = () => phone.matches && size === 'small' ? [$('grow')] : [$('question'), $('tabs').querySelector('[aria-pressed=true]')];
 function keepFocus(redraw, leaving) {
   const was = document.activeElement, box = was?.closest('#pictures, #details, #layers, #points'), keys = Object.entries(was?.dataset ?? {});
   redraw();
@@ -67,27 +77,35 @@ function rank(p, z) {
   return `${joint}${['', 'second ', 'third ', 'fourth '][above]}highest of the ${all.length === 5 ? 'five' : 'three surveyed'} zones`;
 }
 
+let started = false;
 function go(change) {
-  Object.assign(state, { spot: null, kind: 'all' }, change);
+  Object.assign(state, { spot: null, group: null, kind: 'all' }, change);
   if (!change.map && (change.theme || !theme().maps.includes(state.map))) state.map = theme().maps[0];
-  setMenu(false); setTab('summary'); setBig(false); $('app').classList.remove('finding');
-  history.replaceState(null, '', `#${state.theme}${state.zone ? `/${state.zone}` : ''}`);
+  setMenu(false); setTab('summary'); setSize('small'); setReading(false); state.fit = true; setRail(false); showSources(false); closeKinds(); $('app').classList.remove('finding');
+  if (change.theme && !state.tour) { const m = allMessages.find((x) => x.theme === change.theme); if (m) { if (!m.topicOnly) state.message = messages.indexOf(m); drawMessage(m); } } /* the bottom line follows the topic */
+  /* Each topic or area is a step, so the Back button returns to the last one. The story does not add steps */
+  const address = `#${state.theme}${state.zone ? `/${state.zone}` : ''}`;
+  if (location.hash !== address) history[started && !state.tour ? 'pushState' : 'replaceState'](null, '', address);
   if ('zone' in change) {
-    if (state.zone) { look(...fitZone(zoneById[state.zone])); } else look(home[0], home[1], 1);
+    if (state.zone) { look(...fitZone(zoneById[state.zone])); } else look(...home(), 1);
   }
   draw();
 }
 
+/* Room for the ward: beside the card on wide screens, the whole map elsewhere */
+const freeMap = () => { const m = $('map'); return wide.matches ? { w: m.clientWidth - 522, h: m.clientHeight - 118 } : phone.matches ? { w: m.clientWidth - 64, h: m.clientHeight - 116 } : { w: m.clientWidth - 110, h: m.clientHeight - 120 }; };
 /* Centre a zone and zoom until it fills the map */
 function fitZone(z) {
   const p = z.ring.map(frac), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  return [(x0 + x1) / 2, (y0 + y1) / 2, Math.min(2.7, Math.max(1.5, (phone.matches ? 0.68 : 0.78) / Math.max((x1 - x0) * 0.95, y1 - y0)))];
+  if (wide.matches || phone.matches) { const room = freeMap(), el = $('layer'); return [(x0 + x1) / 2, (y0 + y1) / 2, Math.min(3, Math.max(1.05, Math.min(room.w / ((x1 - x0) * el.offsetWidth), room.h / ((y1 - y0) * el.offsetHeight))))]; }
+  return [(x0 + x1) / 2, (y0 + y1) / 2, Math.min(2.7, Math.max(1.5, 0.78 / Math.max((x1 - x0) * 0.95, y1 - y0)))];
 }
 /* On the overview, a chosen zone shows its full profile */
 const profile = () => (state.theme === 'home' && state.zone ? profiles.zones[state.zone] : null);
 
 /* Map */
+let drag = null, pinch = null, drawnAt = 0, moved = false;
 function buildMap() {
   $('layer').innerHTML = `<img src="${mapInfo.image}" alt="Street map of Sokoni Ward and Kilifi Creek" draggable="false">
     <img id="overlay" alt="" draggable="false">
@@ -98,52 +116,61 @@ function buildMap() {
     </svg>
     ${mapInfo.labels.map((l) => `<span class="pin place${l.hideOnPhone ? ' wide' : ''}" data-at="${l.at}" style="${at(l.at)};--r:${l.rotate}deg">${esc(l.name)}</span>`).join('')}
     <div id="points"></div>
-    ${zones.map((z) => `<button type="button" class="pin label" data-zone="${z.id}" style="${at(z.label)}">${esc(z.name)}<small></small></button>`).join('')}`;
+    ${zones.map((z) => `<button type="button" class="pin label" data-zone="${z.id}" style="${at(z.label)}"><span class="tag">${esc(z.name)}<small></small></span></button>`).join('')}`;
+}
+/* A picture that does not arrive must never look like "nothing here", so the colour key says so */
+function pictureMissing() {
+  $('map').classList.add('missing');
+  $('key').innerHTML = `<p role="alert">${esc(NOT_ARRIVED)}</p><button type="button" data-retry>Try again</button>`;
 }
 function look(x, y, k) {
   const half = 0.47 / k, keep = (v) => Math.min(1 - half, Math.max(half, v));
-  state.view = k === 1 ? { x: home[0], y: home[1], k } : { x: keep(x), y: keep(y), k };
+  /* The first view stays centred, but a finger can move it a little, to reach what the buttons cover */
+  const near = (v, i, by) => Math.min(home()[i] + by, Math.max(home()[i] - by, v));
+  state.view = k > 1 ? { x: keep(x), y: keep(y), k } : moved && phone.matches ? { x: near(x, 0, .16), y: near(y, 1, .22), k } : { x: home()[0], y: home()[1], k };
   const v = state.view;
   $('layer').style.transform = `translate(${-v.x * v.k * 100}%, ${-v.y * v.k * 100}%) scale(${v.k})`;
   $('layer').style.setProperty('--un', 1 / v.k);
   $('map').classList.toggle('zoomed', v.k > 1);
+  if (!pinch && v.k !== drawnAt) drawSpots(); /* zooming changes which markers sit close together */
+  else if (!drag) placeLabel();
 }
-/* Move to one place. On phones it sits just under the top buttons, so its label has room below */
-const focusOn = (p, k) => { const [x, y] = frac(p.at), el = $('layer'); look(x, y + (phone.matches ? Math.max(0, $('map').clientHeight / 2 - 74) / el.offsetHeight / k : 0), k); };
+/* Phones may zoom further, because their map starts smaller */
+const maxZoom = () => Math.max(3.2, 2200 / $('layer').offsetWidth);
+/* Move to one place. On phones it sits midway between the top buttons and the map credit */
+const focusOn = (p, k) => { const [x, y] = frac(p.at), el = $('layer'); state.fit = false; look(x, y - (phone.matches ? 11 / el.offsetHeight / k : 0), k); };
 /* Drag to move, pinch or use the buttons to zoom */
-let drag = null, pinch = null, moved = false;
 const fingers = new Map(), spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
 $('map').addEventListener('pointerdown', (e) => {
   moved = false; fingers.set(e.pointerId, [e.clientX, e.clientY]);
   if (fingers.size === 2) { pinch = { size: spread(), k: state.view.k }; drag = null; return; }
-  drag = state.view.k > 1 ? { x: e.clientX, y: e.clientY, view: { ...state.view } } : null;
+  drag = { x: e.clientX, y: e.clientY, view: { ...state.view } };
 });
 $('map').addEventListener('pointermove', (e) => {
   if (pinch && fingers.has(e.pointerId)) {
     fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size !== 2) return;
-    moved = true; $('map').classList.add('dragging');
-    look(state.view.x, state.view.y, Math.min(3.2, Math.max(1, pinch.k * spread() / pinch.size))); return;
+    moved = true; state.fit = false; $('map').classList.add('dragging');
+    look(state.view.x, state.view.y, Math.min(maxZoom(), Math.max(1, pinch.k * spread() / pinch.size))); return;
   }
   if (!drag || !e.buttons) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
-  moved = true; $('map').classList.add('dragging');
+  moved = true; if (drag.view.k === 1 && !phone.matches) return; /* nothing to move, and not a tap either */
+  state.fit = false; $('map').classList.add('dragging');
   const el = $('layer'), k = drag.view.k;
   look(drag.view.x - dx / el.offsetWidth / k, drag.view.y - dy / el.offsetHeight / k, k);
 });
-for (const type of ['pointerup', 'pointerleave', 'pointercancel']) $('map').addEventListener(type, (e) => { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; drag = null; $('map').classList.remove('dragging'); });
+for (const type of ['pointerup', 'pointerleave', 'pointercancel']) $('map').addEventListener(type, (e) => { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; drag = null; $('map').classList.remove('dragging'); if (!pinch && state.view.k !== drawnAt) drawSpots(); else if (moved) placeLabel(); });
 $('map').addEventListener('click', (e) => {
-  const spot = e.target.closest('[data-spot]')?.dataset.spot;
-  if (spot && !moved) {
-    state.spot = state.spot === spot ? null : spot;
-    if (state.spot && phone.matches) { const p = spots.places.find((x) => x.name === spot) ?? works.points.find((x) => x.id === spot); focusOn(p, Math.max(1.7, state.view.k)); }
-    drawSpots(); return;
-  }
+  if (!e.detail) moved = false; /* pressed with the keyboard */
+  const spot = e.target.closest('[data-spot]')?.dataset.spot, group = e.target.closest('[data-group]')?.dataset.group;
+  if (spot && !moved) { if (state.spot === spot) closePicked(); else choose(spot); return; }
+  if (group && !moved) { openGroup(group.split(' ')); return; }
   const zone = e.target.closest('[data-zone]')?.dataset.zone;
   if (zone && !moved && !state.zone) go({ zone });
   moved = false;
 });
-const zoom = (f) => look(state.view.x, state.view.y, Math.min(3.2, Math.max(1, state.view.k * f)));
+const zoom = (f) => { state.fit = false; look(state.view.x, state.view.y, Math.min(maxZoom(), Math.max(1, state.view.k * f))); };
 $('zoom-in').onclick = () => zoom(1.45);
 $('zoom-out').onclick = () => zoom(1 / 1.45);
 $('zoom-reset').onclick = () => go({ zone: null });
@@ -164,17 +191,19 @@ function drawAll() {
   const t = theme(), pro = profile(), p = picture(), top = lead(t, p), z = zoneById[state.zone];
   for (const id of ['areas', 'phone-areas']) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.area === (state.zone ?? '')));
   
+  $('area-now').textContent = z ? z.name : 'Whole ward'; $('picture-now').textContent = p.name;
   $('where').querySelector('b').textContent = z ? z.name : 'Whole ward';
   $('where').querySelector('small').textContent = pro ? 'Everything about this area' : t.name;
   $('question').textContent = t.question.replace('{area}', z ? z.name : 'Sokoni Ward');
   $('themes').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === t.id));
   if ($('headline').textContent !== top.headline) { $('headline').textContent = top.headline; replay($('lead')); replay($('figures')); }
   $('figures').innerHTML = top.figures.map((f) => `<div class="figure"><b>${esc(f.value)}</b>${tens(f.tens, f.shape)}<span>${esc(f.label)}</span></div>`).join('') + (pro ? `<div class="phone phone-card">${glance(z)}</div>` : z ? `${itemsIn(t, z.id).length ? `<div class="phone phone-card">${signs}${itemsIn(t, z.id).map(fact).join('')}</div>` : ''}` : '');
-  $('means').innerHTML = $('phone-means').innerHTML = `<b>${esc(p.name)}.</b> ${esc(p.means)} ${esc(!z ? p.wardNote : p.compare ? '' : `${sentence(p, z)}.`)}`;
+  $('means').innerHTML = $('phone-means').innerHTML = `<b>${esc(p.name)}.</b> ${esc(p.means)} ${esc(!z ? p.wardNote : p.compare ? '' : `${sentence(p, z)}.`)}${p.dots ? ' Tap a number to see the projects there.' : ''}`;
+  const main = top.figures[0]; $('lead-figure').hidden = !main; $('lead-figure').innerHTML = main ? `<b>${esc(main.value)}</b> <span>${esc(main.label)}</span>` : '';
   $('map').classList.toggle('dotted', !!p.dots || t.layers.length > 0); $('app').classList.toggle('many', t.maps.length > 1); $('shows').hidden = t.maps.length < 2;
   $('pictures').innerHTML = t.maps.map((id) => `<button type="button" data-map="${id}" aria-pressed="${state.map === id}">${esc(pictureById[id].name)}</button>`).join('');
-  const used = [...new Set([p.source, ...top.figures.map((f) => f.source), ...(pro ? profiles.glance.map((id) => pictureById[id].source) : []), ...(!z ? [t.chart, t.chart2].filter(Boolean).map((c) => c.source) : []), ...(t.layers.length || pro ? [spots.source, ...spots.places.filter((s) => s.source && (!z || s.zone === z.id) && (pro || t.layers.includes(s.category))).map((s) => s.source)] : [])])];
-  $('sources').innerHTML = `Sources: ${used.map(link).join(' ')}`;
+  const used = [...new Set([p.source, ...top.figures.map((f) => f.source), ...(pro ? profiles.glance.map((id) => pictureById[id].source) : []), ...(!z ? [t.chart, t.chart2].filter(Boolean).flatMap((c) => [c.source, c.noteSource]).filter(Boolean) : []), ...(t.layers.length || pro ? [spots.source, ...spots.places.filter((s) => s.source && (!z || s.zone === z.id) && (pro || t.layers.includes(s.category))).map((s) => s.source)] : [])])];
+  $('sources').innerHTML = `<button type="button" id="sources-button" aria-expanded="false" aria-controls="source-list">Sources (${used.length})${icon('M6 15l6-6 6 6', 16)}</button><div id="source-list" class="source-list" hidden>${used.map(link).join('')}</div>`;
   $('phone-sources').innerHTML = `<p>Where this information comes from</p>${used.map(link).join('')}<p>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a>. Zone lines are provisional.</p>`;
   for (const one of zones) document.querySelector(`.label[data-zone="${one.id}"] small`).textContent = p.compare ? amount(p, one.id) : '';
   /* A chosen zone is shown alone: everything outside its line is covered */
@@ -182,46 +211,155 @@ function drawAll() {
   $('mask').setAttribute('d', z ? `M-2700-1840H5400V3680H-2700Z${pathOf(z.ring)}` : '');
   document.querySelectorAll('.zone').forEach((el) => el.classList.toggle('on', el.dataset.zone === state.zone));
   document.querySelectorAll('.place').forEach((el) => { el.hidden = !!z && !inside(el.dataset.at.split(',').map(Number), z.ring); });
-  if ($('overlay').getAttribute('src') !== p.image) { $('overlay').src = p.image; replay($('overlay')); }
-  $('key').innerHTML = p.legend.map((g) => `<span><i style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('');
+  if ($('overlay').getAttribute('src') !== p.image) { $('map').classList.add('waiting'); $('overlay').src = p.image; replay($('overlay')); }
+  $('key').innerHTML = p.legend.map((g) => `<span><i style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('') + `<span class="several"><i>2</i>Several ${p.dots ? 'projects' : 'places'}</span><p class="wide key-means">${esc(p.means)} ${esc(z ? '' : p.wardNote)}</p>`;
+  if ($('map').classList.contains('missing')) pictureMissing();
   drawSpots();
   $('details').innerHTML = pro ? profileView(pro, zoneById[state.zone]) : state.zone ? zoneView(t, zoneById[state.zone]) : wardView(t, p);
+  drawPicked(); /* redrawing the details removes the list, so put it back */
   replay($('details'));
 }
-/* A circle on the map. Its label opens below when it sits near the top edge, or on phones in the upper part of the screen */
-const opensBelow = (p) => { const y = frac(p.at)[1]; return phone.matches && state.spot ? 0.5 * $('map').clientHeight + (y - state.view.y) * state.view.k * $('layer').offsetHeight < 0.55 * $('map').clientHeight : y < 0.3; };
-const pin = (p, id, kind, color, sign) => `<button type="button" class="pin spot ${kind}${opensBelow(p) ? ' under' : ''}" data-spot="${esc(id)}" aria-label="${esc(p.note ? `${p.name}. ${p.note}` : p.name)}" aria-pressed="${state.spot === id}" style="${at(p.at)};background:${color}">${sign}<span>${esc(p.name)}${p.note ? `<small>${esc(p.note)}</small>` : ''}</span></button>`;
+/* Markers. The label beside a marker shows on wide screens; on phones the bottom panel shows the same words */
+const pointById = (id) => works.points.find((x) => x.id === id) ?? spots.places.find((x) => x.id === id || x.name === id);
+const showSeveral = () => $('key').classList.toggle('grouped', !!$('points').querySelector('[data-group]')); /* the colour key explains numbered circles when there are any */
+const label = (p) => `<span>${esc(p.name)}${p.note ? `<small>${esc(p.note)}</small>` : ''}</span>`;
+const pin = (p, id, kind, color, sign) => `<button type="button" class="pin spot ${kind}" data-spot="${esc(id)}" aria-label="${esc(p.note ? `${p.name}. ${p.note}` : p.name)}" aria-pressed="${state.spot === id}" style="${at(p.at)}${kind ? '' : `;--c:${color}`}">${kind ? `<i class="disc" style="background:${color}">${sign}</i>` : sign}${label(p)}</button>`;
+const sign = (condition, size) => { const c = works.conditions[condition]; return `<i class="disc" style="background:${c.color}">${icon(c.icon, size)}</i>`; };
+const signOf = (p, size) => p.condition ? sign(p.condition, size) : `<i class="disc" style="background:${category[p.category].color}">${icon(category[p.category].icon, size)}</i>`;
+/* Join markers that would touch, nearest first, until every circle has room of its own */
+function cluster(points, k) {
+  const el = $('layer'), w = el.offsetWidth * k, h = el.offsetHeight * k, room = (phone.matches ? 45 : 36) ** 2;
+  const all = points.map((p) => { const [x, y] = frac(p.at); return { x: x * w, y: y * h, points: [p] }; });
+  for (;;) {
+    let best = room, a = -1, b = -1;
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const d = (all[i].x - all[j].x) ** 2 + (all[i].y - all[j].y) ** 2; if (d < best) { best = d; a = i; b = j; } }
+    if (a < 0) return all.map((g) => ({ ...g, x: g.x / w, y: g.y / h }));
+    const [g, o] = [all[a], all[b]], n = g.points.length, m = o.points.length;
+    all[a] = { x: (g.x * n + o.x * m) / (n + m), y: (g.y * n + o.y * m) / (n + m), points: [...g.points, ...o.points] }; all.splice(b, 1);
+  }
+}
+const groupPin = (g) => { const n = g.points.length, kinds = new Set(g.points.map((p) => p.category)), what = g.points[0].category ? 'places' : 'projects', one = kinds.size === 1 && category[[...kinds][0]]; /* a circle of one kind keeps that kind's colour */ return `<button type="button" class="pin spot group${state.group && g.points.every((p) => state.group.includes(p.id)) ? ' on' : ''}" data-group="${g.points.map((p) => p.id).join(' ')}" aria-label="${n} ${one ? `${what}, ${esc(one.name)},` : what} close together. Open to see them." style="left:${(g.x * 100).toFixed(3)}%;top:${(g.y * 100).toFixed(3)}%"><i class="disc"${one ? ` style="background:${one.color}"` : ''}>${n}</i><span>${n} ${what} close together</span></button>`; };
+const markerOf = (id) => $('points').querySelector(`[data-spot="${CSS.escape(id)}"], [data-group~="${CSS.escape(id)}"]`);
+/* The part of the map that is on screen, and what already sits on it */
+function clearMap() {
+  const box = (el) => el.getBoundingClientRect(), m = box($('map')), narrow = innerWidth < 1240;
+  const card = wide.matches ? box($('lead')) : null;
+  return { map: m, left: (card?.width ? card.right : m.left) + 6, right: m.right - 6, top: Math.max(m.top, narrow ? Math.max(box($('drawer')).bottom, box(document.querySelector('.top')).bottom) : 0) + 6, bottom: Math.min(m.bottom, innerHeight, box(document.querySelector('.messages')).top) - 6,
+    taken: [document.querySelector('.zoom'), $('key'), $('credit'), $('sources'), ...(wide.matches ? document.querySelector('.tools').children : []), ...$('layers').children].map(box).filter((r) => r.width) };
+}
+const onScreen = (marker, c) => { const el = $('layer'), v = state.view; return [c.map.left + el.offsetLeft + (parseFloat(marker.style.left) / 100 - v.x) * v.k * el.offsetWidth, c.map.top + el.offsetTop + (parseFloat(marker.style.top) / 100 - v.y) * v.k * el.offsetHeight]; };
+/* Put a label where all of it can be read: beside its marker, inside the map, clear of the buttons */
+function placeLabel(marker = $('points').querySelector('[aria-pressed=true]')) {
+  const text = marker?.querySelector(':scope > span');
+  if (!text || phone.matches) return;
+  const c = clearMap(), [x, y] = onScreen(marker, c), w = text.offsetWidth, h = text.offsetHeight, gap = marker.offsetWidth / 2 + 3, spotsFor = [];
+  if (!w) return;
+  const fit = (v, min, max) => Math.max(min, Math.min(max, v)), steps = (min, max) => Array.from({ length: Math.max(1, Math.ceil((max - min) / 8) + 1) }, (_, i) => Math.min(max, min + i * 8));
+  for (const top of [y - gap - h, y + gap]) for (const left of [fit(x - w / 2, c.left, c.right - w), ...steps(c.left, c.right - w)]) spotsFor.push([left, top]);
+  for (const left of [x + gap, x - gap - w]) for (const top of [fit(y - h / 2, c.top, c.bottom - h), ...steps(c.top, c.bottom - h)]) spotsFor.push([left, top]);
+  const open = spotsFor.filter(([l, t]) => l >= c.left - 1 && t >= c.top - 1 && l + w <= c.right + 1 && t + h <= c.bottom + 1 && !c.taken.some((r) => l < r.right + 4 && l + w > r.left - 4 && t < r.bottom + 4 && t + h > r.top - 4));
+  const far = ([l, t]) => Math.hypot(l + w / 2 - x, t + h / 2 - y);
+  const [left, top] = open.sort((a, b) => far(a) - far(b))[0] ?? [fit(x - w / 2, c.left, c.right - w), fit(y - gap - h, c.top, c.bottom - h)];
+  const edge = parseFloat(getComputedStyle(marker).borderLeftWidth);
+  Object.assign(text.style, { left: `${left - x + marker.offsetWidth / 2 - edge}px`, top: `${top - y + marker.offsetHeight / 2 - edge}px` });
+}
+for (const type of ['pointerover', 'focusin']) $('layer').addEventListener(type, (e) => { const m = e.target.closest('.spot'); if (m) placeLabel(m); });
+/* Choose a marker: a label beside it on wide screens, the bottom panel on phones */
+function choose(id, zoomTo) {
+  const p = pointById(id); id = p.id;
+  state.spot = id; if (!state.group?.includes(id)) state.group = null;
+  drawSpots();
+  if (phone.matches) focusOn(p, Math.max(zoomTo ?? 1.7, state.view.k));
+  else {
+    const away = () => { const c = clearMap(), [x, y] = onScreen(markerOf(id), c); return x < c.left + 14 || x > c.right - 14 || y < c.top + 14 || y > c.bottom - 14; };
+    if (zoomTo) focusOn(p, Math.max(zoomTo, state.view.k)); else if (away() && state.view.k > 1) focusOn(p, state.view.k);
+    if (away()) $('map').scrollIntoView({ block: innerWidth < 1240 ? 'center' : 'nearest' });
+    placeLabel();
+  }
+  if (phone.matches) focusFirst([picked.querySelector('h2')]);
+}
+/* A numbered circle zooms in until its projects come apart. If they never do, it lists them */
+function openGroup(ids) {
+  const points = ids.map(pointById), max = maxZoom(), el = $('layer'), from = $('points').contains(document.activeElement);
+  if (state.view.k >= max - 0.01 || cluster(points, max).length === 1) {
+    state.spot = null; state.group = ids; if (wide.matches) setPanel(true); drawSpots();
+    if (phone.matches) focusOn({ at: points[0].at }, state.view.k); else if (innerWidth < 1240) picked.scrollIntoView({ block: 'center' }); else $('sheet').scrollTop = 0;
+    focusFirst([picked.querySelector('h2')]); return;
+  }
+  state.spot = null; state.group = null; state.fit = false;
+  const at = points.map((p) => frac(p.at)), xs = at.map((a) => a[0]), ys = at.map((a) => a[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const room = freeMap(), fit = Math.min(room.w / ((x1 - x0) * el.offsetWidth || 1), room.h / ((y1 - y0) * el.offsetHeight || 1));
+  let k = Math.min(max, Math.max(fit, state.view.k * 1.3));
+  while (k < max && cluster(points, k).length === 1) k = Math.min(max, k * 1.2);
+  look((x0 + x1) / 2, (y0 + y1) / 2, k); drawSpots();
+  if (from) focusFirst([markerOf(ids[0])]);
+}
+function closePicked(toList) {
+  const id = state.spot ?? state.group?.[0], list = toList === true;
+  state.spot = null; if (!list) state.group = null;
+  drawSpots(); focusFirst(list ? [picked.querySelector(`[data-pick="${id}"]`)] : [id && markerOf(id), ...fallback()]);
+}
+const CLOSE = `<button type="button" class="close" data-close aria-label="Close">${icon('M6 6l12 12M18 6L6 18', 20)}</button>`;
+const areaName = (p) => p.zone ? zoneById[p.zone].name : 'Outside the five areas';
+let listAt = 0;
+function drawPicked() {
+  const p = state.spot && phone.matches ? pointById(state.spot) : null, list = p ? null : state.group, show = !!(p || list);
+  if (phone.matches) { if (picked.parentElement !== $('sheet')) $('tabs').after(picked); } else if (picked.parentElement !== $('details')) $('details').prepend(picked);
+  /* Closing a project puts the list back where it was */
+  const was = $('app').classList.contains('picking'), now = phone.matches && show; if (now && !was) listAt = $('sheet').scrollTop;
+  $('app').classList.toggle('picking', now); picked.hidden = !show; picked.classList.toggle('card', !phone.matches);
+  const html = p ? `<div class="chosen" data-chosen="${esc(state.spot)}"><div class="picked-top"><h2 tabindex="-1">${esc(p.name)}</h2>${CLOSE}</div>
+      <p class="state">${p.condition ? `${sign(p.condition, 13)}<b>${esc(works.conditions[p.condition].name)}${p.condition === 'mixed' ? '' : ' condition'}</b>` : `${signOf(p, 13)}<b>${esc(category[p.category].name)}</b>`}<span>${esc(areaName(p))}</span></p>${p.note ? `<p>${esc(p.note)}</p>` : ''}
+      ${state.group ? `<button type="button" class="back-list" data-back>← Back to the list (${state.group.length})</button>` : ''}</div>`
+    : list ? `<div class="picked-top"><h2 tabindex="-1">${pointById(list[0]).category ? 'Places' : 'Projects'} at this spot (${list.length})</h2>${CLOSE}</div>${list.map(pointById).map((q) => `<button type="button" class="project" data-pick="${q.id}" aria-pressed="${state.spot === q.id}">${signOf(q, 12)}<span><b>${esc(q.name)}</b><small>${esc(q.note ?? category[q.category].name)}</small></span></button>`).join('')}` : '';
+  if (picked.dataset.shown !== html) { picked.innerHTML = html; picked.dataset.shown = html; if (phone.matches) $('sheet').scrollTop = was && !now ? listAt : 0; }
+}
+picked.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.stopPropagation();
+  if (b.dataset.pick) choose(b.dataset.pick); else closePicked('back' in b.dataset);
+});
 function drawSpots() { keepFocus(drawPins); }
+/* The kinds of place are folded behind one button, so they do not cover the map until asked for */
+let kindsOpen = false;
+function closeKinds() { kindsOpen = false; const d = $('layers').querySelector('.kinds'); if (d) d.open = false; }
+const wrapKinds = (list, on) => !list.length ? '' : `<details class="kinds"${kindsOpen ? ' open' : ''}><summary>${phone.matches ? 'Places' : 'Places on the map'} (${on < list.length ? `${on} of ` : ''}${list.length} kind${list.length > 1 ? 's' : ''})</summary>${list.join('')}</details>`;
 function drawPins() {
+  drawnAt = state.view.k;
   $('map').classList.toggle('spotted', !!state.spot);
   const t = theme(), here = (p) => !state.zone || p.zone === state.zone, count = (c) => spots.places.filter((p) => p.category === c && here(p)).length;
   const dots = picture().dots, seen = works.points.filter((p) => here(p));
   $('layers').innerHTML = dots
     ? `<select class="kind" aria-label="Choose a kind of project">${[{ id: 'all', name: 'All projects' }, ...works.types].map((k) => [k, new Set(seen.filter((p) => k.id === 'all' || p.type === k.id).map((p) => p.project)).size]).filter(([, n]) => n).map(([k, n]) => `<option value="${k.id}"${state.kind === k.id ? ' selected' : ''}>${esc(k.name)} (${n})</option>`).join('')}</select>`
-    : (profile() ? [] : t.layers.filter(count)).map((c) => `<button type="button" class="cat" data-layer="${c}" aria-pressed="${!state.hidden.has(c)}"><i class="badge" style="background:${category[c].color}">${icon(category[c].icon, 14)}</i>${esc(category[c].name)} ${count(c)}</button>`).join('');
+    : wrapKinds((profile() ? [] : t.layers.filter(count)).map((c) => `<button type="button" class="cat" data-layer="${c}" aria-pressed="${!state.hidden.has(c)}"><i class="badge" style="background:${category[c].color}">${icon(category[c].icon, 14)}</i>${esc(category[c].name)} ${count(c)}</button>`), t.layers.filter((c) => count(c) && !state.hidden.has(c)).length);
   if (dots) {
-    $('points').innerHTML = seen.filter((p) => state.kind === 'all' || p.type === state.kind).map((p) => {
+    const shown = seen.filter((p) => state.kind === 'all' || p.type === state.kind), chosen = shown.find((p) => p.id === state.spot);
+    $('points').innerHTML = cluster(shown.filter((p) => p !== chosen), state.view.k).map((g) => g.points.length > 1 ? groupPin(g) : g.points[0]).concat(chosen ?? []).map((p) => {
+      if (typeof p === 'string') return p;
       const c = works.conditions[p.condition];
       return pin(p, p.id, 'work', c.color, icon(c.icon, 12));
     }).join('');
+    showSeveral(); drawPicked(); placeLabel();
     return;
   }
-  $('points').innerHTML = spots.places.filter((p) => here(p) && (profile() || (t.layers.includes(p.category) && !state.hidden.has(p.category))))
-    .map((p) => pin(p, p.name, '', category[p.category].color, icon(category[p.category].icon, 14))).join('');
+  const places = spots.places.filter((p) => here(p) && (profile() || (t.layers.includes(p.category) && !state.hidden.has(p.category)))), chosen = places.find((p) => p.id === state.spot);
+  $('points').innerHTML = cluster(places.filter((p) => p !== chosen), state.view.k).map((g) => g.points.length > 1 ? groupPin(g) : g.points[0]).concat(chosen ?? [])
+    .map((p) => typeof p === 'string' ? p : pin(p, p.id, '', category[p.category].color, icon(category[p.category].icon, 14))).join('');
+  showSeveral(); drawPicked(); placeLabel();
 }
 $('layers').addEventListener('pointerdown', (e) => e.stopPropagation());
 $('layers').addEventListener('click', (e) => {
   e.stopPropagation();
+  if (e.target.closest('summary')) kindsOpen = !e.target.closest('details').open;
   const b = e.target.closest('button'), c = b?.dataset.layer; if (!b) return;
   if (!state.hidden.delete(c)) state.hidden.add(c);
-  state.spot = null; drawSpots();
+  state.spot = state.group = null; drawSpots();
 });
-$('layers').addEventListener('change', (e) => { state.kind = e.target.value; state.spot = null; drawSpots(); $('layers').querySelector('select').focus(); });
-$('pictures').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.map = b.dataset.map; state.spot = null; draw(); } });
+$('layers').addEventListener('change', (e) => { state.kind = e.target.value; state.spot = state.group = null; drawSpots(); $('layers').querySelector('select').focus(); });
+$('pictures').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.map = b.dataset.map; state.spot = state.group = null; draw(); } });
 function showSpot(p) {
   go({ theme: themes.find((t) => t.layers.includes(p.category)).id, zone: null });
-  state.hidden.clear(); state.spot = p.name;
-  focusOn(p, 2.4); drawSpots();
+  state.hidden.clear(); choose(p.name, 2.4);
 }
 /* The full project list, by kind. A name opens its circle on the map */
 function projectList(z) {
@@ -231,7 +369,7 @@ function projectList(z) {
   const off = works.projects.filter((q) => !q.spots.length);
   return `<div class="card"><h2>${z ? `Projects in ${esc(z.name)}` : 'Find a project'}</h2><p class="unit">Tap a name to see it on the map</p>${folds}${z ? '' : `<details class="fold"><summary>Outside this map (${off.length})</summary>${off.map((q) => row(q)).join('')}</details>`}</div>`;
 }
-const isolate = (p, k) => { state.kind = 'all'; state.spot = p.id; focusOn(p, Math.max(k, state.view.k)); drawSpots(); };
+const isolate = (p, k) => { state.kind = 'all'; choose(p.id, k); };
 function metric(m) {
   const max = Math.max(...Object.values(m.values)), wide = (v) => `width:${(v / max) * 100}%`;
   return `<div class="card"><h2>${esc(m.title)}</h2>${zones.map((z) => { const v = m.values[z.id]; return `<button type="button" class="row${v === max ? ' most' : ''}" data-go-zone="${z.id}"><b>${esc(z.name)}</b><span class="track">${m.parts ? m.parts[z.id].map((n, i) => `<i style="${wide(n)};background:${m.partColors[i]}"></i>`).join('') : `<i style="${wide(v ?? 0)}"></i>`}</span><em>${amount(m, z.id)}</em></button>`; }).join('')}</div>`;
@@ -280,10 +418,9 @@ $('details').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.show || b.dataset.project) {
     const show = () => { if (b.dataset.project) isolate(works.points.find((x) => x.id === b.dataset.project), 2.6);
-    else { const p = spots.places.find((x) => x.name === b.dataset.show); state.spot = p.name; focusOn(p, Math.max(2.3, state.view.k)); drawSpots(); } };
-    if (phone.matches) { setBig(false); Promise.allSettled($('sheet').getAnimations().map((a) => a.finished)).then(show); return; } /* wait until the map has its full height again */
+    else choose(b.dataset.show, 2.3); };
     show();
-    if (innerWidth < 1240) $('map').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    if (!phone.matches && innerWidth < 1240) $('map').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     return;
   }
   if ('goZone' in b.dataset) go({ zone: b.dataset.goZone || null }); else if (b.dataset.goTheme) go({ theme: b.dataset.goTheme, zone: state.zone });
@@ -298,7 +435,41 @@ for (const id of ['areas', 'phone-areas']) $(id).addEventListener('click', (e) =
 
 /* Themes */
 $('themes').innerHTML = themes.map((t) => `<button type="button" class="topic" data-theme="${t.id}">${icon(t.icon, 20)}<span class="long">${esc(t.name)}</span><span class="short">${esc(t.short)}</span></button>`).join('');
-$('themes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go({ theme: b.dataset.theme }); });
+$('themes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { go({ theme: b.dataset.theme }); } });
+
+/* Wide screens: topic names, menus on the map, the details panel, sources, and the map on its own */
+function setRail(on) { $('app').classList.toggle('rail-open', on); $('rail').setAttribute('aria-expanded', on); }
+$('rail').onclick = () => setRail(!$('app').classList.contains('rail-open'));
+const menus = [...document.querySelectorAll('[data-menu]')];
+const setMap = (name) => menus.forEach((b) => { const on = b.dataset.menu === name; b.setAttribute('aria-expanded', on); b.parentElement.classList.toggle('open', on); });
+menus.forEach((b) => {
+  b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; if (on) setSize('small'); setMap(on ? b.dataset.menu : null); if (on) focusFirst([$(b.dataset.menu).querySelector('[aria-pressed=true]')]); };
+  $(b.dataset.menu).addEventListener('click', (e) => { if ((wide.matches || phone.matches) && e.target.closest('button')) { setMap(null); b.focus({ preventScroll: true }); } });
+});
+function setPanel(on) { $('app').classList.toggle('panel-open', on); $('panel-open').setAttribute('aria-expanded', on); $('panel-open').textContent = on ? 'Hide details' : 'See details'; if (state.zone && !state.spot) look(...fitZone(zoneById[state.zone])); }
+$('panel-open').onclick = () => { const on = !$('app').classList.contains('panel-open'); setPanel(on); if (on) $('sheet').scrollTop = 0; };
+$('panel-close').onclick = () => { setPanel(false); $('panel-open').focus({ preventScroll: true }); };
+function showSources(on) { const b = $('sources-button'); if (!b) return; b.setAttribute('aria-expanded', on); $('source-list').hidden = !on; }
+$('sources').addEventListener('click', (e) => { if (e.target.closest('#sources-button')) showSources($('source-list').hidden); });
+function setMapOnly(on) { $('app').classList.toggle('map-alone', on); $('map-only').setAttribute('aria-pressed', on); $('map-only').textContent = on ? 'Show everything' : 'Map only'; }
+$('map-only').onclick = () => setMapOnly(!$('app').classList.contains('map-alone'));
+document.addEventListener('click', (e) => {
+  if (!e.target.isConnected) return;
+  if (!e.target.closest('.pick')) setMap(null);
+  if (!e.target.closest('#sources')) showSources(false);
+  if (!e.target.closest('#drawer')) setRail(false);
+  closeKinds(); /* clicks inside the list do not reach here */
+});
+/* Escape closes the last small thing that was opened. Returns true when it closed something */
+function closeSmall() {
+  const menu = menus.find((b) => b.getAttribute('aria-expanded') === 'true');
+  if (menu) { setMap(null); menu.focus({ preventScroll: true }); return true; }
+  if ($('sources-button')?.getAttribute('aria-expanded') === 'true') { showSources(false); $('sources-button').focus({ preventScroll: true }); return true; }
+  if (kindsOpen) { closeKinds(); $('layers').querySelector('summary').focus({ preventScroll: true }); return true; }
+  if ($('app').classList.contains('rail-open')) { setRail(false); $('rail').focus({ preventScroll: true }); return true; }
+  return false;
+}
+wide.addEventListener('change', () => { setMap(null); setMapOnly(false); go({ zone: state.zone, map: state.map }); });
 
 /* Phone: side menu, tabs and panel size */
 /* While the menu is open, nothing behind it can be reached. Focus moves in, and back to the menu button on closing */
@@ -309,31 +480,67 @@ function setMenu(on) {
   document.querySelectorAll('.top, .main, .messages').forEach((el) => { el.inert = on; });
   if (on) $('menu-close').focus({ preventScroll: true }); else if (inMenu || document.activeElement === document.body) $('menu').focus({ preventScroll: true });
 }
-phone.addEventListener('change', () => setMenu(false));
+phone.addEventListener('change', () => { setMenu(false); go({ zone: state.zone, map: state.map }); });
+side.addEventListener('change', () => setSize('small'));
 function setTab(name) { for (const n of ['summary', 'details', 'sources']) $('app').classList.toggle(`tab-${n}`, n === name); $('tabs').querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name)); $('sheet').scrollTop = 0; }
-function setBig(on) { $('app').classList.toggle('big', on); $('grow').setAttribute('aria-expanded', on); $('grow').setAttribute('aria-label', on ? 'Show more map' : 'Show more text'); }
+/* The phone panel: small shows the answer, half and full show the rest. Held sideways it is always open */
+const SIZES = ['small', 'half', 'full'];
+/* It glides from the height it has now. from = 0 means no glide */
+function setSize(name, from = $('sheet').offsetHeight) {
+  const had = document.activeElement; size = side.matches ? 'half' : name;
+  for (const n of SIZES) $('app').classList.toggle(`size-${n}`, n === size);
+  $('grow').setAttribute('aria-expanded', size !== 'small'); $('grow').setAttribute('aria-label', size === 'small' ? 'More about this' : 'Show more text');
+  const to = $('sheet').offsetHeight;
+  if (from && phone.matches && !side.matches && !calm.matches && Math.abs(to - from) > 2) $('sheet').animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 300, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+  if (phone.matches && (had === $('grow') || had === $('shrink'))) focusFirst([had, $('grow'), $('shrink')]);
+}
+const step = (n) => setSize(SIZES[Math.max(0, Math.min(2, SIZES.indexOf(size) + n))]);
+/* Pull the panel up or down with a finger */
+let pull = null, pulled = false;
+$('sheet').addEventListener('pointerdown', (e) => {
+  pulled = false;
+  if (phone.matches && !side.matches && !$('app').classList.contains('picking') && (size === 'small' || e.target.closest('#tabs'))) pull = { y: e.clientY, h: $('sheet').offsetHeight, from: SIZES.indexOf(size), by: 0 };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!pull) return;
+  pull.by = pull.y - e.clientY; if (!pulled && Math.abs(pull.by) < 8) return;
+  if (!pulled) { pulled = true; if (size === 'small' && pull.by > 0) setSize('half', 0); }
+  $('sheet').style.height = `${Math.max(60, Math.min($('sheet').parentElement.offsetHeight * 0.82, pull.h + pull.by))}px`;
+});
+for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => {
+  if (pull && pulled) { const far = Math.abs(pull.by), steps = far > $('sheet').parentElement.offsetHeight * 0.5 ? 2 : far > 36 ? 1 : 0; const h = $('sheet').offsetHeight; $('sheet').style.height = ''; setSize(SIZES[Math.max(0, Math.min(2, pull.from + Math.sign(pull.by) * steps))], h); }
+  pull = null;
+});
+$('sheet').addEventListener('click', (e) => { if (pulled) { pulled = false; e.stopPropagation(); e.preventDefault(); } }, true); /* a pull is not a tap */
+$('lead').addEventListener('click', () => { if (phone.matches && size === 'small') setSize('half'); });
 $('menu').onclick = $('where').onclick = () => setMenu(true);
 $('menu-close').onclick = $('scrim').onclick = () => setMenu(false);
-$('grow').onclick = () => setBig(!$('app').classList.contains('big'));
+$('grow').onclick = () => step(1);
+$('shrink').onclick = () => step(-1);
 $('tabs').addEventListener('click', (e) => { const tab = e.target.closest('[data-tab]')?.dataset.tab; if (tab) setTab(tab); });
 $('find').onclick = () => { if ($('app').classList.toggle('finding')) $('search').focus(); else closeSearch(); };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('app').classList.contains('menu-open')) setMenu(false); else if (closeSmall()) return; else if ((state.spot || state.group) && e.target !== $('search')) closePicked(); else if ($('app').classList.contains('map-alone')) setMapOnly(false); else if (phone.matches && size !== 'small' && e.target !== $('search')) setSize('small'); });
 
 /* Search */
 let found = [];
 function search() {
-  const q = $('search').value.trim().toLowerCase(), hit = (...s) => s.join(' ').toLowerCase().includes(q);
+  const q = $('search').value.trim().toLowerCase(), split = (s) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean), words = split(q);
+  /* Every word typed must start a word in the text, so "choo" does not find "school" */
+  const hit = (...s) => { const text = split(s.join(' ')); return words.length > 0 && words.every((w) => text.some((t) => t.startsWith(w))); };
+  const says = (t) => t.items.filter((i) => hit(i.title, i.detail)).length; /* the topic with most to say on it comes first */
+  /* Broad answers first: areas and topics, then places, facts and single projects */
   found = !q ? [] : [
+    ...zones.filter((z) => hit(z.name, z.keywords)).slice(0, 2).map((z) => ({ name: z.name, sub: 'Area', to: { theme: 'home', zone: z.id } })),
+    ...themes.filter((t) => hit(t.name, t.keywords, t.question)).sort((a, b) => says(b) - says(a)).slice(0, 2).map((t) => ({ name: t.name, sub: 'Topic', to: { theme: t.id, zone: null } })),
+    ...spots.places.filter((p) => !p.note && hit(p.name) || (!p.note && q.length > 3 && hit(category[p.category].name))).slice(0, 3).map((p) => ({ name: p.name, sub: `${category[p.category].name} in ${zoneById[p.zone].name}`, spot: p })),
+    ...themes.filter((t) => t.id !== 'home').flatMap((t) => t.items.filter((i) => hit(i.title, i.detail)).map((i) => ({ name: `${i.title}, ${zoneById[i.zone].name}`, sub: t.name, to: { theme: t.id, zone: i.zone } }))).slice(0, 2),
     ...works.projects.filter((p) => q.length > 2 && hit(p.name)).slice(0, 4).map((p) => { const s = works.points.find((x) => x.project === p); return { name: p.name, sub: `County project${s ? (s.zone ? ` in ${zoneById[s.zone].name}` : ', outside the five areas') : ', outside this map'}`, project: s, off: !s }; }),
-    ...spots.places.filter((p) => !p.note && hit(p.name) || (!p.note && q.length > 3 && hit(category[p.category].name))).slice(0, 5).map((p) => ({ name: p.name, sub: `${category[p.category].name} in ${zoneById[p.zone].name}`, spot: p })),
-    ...zones.filter((z) => hit(z.name, z.keywords)).map((z) => ({ name: z.name, sub: 'Area', to: { theme: 'home', zone: z.id } })),
-    ...themes.filter((t) => hit(t.name, t.keywords, t.question)).map((t) => ({ name: t.name, sub: 'Topic', to: { theme: t.id, zone: null } })),
-    ...themes.filter((t) => t.id !== 'home').flatMap((t) => t.items.filter((i) => hit(i.title, i.detail)).map((i) => ({ name: `${i.title}, ${zoneById[i.zone].name}`, sub: t.name, to: { theme: t.id, zone: i.zone } })))
   ].slice(0, 8);
+  $('found').textContent = q ? `${found.length} found` : '';
   $('results').hidden = !q;
   $('results').innerHTML = found.map((r, n) => `<button type="button" data-n="${n}"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></button>`).join('') || '<p>Nothing found. Try “water” or “Kibaoni”.</p>';
 }
-const open = (r) => { closeSearch(); if (r.spot) showSpot(r.spot); else if (r.to) go(r.to); else { go({ theme: 'proj', zone: null, map: 'works' }); if (r.off) setTab('details'); else isolate(r.project, 2.6); } if (!document.activeElement?.offsetParent) focusFirst(fallback()); };
+const open = (r) => { closeSearch(); if (r.spot) showSpot(r.spot); else if (r.to) go(r.to); else { go({ theme: 'proj', zone: null, map: 'works' }); if (r.off) { setTab('details'); setSize('half'); } else isolate(r.project, 2.6); } if (!document.activeElement?.offsetParent) focusFirst(fallback()); };
 const closeSearch = () => { $('search').value = ''; search(); };
 $('search').addEventListener('input', search);
 $('search').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); if (e.key === 'Enter' && found[0]) open(found[0]); });
@@ -343,30 +550,49 @@ document.addEventListener('click', (e) => { if (!e.target.closest('.search')) $(
 /* Message carousel */
 function showMessage(step = 0) {
   state.message = (state.message + step + messages.length) % messages.length;
-  const m = messages[state.message];
-  $('message').innerHTML = `<b>${esc(m.tag)}</b>${esc(m.text)}`; replay($('message'));
+  const m = messages[state.message]; drawMessage(m);
   if (state.tour) go({ theme: m.theme, map: m.map, zone: m.zone });
-  $('count').textContent = `${state.message + 1} / ${messages.length}`;
+}
+function drawMessage(m) {
+  message = m;
+  $('message').innerHTML = `<b>${esc(m.tag)}</b>${esc(m.text)}`; replay($('message'));
+  $('count').textContent = m.topicOnly ? '' : `${messages.indexOf(m) + 1} / ${messages.length}`;
 }
 const setPaused = (p) => { state.paused = p; $('pause').textContent = p ? 'Play' : 'Pause'; };
-$('message').onclick = () => { const m = messages[state.message]; go({ theme: m.theme, map: m.map, zone: m.zone }); };
+/* On phones the message is one line. The first tap shows all of it, the next opens its topic */
+function setReading(on) { $('app').classList.toggle('reading', on); if (phone.matches) $('message').setAttribute('aria-expanded', on || state.tour); else $('message').removeAttribute('aria-expanded'); }
+$('message').onclick = () => { if (phone.matches && !state.tour && $('message').scrollWidth > $('message').clientWidth + 1) return setReading(true); const m = message; go({ theme: m.theme, map: m.map, zone: m.zone }); };
 $('prev').onclick = () => showMessage(-1);
 $('next').onclick = () => showMessage(1);
 $('pause').onclick = () => setPaused(!state.paused);
 $('tour').onclick = $('drawer-tour').onclick = () => {
   state.tour = !state.tour;
-  $('tour').textContent = $('drawer-tour').textContent = state.tour ? 'Stop story' : 'Play the story';
+  $('tour').querySelector('span').textContent = $('drawer-tour').textContent = state.tour ? 'Stop story' : 'Play the story';
   $('app').classList.toggle('touring', state.tour);
+  $('message').setAttribute('aria-live', state.tour ? 'polite' : 'off'); $('headline').setAttribute('aria-live', state.tour ? 'off' : 'polite');
   if (state.tour) { state.message = 0; setPaused(false); showMessage(); startTimer(); } else go({ theme: 'home', zone: null });
 };
 let timer;
-const startTimer = () => { clearInterval(timer); timer = setInterval(() => { if (!state.paused && (state.tour || !phone.matches)) showMessage(1); }, 8000); };
+const startTimer = () => { clearInterval(timer); timer = setInterval(() => { if (!state.paused && state.tour) showMessage(1); }, 8000); };
 calm.addEventListener('change', (e) => { if (e.matches) setPaused(true); });
 startTimer();
 
-const [startTheme, startZone] = location.hash.slice(1).split('/');
+const fromAddress = () => { const [t, z] = location.hash.slice(1).split('/'); return { theme: themes.some((x) => x.id === t) ? t : themes[0].id, zone: zoneById[z] ? z : null }; };
 buildMap();
+$('overlay').addEventListener('load', () => { $('map').classList.remove('waiting'); if ($('map').classList.contains('missing')) { $('map').classList.remove('missing'); draw(); } });
+$('overlay').addEventListener('error', () => { $('map').classList.remove('waiting'); pictureMissing(); });
+$('key').addEventListener('click', (e) => { if (!e.target.closest('[data-retry]')) return; $('map').classList.add('waiting'); $('overlay').removeAttribute('src'); $('overlay').src = picture().image; });
 /* The map licence and the zone note must always be on screen */
 $('credit').innerHTML = `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a> <span>Zone lines are provisional</span>`;
-go({ theme: themes.some((t) => t.id === startTheme) ? startTheme : themes[0].id, zone: zoneById[startZone] ? startZone : null });
-showMessage(); setPaused(state.paused);
+go(fromAddress()); started = true;
+window.addEventListener('popstate', () => { if (!state.tour) go(fromAddress()); }); /* Back, Forward, or a link such as #proj/kibaoni typed while the page is open */
+setPaused(state.paused);
+/* The map changes size with the window and the phone panel, so markers are grouped again */
+let mapSize = '';
+new ResizeObserver(() => requestAnimationFrame(() => {
+  const now = `${$('layer').offsetWidth} ${$('map').clientHeight}`;
+  if (now === mapSize) return; mapSize = now;
+  if (state.fit && state.zone && phone.matches) look(...fitZone(zoneById[state.zone]));
+  drawSpots();
+  if (phone.matches && state.spot) focusOn(pointById(state.spot), state.view.k); else placeLabel();
+})).observe($('map'));

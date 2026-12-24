@@ -4,12 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Sokoni Ward dashboard</title>
+<meta name="theme-color" content="#0B3A5B">
+<title>Sokoni Ward map: water, floods, heat and county projects</title>
+<meta name="description" content="Choose your area in Sokoni Ward, Kilifi. See what we know about water, floods, heat and county projects, with sources.">
+<!-- What a shared link shows, for example on WhatsApp. Change these two addresses if the site moves -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sokoni Ward map: water, floods, heat and county projects">
+<meta property="og:description" content="Choose your area in Sokoni Ward, Kilifi. See what we know about water, floods, heat and county projects, with sources.">
+<meta property="og:url" content="https://stenburgenuwa.github.io/sokoni-ward/">
+<meta property="og:image" content="https://stenburgenuwa.github.io/sokoni-ward/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Sokoni Ward and its five areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Ask for everything the first view needs at once, so slow phones wait less -->
+<link rel="modulepreload" href="js/app.js">
+<link rel="preload" as="fetch" crossorigin href="data/themes.json">
+<link rel="preload" as="fetch" crossorigin href="data/sources.json">
+<link rel="preload" as="fetch" crossorigin href="data/messages.json">
+<link rel="preload" as="fetch" crossorigin href="data/zones.geojson">
+<link rel="preload" as="fetch" crossorigin href="data/map.json">
+<link rel="preload" as="fetch" crossorigin href="data/places.json">
+<link rel="preload" as="fetch" crossorigin href="data/profiles.json">
+<link rel="preload" as="fetch" crossorigin href="data/layers.json">
+<link rel="preload" as="fetch" crossorigin href="data/projects.json">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
+<noscript><style>#app { display: none; }</style></noscript>
 </head>
 <body>
-<div id="app" class="app tab-summary">
+<noscript><p class="no-code">This map needs JavaScript. Turn it on in your browser, then open the page again.</p></noscript>
+<div id="app" class="app tab-summary size-small">
 <header class="top">
   <button type="button" id="menu" class="phone icon menu" aria-label="Open the menu" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button type="button" id="where" class="phone where"><b></b><small></small></button>
@@ -17,12 +42,14 @@
   <div class="search">
     <input id="search" type="search" autocomplete="off" placeholder="Search a place, area or topic" aria-label="Search a place, area or topic">
     <div id="results" class="results" hidden></div>
+    <span id="found" class="sr" role="status"></span>
   </div>
   <button type="button" id="find" class="phone icon" aria-label="Search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></button>
 </header>
 <div class="body">
   <nav id="drawer" class="themes" aria-label="Menu">
     <div class="phone drawer-top"><span>Sokoni Ward</span><button type="button" id="menu-close" class="icon" aria-label="Close the menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button type="button" id="rail" class="wide rail-toggle" aria-expanded="false" aria-controls="themes"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Topics</span></button>
     <h2 class="phone">Choose your area</h2>
     <div id="phone-areas" class="phone phone-areas"></div>
     <h2 class="phone">Choose a topic</h2>
@@ -32,15 +59,20 @@
   <div id="scrim" class="scrim"></div>
   <main class="main">
     <div id="sheet" class="sheet">
-      <div id="tabs" class="phone tabs"><button type="button" class="tab" data-tab="summary" aria-pressed="true">Summary</button><button type="button" class="tab" data-tab="details" aria-pressed="false">Details</button><button type="button" class="tab" data-tab="sources" aria-pressed="false">Sources</button><button type="button" id="grow" class="grow" aria-label="Show more text" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
-      <div id="lead" class="lead"><h1 id="question"></h1><p id="headline" class="answer"></p><p id="phone-means" class="phone phone-means"></p></div>
+      <div class="wide panel-head"><h2>Details</h2><button type="button" id="panel-close" class="close" aria-label="Close the details"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="tabs" class="phone tabs"><button type="button" class="tab" data-tab="summary" aria-pressed="true">Summary</button><button type="button" class="tab" data-tab="details" aria-pressed="false">Details</button><button type="button" class="tab" data-tab="sources" aria-pressed="false">Sources</button><button type="button" id="shrink" class="grow shrink" aria-label="Show more map"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" id="grow" class="grow" aria-label="More about this" aria-expanded="false"><span>More</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
+      <section id="picked" class="picked" aria-label="Chosen on the map" hidden></section>
+      <div id="lead" class="lead"><h1 id="question"></h1><p id="headline" class="answer" aria-live="polite"></p><p id="phone-means" class="phone phone-means"></p><p id="lead-figure" class="wide lead-figure"></p><button type="button" id="panel-open" class="wide panel-open-button" data-open-details aria-expanded="false" aria-controls="sheet">See details</button></div>
       <div id="figures" class="figures"></div>
       <aside id="details" class="details" aria-label="Details"></aside>
       <div id="phone-sources" class="phone phone-sources"></div>
     </div>
     <section class="map-block" aria-label="Map of Sokoni Ward">
-      <div class="pick"><span>Area</span><div id="areas" class="areas" role="group" aria-label="Choose your area"></div></div>
-      <div id="shows" class="pick shows"><span>Map shows</span><div id="pictures" class="pictures" role="group" aria-label="Choose what the map shows"></div></div>
+      <div class="tools">
+      <div class="pick"><span>Area</span><button type="button" class="wide menu-button" data-menu="areas" aria-expanded="false" aria-controls="areas"><span>Area</span><b id="area-now"></b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="areas" class="areas" role="group" aria-label="Choose your area"></div></div>
+      <div id="shows" class="pick shows"><span>Map shows</span><button type="button" class="wide menu-button" data-menu="pictures" aria-expanded="false" aria-controls="pictures"><span>Map shows</span><b id="picture-now"></b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="pictures" class="pictures" role="group" aria-label="Choose what the map shows"></div></div>
+      <button type="button" id="map-only" class="wide map-only-button" aria-pressed="false">Map only</button>
+      </div>
       <p id="means" class="means"></p>
       <div id="map" class="map">
         <div id="layer" class="layer"></div>
@@ -53,7 +85,7 @@
         <div id="key" class="key"></div>
       </div>
       <p id="credit" class="credit"></p>
-      <p id="sources" class="sources"></p>
+      <div id="sources" class="sources"></div>
     </section>
   </main>
 </div>
@@ -61,7 +93,7 @@
   <button type="button" id="message" class="message"></button>
   <span id="count" class="count"></span>
   <button type="button" id="prev" class="arrow desk" aria-label="Previous message">‹</button>
-  <button type="button" id="tour" class="tour">Play the story</button>
+  <button type="button" id="tour" class="tour"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play the story</span></button>
   <button type="button" id="pause" class="desk">Pause</button>
   <button type="button" id="next" class="arrow" aria-label="Next message">›</button>
 </section>

@@ -1,7 +1,7 @@
 {
   "order": {
     "name": "Ward boundaries order, 2012",
-    "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/LegalNotices/14-NationalAssemblyConstituenciesandCountyAssemblyWardsOrders2012.pdf"
+    "url": "https://web.archive.org/web/20240705061425/http://kenyalaw.org/kl/fileadmin/pdfdownloads/LegalNotices/14-NationalAssemblyConstituenciesandCountyAssemblyWardsOrders2012.pdf"
   },
   "voters": {
     "name": "IEBC voter register, 2022",
@@ -21,7 +21,7 @@
   },
   "forum": {
     "name": "County participation report, 2024",
-    "url": "https://kilifi.go.ke/Final%205%20-%20PUBLIC%20PARTICIPATION%20REPORT%20ADP%202025-2026.pdf"
+    "url": "https://web.archive.org/web/20241104012045/https://kilifi.go.ke/Final%205%20-%20PUBLIC%20PARTICIPATION%20REPORT%20ADP%202025-2026.pdf"
   },
   "osm": {
     "name": "OpenStreetMap, 2026",
@@ -33,7 +33,7 @@
   },
   "rap": {
     "name": "Upgrade resettlement plan, 2023",
-    "url": "https://www.kisip.go.ke/sites/default/files/2024-02/RAP%20Report%20For%20Kilifi%20.pdf"
+    "url": "https://web.archive.org/web/20260815225305/https://kisip.go.ke/sites/default/files/2024-02/RAP%20Report%20For%20Kilifi%20.pdf"
   },
   "kbc": {
     "name": "KBC, November 2024",
