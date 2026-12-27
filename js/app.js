@@ -3,14 +3,34 @@ const load = (f) => fetch(`data/${f}`).then((r) => { if (!r.ok) throw new Error(
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NONE = 'No data yet', NOT_ARRIVED = 'Some information did not arrive. Check your internet connection, then try again.';
+/* Swahili. data/sw.json holds each English text with its Swahili, so the figures and sources stay in one place.
+   Until a fluent speaker has checked it, the language button only shows when the address has ?sw. Then set SWAHILI_READY to true */
+const SWAHILI_READY = false, offerSwahili = SWAHILI_READY || new URLSearchParams(location.search).has('sw');
+const saved = () => { try { return localStorage.getItem('language'); } catch { return null; } };
+const swahili = offerSwahili && saved() === 'sw';
+const words = swahili ? await load('sw.json').catch(() => ({})) : {};
+const say = (s, v = {}) => (words[s] ?? s).replace(/\{(\w+)\}/g, (whole, k) => v[k] ?? whole);
+/* Only words people read are changed. Names used by the code, web addresses and search words stay as they are */
+const CODE = new Set(['id', 'url', 'icon', 'color', 'image', 'source', 'noteSource', 'status', 'condition', 'type', 'theme', 'map', 'zone', 'maps', 'layers', 'keywords', 'glance', 'entries', 'shape', 'category', 'topic', 'attribution']);
+const inWords = (o) => typeof o === 'string' ? words[o] ?? o : Array.isArray(o) ? o.map(inWords) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, CODE.has(k) && typeof v !== 'object' ? v : k === 'maps' || k === 'layers' || k === 'glance' || k === 'entries' ? v : inWords(v)])) : o;
+if (swahili) {
+  document.documentElement.lang = 'sw'; document.title = say(document.title);
+  const text = document.createTreeWalker($('app'), NodeFilter.SHOW_TEXT);
+  while (text.nextNode()) { const s = text.currentNode.data.trim(); if (words[s]) text.currentNode.data = words[s]; }
+  document.querySelectorAll('[aria-label], [placeholder]').forEach((el) => ['aria-label', 'placeholder'].forEach((a) => { if (words[el.getAttribute(a)]) el.setAttribute(a, words[el.getAttribute(a)]); }));
+}
+document.querySelectorAll('[data-language]').forEach((b) => {
+  b.hidden = !offerSwahili; b.textContent = swahili ? 'English' : 'Kiswahili'; b.lang = swahili ? 'en' : 'sw';
+  b.onclick = () => { try { localStorage.setItem('language', swahili ? 'en' : 'sw'); } catch { /* private window: the choice cannot be kept */ } location.reload(); };
+});
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const [themes, sources, allMessages, geo, mapInfo, spots, profiles, pictures, works] = await Promise.all(['themes.json', 'sources.json', 'messages.json', 'zones.geojson', 'map.json', 'places.json', 'profiles.json', 'layers.json', 'projects.json'].map(load)).catch((error) => {
+const [themes, sources, allMessages, geo, mapInfo, spots, profiles, pictures, works] = await Promise.all(['themes.json', 'sources.json', 'messages.json', 'zones.geojson', 'map.json', 'places.json', 'profiles.json', 'layers.json', 'projects.json'].map((f) => load(f).then(inWords))).catch((error) => {
   /* Without its data the page cannot be drawn, so say so and offer another try */
   $('app').classList.add('failed'); $('lead').setAttribute('role', 'alert');
-  $('question').textContent = 'The dashboard could not load';
-  $('headline').textContent = NOT_ARRIVED;
-  $('lead').insertAdjacentHTML('beforeend', '<button type="button" id="retry" class="full">Try again</button>');
+  $('question').textContent = say('The dashboard could not load');
+  $('headline').textContent = say(NOT_ARRIVED);
+  $('lead').insertAdjacentHTML('beforeend', `<button type="button" id="retry" class="full">${say('Try again')}</button>`);
   $('retry').onclick = () => location.reload();
   throw error;
 });
@@ -55,7 +75,7 @@ const replay = (el) => { el.classList.remove('enter'); void el.offsetWidth; el.c
 const focusFirst = (list) => list.some((el) => { el?.focus({ preventScroll: true }); return !!el && document.activeElement === el; });
 const fallback = () => phone.matches && size === 'small' ? [$('grow')] : [$('question'), $('tabs').querySelector('[aria-pressed=true]')];
 function keepFocus(redraw, leaving) {
-  const was = document.activeElement, box = was?.closest('#pictures, #details, #layers, #points'), keys = Object.entries(was?.dataset ?? {});
+  const was = document.activeElement, box = was?.closest('#pictures, #details, #layers, #points, #compare'), keys = Object.entries(was?.dataset ?? {});
   redraw();
   if (!box || was.isConnected) return;
   const same = keys.length ? [...box.querySelectorAll('button')].find((b) => keys.every(([k, v]) => b.dataset[k] === v)) : null;
@@ -64,7 +84,7 @@ function keepFocus(redraw, leaving) {
 $('question').tabIndex = -1;
 
 const icon = (path, size) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-const withUnit = (v, unit) => v === null ? 'Not surveyed' : `${v.toLocaleString('en-KE')}${unit === '%' ? '%' : unit ? ` ${unit}` : ''}`;
+const withUnit = (v, unit) => v === null ? say('Not surveyed') : `${v.toLocaleString('en-KE')}${unit === '%' ? '%' : unit ? ` ${unit}` : ''}`;
 const amount = (m, zone) => withUnit(m.values[zone], m.unit);
 const picture = () => pictureById[state.map];
 /* Is a place on the map inside a zone's outline? */
@@ -73,8 +93,8 @@ const inside = ([x, y], ring) => ring.reduce((hit, [xi, yi], i) => { const [xj, 
 const sentence = (p, z) => p.values[z.id] === null ? p.noData.replace('{zone}', z.name) : p.zoneText.replace('{zone}', z.name).replace('{v}', p.values[z.id].toLocaleString('en-KE'));
 function rank(p, z) {
   const v = p.values[z.id], all = Object.values(p.values).filter((x) => x !== null), above = all.filter((x) => x > v).length, joint = all.filter((x) => x === v).length > 1 ? 'joint ' : '';
-  if (above && all.every((x) => x >= v)) return `${joint}lowest of the ${all.length === 5 ? 'five' : 'three surveyed'} zones`;
-  return `${joint}${['', 'second ', 'third ', 'fourth '][above]}highest of the ${all.length === 5 ? 'five' : 'three surveyed'} zones`;
+  const place = above && all.every((x) => x >= v) ? 'lowest' : `${['', 'second ', 'third ', 'fourth '][above]}highest`, words = say(`${place} of the ${all.length === 5 ? 'five' : 'three surveyed'} zones`);
+  return joint ? say('joint {rank}', { rank: words }) : words;
 }
 
 let started = false;
@@ -93,7 +113,7 @@ function go(change) {
 }
 
 /* Room for the ward: beside the card on wide screens, the whole map elsewhere */
-const freeMap = () => { const m = $('map'); return wide.matches ? { w: m.clientWidth - 522, h: m.clientHeight - 118 } : phone.matches ? { w: m.clientWidth - 64, h: m.clientHeight - 116 } : { w: m.clientWidth - 110, h: m.clientHeight - 120 }; };
+const freeMap = () => { const m = $('map'); return wide.matches ? { w: m.clientWidth - 90, h: m.clientHeight - 130 } : phone.matches ? { w: m.clientWidth - 64, h: m.clientHeight - 116 } : { w: m.clientWidth - 110, h: m.clientHeight - 120 }; };
 /* Centre a zone and zoom until it fills the map */
 function fitZone(z) {
   const p = z.ring.map(frac), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]);
@@ -107,7 +127,7 @@ const profile = () => (state.theme === 'home' && state.zone ? profiles.zones[sta
 /* Map */
 let drag = null, pinch = null, drawnAt = 0, moved = false;
 function buildMap() {
-  $('layer').innerHTML = `<img src="${mapInfo.image}" alt="Street map of Sokoni Ward and Kilifi Creek" draggable="false">
+  $('layer').innerHTML = `<img src="${mapInfo.image}" alt="${say('Street map of Sokoni Ward and Kilifi Creek')}" draggable="false">
     <img id="overlay" alt="" draggable="false">
     <svg class="lines" viewBox="0 0 ${mapInfo.width} ${mapInfo.height}" aria-hidden="true">
       ${zones.map((z) => `<path class="zone" data-zone="${z.id}" vector-effect="non-scaling-stroke" d="${pathOf(z.ring)}"/>`).join('')}
@@ -121,7 +141,7 @@ function buildMap() {
 /* A picture that does not arrive must never look like "nothing here", so the colour key says so */
 function pictureMissing() {
   $('map').classList.add('missing');
-  $('key').innerHTML = `<p role="alert">${esc(NOT_ARRIVED)}</p><button type="button" data-retry>Try again</button>`;
+  $('key').innerHTML = `<p role="alert">${esc(say(NOT_ARRIVED))}</p><button type="button" data-retry>${say('Try again')}</button>`;
 }
 function look(x, y, k) {
   const half = 0.47 / k, keep = (v) => Math.min(1 - half, Math.max(half, v));
@@ -181,30 +201,40 @@ function lead(t, p) {
   if (!state.zone) return t;
   const z = zoneById[state.zone], first = itemsIn(t, z.id)[0];
   if (profile()) return profile();
-  if (p.parts) return { headline: `${sentence(p, z)}: ${p.parts[z.id].map((n, i) => `${n} ${p.partNames[i]}`).join(', ')}.`, figures: p.parts[z.id].slice(0, 3).map((n, i) => ({ value: String(n), label: `in ${p.partNames[i]} condition`, source: p.source })) };
-  if (p.compare) return { headline: `${sentence(p, z)}.`, figures: p.values[z.id] === null ? [] : [{ value: amount(p, z.id), label: `in ${z.name}, ${rank(p, z)}`, source: p.source }, { value: withUnit(p.ward, p.unit), label: p.wardLabel ?? 'for the whole ward', source: p.source }] };
-  return { headline: first ? `${z.name}: ${NAMES.test(first.title) ? first.title : first.title.charAt(0).toLowerCase() + first.title.slice(1)}` : `Nothing has been published on this topic for ${z.name} yet`, figures: [] };
+  if (p.parts) return { headline: `${sentence(p, z)}: ${p.parts[z.id].map((n, i) => `${n} ${p.partNames[i]}`).join(', ')}.`, figures: p.parts[z.id].slice(0, 3).map((n, i) => ({ value: String(n), label: say('in {x} condition', { x: p.partNames[i] }), source: p.source })) };
+  if (p.compare) return { headline: `${sentence(p, z)}.`, figures: p.values[z.id] === null ? [] : [{ value: amount(p, z.id), label: say('in {zone}, {rank}', { zone: z.name, rank: rank(p, z) }), source: p.source }, { value: withUnit(p.ward, p.unit), label: p.wardLabel ?? say('for the whole ward'), source: p.source }] };
+  return { headline: first ? `${z.name}: ${swahili || NAMES.test(first.title) ? first.title : first.title.charAt(0).toLowerCase() + first.title.slice(1)}` : say('Nothing has been published on this topic for {zone} yet', { zone: z.name }), figures: [] };
 }
 let drawnZone = null;
 function draw() { keepFocus(drawAll, drawnZone); drawnZone = state.zone; }
+/* The five areas side by side, highest first, next to the answer they support. The chosen area stays marked */
+function compareAreas(t, p) {
+  const ranked = p.compare, max = Math.max(...Object.values(p.values)), order = ranked ? [...zones].sort((a, b) => (p.values[b.id] ?? -1) - (p.values[a.id] ?? -1)) : zones;
+  return `<h2>${esc(ranked ? p.title : say('What we know by area'))}</h2>${ranked ? '' : signs}${order.map((z) => {
+    const v = p.values[z.id], list = itemsIn(t, z.id), first = list[0], on = state.zone === z.id;
+    const said = ranked ? `<span class="area-bar">${v === null ? '' : `<i style="width:${(v / max) * 100}%"></i>`}</span><em class="${v === null ? 'none' : ''}">${amount(p, z.id)}</em>` : `<span class="area-says">${first ? dot(first.status) : ''}${esc(first?.title ?? say(NONE))}${list.length > 1 ? ` +${list.length - 1}` : ''}</span>`;
+    return `<button type="button" class="area${ranked && v !== null && v === max ? ' top-area' : ''}" data-compare="${z.id}" aria-pressed="${on}"><b>${esc(z.name)}</b>${said}</button>`;
+  }).join('')}${state.zone ? `<button type="button" class="all-areas" data-compare="">${say('← Whole ward')}</button>` : ''}`;
+}
 function drawAll() {
   const t = theme(), pro = profile(), p = picture(), top = lead(t, p), z = zoneById[state.zone];
   for (const id of ['areas', 'phone-areas']) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.area === (state.zone ?? '')));
   
-  $('area-now').textContent = z ? z.name : 'Whole ward'; $('picture-now').textContent = p.name;
-  $('where').querySelector('b').textContent = z ? z.name : 'Whole ward';
-  $('where').querySelector('small').textContent = pro ? 'Everything about this area' : t.name;
-  $('question').textContent = t.question.replace('{area}', z ? z.name : 'Sokoni Ward');
+  $('area-now').textContent = z ? z.name : say('Whole ward'); $('picture-now').textContent = p.name;
+  $('where').querySelector('b').textContent = z ? z.name : say('Whole ward');
+  $('where').querySelector('small').textContent = pro ? say('Everything about this area') : t.name;
+  $('question').textContent = t.question.replace('{area}', z ? z.name : say('Sokoni Ward'));
   $('themes').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === t.id));
   if ($('headline').textContent !== top.headline) { $('headline').textContent = top.headline; replay($('lead')); replay($('figures')); }
   $('figures').innerHTML = top.figures.map((f) => `<div class="figure"><b>${esc(f.value)}</b>${tens(f.tens, f.shape)}<span>${esc(f.label)}</span></div>`).join('') + (pro ? `<div class="phone phone-card">${glance(z)}</div>` : z ? `${itemsIn(t, z.id).length ? `<div class="phone phone-card">${signs}${itemsIn(t, z.id).map(fact).join('')}</div>` : ''}` : '');
-  $('means').innerHTML = $('phone-means').innerHTML = `<b>${esc(p.name)}.</b> ${esc(p.means)} ${esc(!z ? p.wardNote : p.compare ? '' : `${sentence(p, z)}.`)}${p.dots ? ' Tap a number to see the projects there.' : ''}`;
+  $('compare').innerHTML = compareAreas(t, p);
+  $('means').innerHTML = $('phone-means').innerHTML = `<b>${esc(p.name)}.</b> ${esc(p.means)} ${esc(!z ? p.wardNote : p.compare ? '' : `${sentence(p, z)}.`)}${p.dots ? ` ${say('Tap a number to see the projects there.')}` : ''}${p.figureMeans && !z ? `<span class="figure-note"> ${say('Figure on each area:')} ${esc(p.figureMeans)}.</span>` : ''}`;
   const main = top.figures[0]; $('lead-figure').hidden = !main; $('lead-figure').innerHTML = main ? `<b>${esc(main.value)}</b> <span>${esc(main.label)}</span>` : '';
   $('map').classList.toggle('dotted', !!p.dots || t.layers.length > 0); $('app').classList.toggle('many', t.maps.length > 1); $('shows').hidden = t.maps.length < 2;
   $('pictures').innerHTML = t.maps.map((id) => `<button type="button" data-map="${id}" aria-pressed="${state.map === id}">${esc(pictureById[id].name)}</button>`).join('');
   const used = [...new Set([p.source, ...top.figures.map((f) => f.source), ...(pro ? profiles.glance.map((id) => pictureById[id].source) : []), ...(!z ? [t.chart, t.chart2].filter(Boolean).flatMap((c) => [c.source, c.noteSource]).filter(Boolean) : []), ...(t.layers.length || pro ? [spots.source, ...spots.places.filter((s) => s.source && (!z || s.zone === z.id) && (pro || t.layers.includes(s.category))).map((s) => s.source)] : [])])];
-  $('sources').innerHTML = `<button type="button" id="sources-button" aria-expanded="false" aria-controls="source-list">Sources (${used.length})${icon('M6 15l6-6 6 6', 16)}</button><div id="source-list" class="source-list" hidden>${used.map(link).join('')}</div>`;
-  $('phone-sources').innerHTML = `<p>Where this information comes from</p>${used.map(link).join('')}<p>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a>. Zone lines are provisional.</p>`;
+  $('sources').innerHTML = `<button type="button" id="sources-button" aria-expanded="false" aria-controls="source-list">${say('Sources')} (${used.length})${icon('M6 15l6-6 6 6', 16)}</button><div id="source-list" class="source-list" hidden>${used.map(link).join('')}</div>`;
+  $('phone-sources').innerHTML = `<p>${say('Where this information comes from')}</p>${used.map(link).join('')}<p>${say('Map:')} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a>. ${say('Zone lines are provisional')}.</p>`;
   for (const one of zones) document.querySelector(`.label[data-zone="${one.id}"] small`).textContent = p.compare ? amount(p, one.id) : '';
   /* A chosen zone is shown alone: everything outside its line is covered */
   $('map').classList.toggle('alone', !!z);
@@ -212,7 +242,7 @@ function drawAll() {
   document.querySelectorAll('.zone').forEach((el) => el.classList.toggle('on', el.dataset.zone === state.zone));
   document.querySelectorAll('.place').forEach((el) => { el.hidden = !!z && !inside(el.dataset.at.split(',').map(Number), z.ring); });
   if ($('overlay').getAttribute('src') !== p.image) { $('map').classList.add('waiting'); $('overlay').src = p.image; replay($('overlay')); }
-  $('key').innerHTML = p.legend.map((g) => `<span><i style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('') + `<span class="several"><i>2</i>Several ${p.dots ? 'projects' : 'places'}</span><p class="wide key-means">${esc(p.means)} ${esc(z ? '' : p.wardNote)}</p>`;
+  $('key').innerHTML = p.legend.map((g) => `<span><i style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('') + `<span class="several"><i>2</i>${say(p.dots ? 'Several projects' : 'Several places')}</span>${p.figureMeans && !z ? `<p class="figure-means"><b>${say('Figure on each area:')}</b> ${esc(p.figureMeans)}</p>` : ''}<p class="wide key-means">${esc(p.means)} ${esc(z ? '' : p.wardNote)}</p>`;
   if ($('map').classList.contains('missing')) pictureMissing();
   drawSpots();
   $('details').innerHTML = pro ? profileView(pro, zoneById[state.zone]) : state.zone ? zoneView(t, zoneById[state.zone]) : wardView(t, p);
@@ -238,7 +268,7 @@ function cluster(points, k) {
     all[a] = { x: (g.x * n + o.x * m) / (n + m), y: (g.y * n + o.y * m) / (n + m), points: [...g.points, ...o.points] }; all.splice(b, 1);
   }
 }
-const groupPin = (g) => { const n = g.points.length, kinds = new Set(g.points.map((p) => p.category)), what = g.points[0].category ? 'places' : 'projects', one = kinds.size === 1 && category[[...kinds][0]]; /* a circle of one kind keeps that kind's colour */ return `<button type="button" class="pin spot group${state.group && g.points.every((p) => state.group.includes(p.id)) ? ' on' : ''}" data-group="${g.points.map((p) => p.id).join(' ')}" aria-label="${n} ${one ? `${what}, ${esc(one.name)},` : what} close together. Open to see them." style="left:${(g.x * 100).toFixed(3)}%;top:${(g.y * 100).toFixed(3)}%"><i class="disc"${one ? ` style="background:${one.color}"` : ''}>${n}</i><span>${n} ${what} close together</span></button>`; };
+const groupPin = (g) => { const n = g.points.length, kinds = new Set(g.points.map((p) => p.category)), what = g.points[0].category ? 'places' : 'projects', one = kinds.size === 1 && category[[...kinds][0]]; /* a circle of one kind keeps that kind's colour */ return `<button type="button" class="pin spot group${state.group && g.points.every((p) => state.group.includes(p.id)) ? ' on' : ''}" data-group="${g.points.map((p) => p.id).join(' ')}" aria-label="${esc(say(one ? '{n} places, {kind}, close together. Open to see them.' : `{n} ${what} close together. Open to see them.`, { n, kind: one?.name }))}" style="left:${(g.x * 100).toFixed(3)}%;top:${(g.y * 100).toFixed(3)}%"><i class="disc"${one ? ` style="background:${one.color}"` : ''}>${n}</i><span>${say(`{n} ${what} close together`, { n })}</span></button>`; };
 const markerOf = (id) => $('points').querySelector(`[data-spot="${CSS.escape(id)}"], [data-group~="${CSS.escape(id)}"]`);
 /* The part of the map that is on screen, and what already sits on it */
 function clearMap() {
@@ -283,7 +313,7 @@ function openGroup(ids) {
   const points = ids.map(pointById), max = maxZoom(), el = $('layer'), from = $('points').contains(document.activeElement);
   if (state.view.k >= max - 0.01 || cluster(points, max).length === 1) {
     state.spot = null; state.group = ids; if (wide.matches) setPanel(true); drawSpots();
-    if (phone.matches) focusOn({ at: points[0].at }, state.view.k); else if (innerWidth < 1240) picked.scrollIntoView({ block: 'center' }); else $('sheet').scrollTop = 0;
+    if (phone.matches) focusOn({ at: points[0].at }, state.view.k); else if (innerWidth < 1240) picked.scrollIntoView({ block: 'center' }); else picked.scrollIntoView({ block: 'nearest' });
     focusFirst([picked.querySelector('h2')]); return;
   }
   state.spot = null; state.group = null; state.fit = false;
@@ -299,8 +329,8 @@ function closePicked(toList) {
   state.spot = null; if (!list) state.group = null;
   drawSpots(); focusFirst(list ? [picked.querySelector(`[data-pick="${id}"]`)] : [id && markerOf(id), ...fallback()]);
 }
-const CLOSE = `<button type="button" class="close" data-close aria-label="Close">${icon('M6 6l12 12M18 6L6 18', 20)}</button>`;
-const areaName = (p) => p.zone ? zoneById[p.zone].name : 'Outside the five areas';
+const CLOSE = `<button type="button" class="close" data-close aria-label="${say('Close')}">${icon('M6 6l12 12M18 6L6 18', 20)}</button>`;
+const areaName = (p) => p.zone ? zoneById[p.zone].name : say('Outside the five areas');
 let listAt = 0;
 function drawPicked() {
   const p = state.spot && phone.matches ? pointById(state.spot) : null, list = p ? null : state.group, show = !!(p || list);
@@ -309,9 +339,9 @@ function drawPicked() {
   const was = $('app').classList.contains('picking'), now = phone.matches && show; if (now && !was) listAt = $('sheet').scrollTop;
   $('app').classList.toggle('picking', now); picked.hidden = !show; picked.classList.toggle('card', !phone.matches);
   const html = p ? `<div class="chosen" data-chosen="${esc(state.spot)}"><div class="picked-top"><h2 tabindex="-1">${esc(p.name)}</h2>${CLOSE}</div>
-      <p class="state">${p.condition ? `${sign(p.condition, 13)}<b>${esc(works.conditions[p.condition].name)}${p.condition === 'mixed' ? '' : ' condition'}</b>` : `${signOf(p, 13)}<b>${esc(category[p.category].name)}</b>`}<span>${esc(areaName(p))}</span></p>${p.note ? `<p>${esc(p.note)}</p>` : ''}
-      ${state.group ? `<button type="button" class="back-list" data-back>← Back to the list (${state.group.length})</button>` : ''}</div>`
-    : list ? `<div class="picked-top"><h2 tabindex="-1">${pointById(list[0]).category ? 'Places' : 'Projects'} at this spot (${list.length})</h2>${CLOSE}</div>${list.map(pointById).map((q) => `<button type="button" class="project" data-pick="${q.id}" aria-pressed="${state.spot === q.id}">${signOf(q, 12)}<span><b>${esc(q.name)}</b><small>${esc(q.note ?? category[q.category].name)}</small></span></button>`).join('')}` : '';
+      <p class="state">${p.condition ? `${sign(p.condition, 13)}<b>${esc(p.condition === 'mixed' ? works.conditions.mixed.name : say('{x} condition', { x: works.conditions[p.condition].name }))}</b>` : `${signOf(p, 13)}<b>${esc(category[p.category].name)}</b>`}<span>${esc(areaName(p))}</span></p>${p.note ? `<p>${esc(p.note)}</p>` : ''}
+      ${state.group ? `<button type="button" class="back-list" data-back>${say('← Back to the list ({n})', { n: state.group.length })}</button>` : ''}</div>`
+    : list ? `<div class="picked-top"><h2 tabindex="-1">${say(pointById(list[0]).category ? 'Places at this spot ({n})' : 'Projects at this spot ({n})', { n: list.length })}</h2>${CLOSE}</div>${list.map(pointById).map((q) => `<button type="button" class="project" data-pick="${q.id}" aria-pressed="${state.spot === q.id}">${signOf(q, 12)}<span><b>${esc(q.name)}</b><small>${esc(q.note ?? category[q.category].name)}</small></span></button>`).join('')}` : '';
   if (picked.dataset.shown !== html) { picked.innerHTML = html; picked.dataset.shown = html; if (phone.matches) $('sheet').scrollTop = was && !now ? listAt : 0; }
 }
 picked.addEventListener('click', (e) => {
@@ -323,17 +353,17 @@ function drawSpots() { keepFocus(drawPins); }
 /* The kinds of place are folded behind one button, so they do not cover the map until asked for */
 let kindsOpen = false;
 function closeKinds() { kindsOpen = false; const d = $('layers').querySelector('.kinds'); if (d) d.open = false; }
-const wrapKinds = (list, on) => !list.length ? '' : `<details class="kinds"${kindsOpen ? ' open' : ''}><summary>${phone.matches ? 'Places' : 'Places on the map'} (${on < list.length ? `${on} of ` : ''}${list.length} kind${list.length > 1 ? 's' : ''})</summary>${list.join('')}</details>`;
+const wrapKinds = (list, on) => !list.length ? '' : `<details class="kinds"${kindsOpen ? ' open' : ''}><summary>${say(phone.matches ? 'Places ({n} kinds)' : 'Places on the map ({n} kinds)', { n: on < list.length ? say('{on} of {n}', { on, n: list.length }) : list.length }).replace('(1 kinds)', '(1 kind)')}</summary>${list.join('')}</details>`;
 function drawPins() {
   drawnAt = state.view.k;
   $('map').classList.toggle('spotted', !!state.spot);
   const t = theme(), here = (p) => !state.zone || p.zone === state.zone, count = (c) => spots.places.filter((p) => p.category === c && here(p)).length;
   const dots = picture().dots, seen = works.points.filter((p) => here(p));
   $('layers').innerHTML = dots
-    ? `<select class="kind" aria-label="Choose a kind of project">${[{ id: 'all', name: 'All projects' }, ...works.types].map((k) => [k, new Set(seen.filter((p) => k.id === 'all' || p.type === k.id).map((p) => p.project)).size]).filter(([, n]) => n).map(([k, n]) => `<option value="${k.id}"${state.kind === k.id ? ' selected' : ''}>${esc(k.name)} (${n})</option>`).join('')}</select>`
+    ? `<select class="kind" aria-label="${say('Choose a kind of project')}">${[{ id: 'all', name: say('All projects') }, { id: IDLE, name: say('Not in use') }, ...works.types].map((k) => [k, new Set(seen.filter((p) => ofKind(p, k.id)).map((p) => p.project)).size]).filter(([, n]) => n).map(([k, n]) => `<option value="${k.id}"${state.kind === k.id ? ' selected' : ''}>${esc(k.name)} (${n})</option>`).join('')}</select>`
     : wrapKinds((profile() ? [] : t.layers.filter(count)).map((c) => `<button type="button" class="cat" data-layer="${c}" aria-pressed="${!state.hidden.has(c)}"><i class="badge" style="background:${category[c].color}">${icon(category[c].icon, 14)}</i>${esc(category[c].name)} ${count(c)}</button>`), t.layers.filter((c) => count(c) && !state.hidden.has(c)).length);
   if (dots) {
-    const shown = seen.filter((p) => state.kind === 'all' || p.type === state.kind), chosen = shown.find((p) => p.id === state.spot);
+    const shown = seen.filter((p) => ofKind(p, state.kind)), chosen = shown.find((p) => p.id === state.spot);
     $('points').innerHTML = cluster(shown.filter((p) => p !== chosen), state.view.k).map((g) => g.points.length > 1 ? groupPin(g) : g.points[0]).concat(chosen ?? []).map((p) => {
       if (typeof p === 'string') return p;
       const c = works.conditions[p.condition];
@@ -361,13 +391,18 @@ function showSpot(p) {
   go({ theme: themes.find((t) => t.layers.includes(p.category)).id, zone: null });
   state.hidden.clear(); choose(p.name, 2.4);
 }
+/* Not in use: every entry the county list has for the project says so. This is the 21 in the headline */
+const IDLE = 'idle', idle = (project) => project.entries.every((e) => e.status.endsWith('not in use'));
+const ofKind = (p, kind) => kind === 'all' || (kind === IDLE ? idle(p.project) : p.type === kind);
 /* The full project list, by kind. A name opens its circle on the map */
 function projectList(z) {
   const row = (q, spot) => { const inner = `<i class="dot" style="background:${works.conditions[q.condition].color}"></i><span><b>${esc(q.name)}</b><small>${esc(q.note)}</small></span>`; return spot ? `<button type="button" class="project" data-project="${spot.id}">${inner}</button>` : `<div class="project">${inner}</div>`; };
   const folds = works.types.map((k) => [k, works.projects.filter((q) => q.type === k.id).map((q) => [q, works.points.find((s) => s.project === q && (!z || s.zone === z.id))]).filter(([, s]) => s)]).filter(([, l]) => l.length)
     .map(([k, l]) => `<details class="fold"><summary>${esc(k.name)} (${l.length})</summary>${l.map(([q, s]) => row(q, s)).join('')}</details>`).join('');
   const off = works.projects.filter((q) => !q.spots.length);
-  return `<div class="card"><h2>${z ? `Projects in ${esc(z.name)}` : 'Find a project'}</h2><p class="unit">Tap a name to see it on the map</p>${folds}${z ? '' : `<details class="fold"><summary>Outside this map (${off.length})</summary>${off.map((q) => row(q)).join('')}</details>`}</div>`;
+  const unused = works.projects.filter(idle).map((q) => [q, works.points.find((s) => s.project === q && (!z || s.zone === z.id))]).filter(([, s]) => s || !z);
+  const unusedFold = unused.length ? `<details class="fold"><summary>${say('Not in use')} (${unused.length})</summary>${unused.map(([q, s]) => row(q, s)).join('')}</details>` : '';
+  return `<div class="card"><h2>${z ? esc(say('Projects in {zone}', { zone: z.name })) : say('Find a project')}</h2><p class="unit">${say('Tap a name to see it on the map')}</p>${unusedFold}${folds}${z ? '' : `<details class="fold"><summary>${say('Outside this map ({n})', { n: off.length })}</summary>${off.map((q) => row(q)).join('')}</details>`}</div>`;
 }
 const isolate = (p, k) => { state.kind = 'all'; choose(p.id, k); };
 function metric(m) {
@@ -375,28 +410,24 @@ function metric(m) {
   return `<div class="card"><h2>${esc(m.title)}</h2>${zones.map((z) => { const v = m.values[z.id]; return `<button type="button" class="row${v === max ? ' most' : ''}" data-go-zone="${z.id}"><b>${esc(z.name)}</b><span class="track">${m.parts ? m.parts[z.id].map((n, i) => `<i style="${wide(n)};background:${m.partColors[i]}"></i>`).join('') : `<i style="${wide(v ?? 0)}"></i>`}</span><em>${amount(m, z.id)}</em></button>`; }).join('')}</div>`;
 }
 function glance(z) {
-  return `<h2>${esc(z.name)} at a glance</h2>${profiles.glance.map((id) => pictureById[id]).map((p) => {
+  return `<h2>${esc(say('{zone} at a glance', { zone: z.name }))}</h2>${profiles.glance.map((id) => pictureById[id]).map((p) => {
     const max = Math.max(...Object.values(p.values), p.ward), pc = (v) => `${(v / max) * 100}%`;
-    return `<div class="compare"><span>${esc(p.title)}</span><b>${amount(p, z.id)}</b><div class="track">${p.values[z.id] === null ? '' : `<i style="width:${pc(p.values[z.id])}"></i><u style="left:${pc(p.ward)}"></u>`}</div><small>${p.wardLabel ? 'Surveyed' : 'Ward'} ${withUnit(p.ward, p.unit)}</small></div>`;
+    return `<div class="compare"><span>${esc(p.title)}</span><b>${amount(p, z.id)}</b><div class="track">${p.values[z.id] === null ? '' : `<i style="width:${pc(p.values[z.id])}"></i><u style="left:${pc(p.ward)}"></u>`}</div><small>${say(p.wardLabel ? 'Surveyed' : 'Ward')} ${withUnit(p.ward, p.unit)}</small></div>`;
   }).join('')}`;
 }
 /* "!" for a problem, "i" for information, with the same words for screen readers */
-const STATUS = { challenge: 'Problem reported', info: 'Information' };
+const STATUS = { challenge: say('Problem reported'), info: say('Information') };
 const dot = (status) => `<i class="dot ${status ?? 'none'}">${STATUS[status] ? `<span class="sr">${STATUS[status]}: </span>` : ''}</i>`;
-const signs = '<p class="signs"><span><i class="dot challenge"></i>Problem reported</span><span><i class="dot info"></i>Information</span></p>';
+const signs = `<p class="signs"><span><i class="dot challenge"></i>${STATUS.challenge}</span><span><i class="dot info"></i>${STATUS.info}</span></p>`;
 function wardView(t, p) {
-  const rows = zones.map((z) => {
-    const list = itemsIn(t, z.id), first = list[0];
-    return `<button type="button" class="row" data-go-zone="${z.id}">${dot(first?.status)}<b>${esc(z.name)}</b><span class="${first ? '' : 'muted'}">${esc(first?.title ?? NONE)}${list.length > 1 ? ` +${list.length - 1}` : ''}</span></button>`;
-  }).join('');
-  return `${p.compare ? metric(p) : `<div class="card"><h2>What we know by area</h2>${signs}${rows}</div>`}${p.dots ? projectList() : ''}${[t.chart, t.chart2].filter(Boolean).map(chart).join('')}${t.gaps.length ? gaps(t.gaps) : ''}`;
+  return `${p.parts ? metric(p) : ''}${p.dots ? projectList() : ''}${[t.chart, t.chart2].filter(Boolean).map(chart).join('')}${t.gaps.length ? gaps(t.gaps) : ''}`;
 }
 function chart(c) {
   const max = Math.max(...c.rows.map((r) => r.value));
   return `<div class="card"><h2>${esc(c.title)}</h2><p class="unit">${esc(c.unit)}${c.note ? `. ${esc(c.note)}` : ''}</p>${c.rows.map((r, i) => `<div class="bar${i === c.highlight ? ' on' : ''}"><span>${esc(r.label)}</span><div class="track"><i style="width:${(r.value / max) * 100}%"></i></div><em>${r.value.toLocaleString('en-KE')}</em></div>`).join('')}</div>`;
 }
-const gaps = (list) => `<div class="card gaps"><h2>What we still do not know</h2><ul>${list.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>`;
-const fact = (i) => `<div class="fact">${dot(i.status)}<div><h3>${esc(i.title)}</h3><p>${esc(i.detail)}${i.source === 'un' ? ' (Surveyed settlement only.)' : ''} ${link(i.source)}</p></div></div>`;
+const gaps = (list) => `<div class="card gaps"><h2>${say('What we still do not know')}</h2><ul>${list.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>`;
+const fact = (i) => `<div class="fact">${dot(i.status)}<div><h3>${esc(i.title)}</h3><p>${esc(i.detail)}${i.source === 'un' ? ` ${say('(Surveyed settlement only.)')}` : ''} ${link(i.source)}</p></div></div>`;
 function profileView(pro, z) {
   const here = spots.places.filter((p) => p.zone === z.id), seen = new Set();
   const places = spots.categories.map((c) => [c, here.filter((p) => p.category === c.id)]).filter(([, l]) => l.length)
@@ -404,15 +435,15 @@ function profileView(pro, z) {
   const all = themes.flatMap((t) => itemsIn(t, z.id)).filter((i) => i.topic && !seen.has(i.title) && seen.add(i.title));
   const parts = profiles.sections.map((s) => [s, all.filter((i) => i.topic === s.id)]).filter(([, l]) => l.length)
     .map(([s, l]) => `<details class="fold"><summary>${esc(s.name)}</summary>${l.map(fact).join('')}</details>`).join('');
-  return `<div class="card"><button type="button" class="back" data-go-zone="">← Whole ward</button><h2 class="zone-name">${esc(z.name)}</h2><p class="zone-about">${esc(z.about)}</p><div class="desk-only">${glance(z)}</div>
-    <details class="fold"><summary>Places on the map</summary>${places || '<p class="note">No places are mapped in this zone yet.</p>'}</details>${parts}
-    <details class="fold"><summary>Across the town</summary>${profiles.townWide.map((n) => `<p class="note">${esc(n.text)} ${link(n.source)}</p>`).join('')}</details>
+  return `<div class="card"><button type="button" class="back" data-go-zone="">${say('← Whole ward')}</button><h2 class="zone-name">${esc(z.name)}</h2><p class="zone-about">${esc(z.about)}</p><div class="desk-only">${glance(z)}</div>
+    <details class="fold"><summary>${say('Places on the map')}</summary>${places || `<p class="note">${say('No places are mapped in this zone yet.')}</p>`}</details>${parts}
+    <details class="fold"><summary>${say('Across the town')}</summary>${profiles.townWide.map((n) => `<p class="note">${esc(n.text)} ${link(n.source)}</p>`).join('')}</details>
     ${gaps(pro.gaps)}</div>`;
 }
 function zoneView(t, z) {
-  const facts = itemsIn(t, z.id).map(fact).join('') || '<p class="fact">No published information was found for this zone on this theme.</p>';
-  return `<div class="card"><button type="button" class="back" data-go-zone="">← Whole ward</button><h2 class="zone-name">${esc(z.name)}</h2><p class="zone-about">${esc(z.about)}</p>${signs}${facts}
-    <button type="button" class="full" data-go-theme="home">Everything about ${esc(z.name)}</button></div>${picture().dots ? projectList(z) : ''}`;
+  const facts = itemsIn(t, z.id).map(fact).join('') || `<p class="fact">${say('No published information was found for this zone on this theme.')}</p>`;
+  return `<div class="card"><button type="button" class="back" data-go-zone="">${say('← Whole ward')}</button><h2 class="zone-name">${esc(z.name)}</h2><p class="zone-about">${esc(z.about)}</p>${signs}${facts}
+    <button type="button" class="full" data-go-theme="home">${esc(say('Everything about {zone}', { zone: z.name }))}</button></div>${picture().dots ? projectList(z) : ''}`;
 }
 $('details').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -426,8 +457,10 @@ $('details').addEventListener('click', (e) => {
   if ('goZone' in b.dataset) go({ zone: b.dataset.goZone || null }); else if (b.dataset.goTheme) go({ theme: b.dataset.goTheme, zone: state.zone });
 });
 
+$('compare').addEventListener('click', (e) => { const b = e.target.closest('[data-compare]'); if (!b) return; const id = b.dataset.compare; go({ zone: id && id !== state.zone ? id : null, map: state.map }); });
+
 /* Area picker: beside the map on wide screens, in the menu on phones */
-const areas = [{ id: '', name: 'Whole ward' }, ...zones];
+const areas = [{ id: '', name: say('Whole ward') }, ...zones];
 $('areas').innerHTML = areas.map((z) => `<button type="button" data-area="${z.id}">${esc(z.name)}</button>`).join('');
 $('phone-areas').innerHTML = $('areas').innerHTML;
 const pickArea = (id) => go({ zone: id || null, map: state.map });
@@ -446,12 +479,12 @@ menus.forEach((b) => {
   b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; if (on) setSize('small'); setMap(on ? b.dataset.menu : null); if (on) focusFirst([$(b.dataset.menu).querySelector('[aria-pressed=true]')]); };
   $(b.dataset.menu).addEventListener('click', (e) => { if ((wide.matches || phone.matches) && e.target.closest('button')) { setMap(null); b.focus({ preventScroll: true }); } });
 });
-function setPanel(on) { $('app').classList.toggle('panel-open', on); $('panel-open').setAttribute('aria-expanded', on); $('panel-open').textContent = on ? 'Hide details' : 'See details'; if (state.zone && !state.spot) look(...fitZone(zoneById[state.zone])); }
+function setPanel(on) { $('app').classList.toggle('panel-open', on); $('panel-open').setAttribute('aria-expanded', on); $('panel-open').textContent = say(on ? 'Hide details' : 'See details'); if (state.zone && !state.spot) look(...fitZone(zoneById[state.zone])); }
 $('panel-open').onclick = () => { const on = !$('app').classList.contains('panel-open'); setPanel(on); if (on) $('sheet').scrollTop = 0; };
 $('panel-close').onclick = () => { setPanel(false); $('panel-open').focus({ preventScroll: true }); };
 function showSources(on) { const b = $('sources-button'); if (!b) return; b.setAttribute('aria-expanded', on); $('source-list').hidden = !on; }
 $('sources').addEventListener('click', (e) => { if (e.target.closest('#sources-button')) showSources($('source-list').hidden); });
-function setMapOnly(on) { $('app').classList.toggle('map-alone', on); $('map-only').setAttribute('aria-pressed', on); $('map-only').textContent = on ? 'Show everything' : 'Map only'; }
+function setMapOnly(on) { $('app').classList.toggle('map-alone', on); $('map-only').setAttribute('aria-pressed', on); $('map-only').textContent = say(on ? 'Show everything' : 'Map only'); }
 $('map-only').onclick = () => setMapOnly(!$('app').classList.contains('map-alone'));
 document.addEventListener('click', (e) => {
   if (!e.target.isConnected) return;
@@ -489,7 +522,7 @@ const SIZES = ['small', 'half', 'full'];
 function setSize(name, from = $('sheet').offsetHeight) {
   const had = document.activeElement; size = side.matches ? 'half' : name;
   for (const n of SIZES) $('app').classList.toggle(`size-${n}`, n === size);
-  $('grow').setAttribute('aria-expanded', size !== 'small'); $('grow').setAttribute('aria-label', size === 'small' ? 'More about this' : 'Show more text');
+  $('grow').setAttribute('aria-expanded', size !== 'small'); $('grow').setAttribute('aria-label', say(size === 'small' ? 'More about this' : 'Show more text'));
   const to = $('sheet').offsetHeight;
   if (from && phone.matches && !side.matches && !calm.matches && Math.abs(to - from) > 2) $('sheet').animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 300, easing: 'cubic-bezier(.2, .7, .2, 1)' });
   if (phone.matches && (had === $('grow') || had === $('shrink'))) focusFirst([had, $('grow'), $('shrink')]);
@@ -530,15 +563,15 @@ function search() {
   const says = (t) => t.items.filter((i) => hit(i.title, i.detail)).length; /* the topic with most to say on it comes first */
   /* Broad answers first: areas and topics, then places, facts and single projects */
   found = !q ? [] : [
-    ...zones.filter((z) => hit(z.name, z.keywords)).slice(0, 2).map((z) => ({ name: z.name, sub: 'Area', to: { theme: 'home', zone: z.id } })),
-    ...themes.filter((t) => hit(t.name, t.keywords, t.question)).sort((a, b) => says(b) - says(a)).slice(0, 2).map((t) => ({ name: t.name, sub: 'Topic', to: { theme: t.id, zone: null } })),
-    ...spots.places.filter((p) => !p.note && hit(p.name) || (!p.note && q.length > 3 && hit(category[p.category].name))).slice(0, 3).map((p) => ({ name: p.name, sub: `${category[p.category].name} in ${zoneById[p.zone].name}`, spot: p })),
+    ...zones.filter((z) => hit(z.name, z.keywords)).slice(0, 2).map((z) => ({ name: z.name, sub: say('Area'), to: { theme: 'home', zone: z.id } })),
+    ...themes.filter((t) => hit(t.name, t.keywords, t.question)).sort((a, b) => says(b) - says(a)).slice(0, 2).map((t) => ({ name: t.name, sub: say('Topic'), to: { theme: t.id, zone: null } })),
+    ...spots.places.filter((p) => !p.note && hit(p.name) || (!p.note && q.length > 3 && hit(category[p.category].name))).slice(0, 3).map((p) => ({ name: p.name, sub: say('{kind} in {zone}', { kind: category[p.category].name, zone: zoneById[p.zone].name }), spot: p })),
     ...themes.filter((t) => t.id !== 'home').flatMap((t) => t.items.filter((i) => hit(i.title, i.detail)).map((i) => ({ name: `${i.title}, ${zoneById[i.zone].name}`, sub: t.name, to: { theme: t.id, zone: i.zone } }))).slice(0, 2),
-    ...works.projects.filter((p) => q.length > 2 && hit(p.name)).slice(0, 4).map((p) => { const s = works.points.find((x) => x.project === p); return { name: p.name, sub: `County project${s ? (s.zone ? ` in ${zoneById[s.zone].name}` : ', outside the five areas') : ', outside this map'}`, project: s, off: !s }; }),
+    ...works.projects.filter((p) => q.length > 2 && hit(p.name)).slice(0, 4).map((p) => { const s = works.points.find((x) => x.project === p); return { name: p.name, sub: s ? (s.zone ? say('County project in {zone}', { zone: zoneById[s.zone].name }) : say('County project, outside the five areas')) : say('County project, outside this map'), project: s, off: !s }; }),
   ].slice(0, 8);
-  $('found').textContent = q ? `${found.length} found` : '';
+  $('found').textContent = q ? say('{n} found', { n: found.length }) : '';
   $('results').hidden = !q;
-  $('results').innerHTML = found.map((r, n) => `<button type="button" data-n="${n}"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></button>`).join('') || '<p>Nothing found. Try “water” or “Kibaoni”.</p>';
+  $('results').innerHTML = found.map((r, n) => `<button type="button" data-n="${n}"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></button>`).join('') || `<p>${say('Nothing found. Try “water” or “Kibaoni”.')}</p>`;
 }
 const open = (r) => { closeSearch(); if (r.spot) showSpot(r.spot); else if (r.to) go(r.to); else { go({ theme: 'proj', zone: null, map: 'works' }); if (r.off) { setTab('details'); setSize('half'); } else isolate(r.project, 2.6); } if (!document.activeElement?.offsetParent) focusFirst(fallback()); };
 const closeSearch = () => { $('search').value = ''; search(); };
@@ -558,7 +591,7 @@ function drawMessage(m) {
   $('message').innerHTML = `<b>${esc(m.tag)}</b>${esc(m.text)}`; replay($('message'));
   $('count').textContent = m.topicOnly ? '' : `${messages.indexOf(m) + 1} / ${messages.length}`;
 }
-const setPaused = (p) => { state.paused = p; $('pause').textContent = p ? 'Play' : 'Pause'; };
+const setPaused = (p) => { state.paused = p; $('pause').textContent = say(p ? 'Play' : 'Pause'); };
 /* On phones the message is one line. The first tap shows all of it, the next opens its topic */
 function setReading(on) { $('app').classList.toggle('reading', on); if (phone.matches) $('message').setAttribute('aria-expanded', on || state.tour); else $('message').removeAttribute('aria-expanded'); }
 $('message').onclick = () => { if (phone.matches && !state.tour && $('message').scrollWidth > $('message').clientWidth + 1) return setReading(true); const m = message; go({ theme: m.theme, map: m.map, zone: m.zone }); };
@@ -567,7 +600,7 @@ $('next').onclick = () => showMessage(1);
 $('pause').onclick = () => setPaused(!state.paused);
 $('tour').onclick = $('drawer-tour').onclick = () => {
   state.tour = !state.tour;
-  $('tour').querySelector('span').textContent = $('drawer-tour').textContent = state.tour ? 'Stop story' : 'Play the story';
+  $('tour').querySelector('span').textContent = $('drawer-tour').textContent = say(state.tour ? 'Stop story' : 'Play the story');
   $('app').classList.toggle('touring', state.tour);
   $('message').setAttribute('aria-live', state.tour ? 'polite' : 'off'); $('headline').setAttribute('aria-live', state.tour ? 'off' : 'polite');
   if (state.tour) { state.message = 0; setPaused(false); showMessage(); startTimer(); } else go({ theme: 'home', zone: null });
@@ -583,7 +616,7 @@ $('overlay').addEventListener('load', () => { $('map').classList.remove('waiting
 $('overlay').addEventListener('error', () => { $('map').classList.remove('waiting'); pictureMissing(); });
 $('key').addEventListener('click', (e) => { if (!e.target.closest('[data-retry]')) return; $('map').classList.add('waiting'); $('overlay').removeAttribute('src'); $('overlay').src = picture().image; });
 /* The map licence and the zone note must always be on screen */
-$('credit').innerHTML = `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a> <span>Zone lines are provisional</span>`;
+$('credit').innerHTML = `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a> <span>${say('Zone lines are provisional')}</span>`;
 go(fromAddress()); started = true;
 window.addEventListener('popstate', () => { if (!state.tour) go(fromAddress()); }); /* Back, Forward, or a link such as #proj/kibaoni typed while the page is open */
 setPaused(state.paused);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="theme-color" content="#0B3A5B">
+<meta name="theme-color" content="#FFFFFF">
 <title>Sokoni Ward map: water, floods, heat and county projects</title>
 <meta name="description" content="Choose your area in Sokoni Ward, Kilifi. See what we know about water, floods, heat and county projects, with sources.">
 <!-- What a shared link shows, for example on WhatsApp. Change these two addresses if the site moves -->
@@ -30,6 +30,7 @@
 <link rel="preload" as="fetch" crossorigin href="data/projects.json">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/design.css">
 <noscript><style>#app { display: none; }</style></noscript>
 </head>
 <body>
@@ -37,13 +38,14 @@
 <div id="app" class="app tab-summary size-small">
 <header class="top">
   <button type="button" id="menu" class="phone icon menu" aria-label="Open the menu" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button type="button" id="where" class="phone where"><b></b><small></small></button>
+  <button type="button" id="where" class="phone where"><b></b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><small></small></button>
   <p class="brand"><span class="brand-name">Sokoni Ward</span><span class="brand-place">Kilifi Municipality, Kenya</span></p>
   <div class="search">
     <input id="search" type="search" autocomplete="off" placeholder="Search a place, area or topic" aria-label="Search a place, area or topic">
     <div id="results" class="results" hidden></div>
     <span id="found" class="sr" role="status"></span>
   </div>
+  <button type="button" class="language" data-language hidden></button>
   <button type="button" id="find" class="phone icon" aria-label="Search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></button>
 </header>
 <div class="body">
@@ -54,6 +56,7 @@
     <div id="phone-areas" class="phone phone-areas"></div>
     <h2 class="phone">Choose a topic</h2>
     <div id="themes" class="topics"></div>
+    <button type="button" class="language phone" data-language hidden></button>
     <button type="button" id="drawer-tour" class="drawer-tour">Play the story</button>
   </nav>
   <div id="scrim" class="scrim"></div>
@@ -63,6 +66,7 @@
       <div id="tabs" class="phone tabs"><button type="button" class="tab" data-tab="summary" aria-pressed="true">Summary</button><button type="button" class="tab" data-tab="details" aria-pressed="false">Details</button><button type="button" class="tab" data-tab="sources" aria-pressed="false">Sources</button><button type="button" id="shrink" class="grow shrink" aria-label="Show more map"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" id="grow" class="grow" aria-label="More about this" aria-expanded="false"><span>More</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
       <section id="picked" class="picked" aria-label="Chosen on the map" hidden></section>
       <div id="lead" class="lead"><h1 id="question"></h1><p id="headline" class="answer" aria-live="polite"></p><p id="phone-means" class="phone phone-means"></p><p id="lead-figure" class="wide lead-figure"></p><button type="button" id="panel-open" class="wide panel-open-button" data-open-details aria-expanded="false" aria-controls="sheet">See details</button></div>
+      <section id="compare" class="compare-areas" aria-label="Compare the areas"></section>
       <div id="figures" class="figures"></div>
       <aside id="details" class="details" aria-label="Details"></aside>
       <div id="phone-sources" class="phone phone-sources"></div>
