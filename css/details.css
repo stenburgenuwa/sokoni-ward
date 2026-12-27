@@ -1,0 +1,66 @@
+/* The reading part. It goes on like the map: water with the large figures, then the lit land with the facts of each area, then water again. */
+.band .inner { max-width: 90rem; margin: auto; padding: 4.5rem 3rem; display: grid; gap: 4.75rem; }
+.sea { background: var(--sea); } .sea.ending { background: var(--deep); }
+.land { background: var(--lit); color: var(--ink); } .land .mark.info { border-color: var(--blue); } .land .mark.challenge { background: #C94A2C; } .land a { color: var(--blue); } .land :focus-visible { outline-color: var(--blue); }
+.notes .unit { margin-top: 0.5rem; max-width: 70ch; color: var(--pale); } .land .unit, .land .source, .land .mark-key { color: var(--soft); } .sea .source { color: var(--pale); }
+.nothing { font-size: 1rem; color: var(--soft); }
+
+/* The message of the topic, or what the map shows, before the figures */
+.opening { font: 600 2.375rem/1.15 var(--display); letter-spacing: -.015em; max-width: 24em; text-wrap: balance; } .opening + .figures { margin-top: -1.25rem; }
+.map-words { display: none; font-size: 1.1875rem; line-height: 1.4; max-width: 60ch; margin-bottom: -1.875rem; color: var(--pale); }
+@media (min-width: 77.5em) and (min-height: 38.75em) { .map-words { display: block; } }
+
+/* Figures: the first is the largest thing on the page */
+.figures { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem 7%; align-items: end; }
+.figures b { display: block; font: 700 3.125rem/1 var(--display); letter-spacing: -.025em; } .figures p { font-size: 1.125rem; line-height: 1.4; margin-top: 0.5rem; max-width: 36ch; } .figures .source { font-size: 0.875rem; margin-top: 0.375rem; }
+.figures .lead { grid-row: span 2; } .figures .lead b { font-size: clamp(6rem, 14vw, 13rem); line-height: .9; letter-spacing: -.045em; color: var(--sand); margin-bottom: .22em; } .figures .lead.long b { font-size: clamp(4.75rem, 9.4vw, 8.75rem); }
+.figures .lead p:not(.source) { font-size: 1.5rem; line-height: 1.3; }
+.tens { display: flex; gap: 0.3125rem; margin: 0.875rem 0 0.25rem; } .tens i { width: 1.125rem; height: 1.125rem; border: 1.5px solid var(--water-ink); } .tens .on { background: var(--sand); border-color: var(--sand); }
+
+/* Charts run the full width */
+.chart h2 { font-size: 2.375rem; } .chart > .source { margin-top: 1rem; }
+.lengths { margin-top: 1.625rem; display: grid; gap: 0.625rem; }
+.lengths > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.125rem; align-items: center; } .lengths > div > span { font-size: 1.125rem; line-height: 1.2; }
+.lengths > div > div { display: flex; align-items: center; } .lengths > div > div > i { height: 2.75rem; width: calc(var(--part) * (100% - 7rem)); background: var(--water-ink); } .lengths b { font: 700 1.75rem/1 var(--display); margin-left: 0.875rem; font-variant-numeric: tabular-nums; }
+.lengths .on > div > i { background: var(--sand); } .lengths .on b { color: var(--sand); }
+.years { margin-top: 1.625rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.5rem, 7vw, 6.875rem); border-bottom: 2px solid var(--water-ink); padding-bottom: 0; }
+.years > div { display: flex; flex-direction: column-reverse; } .years > div > div { height: 18.75rem; display: flex; flex-direction: column-reverse; } .years i { height: calc(var(--part) * (100% - 2.5rem)); background: var(--water-ink); } .years b { font: 700 1.75rem/1 var(--display); margin-bottom: 0.625rem; font-variant-numeric: tabular-nums; }
+.years .on i { background: var(--sand); } .years .on b { color: var(--sand); } .years > div > span { order: -1; padding: 0.625rem 0 0; font-size: 1.125rem; margin-bottom: -2.625rem; } .years + .source { margin-top: 3.25rem !important; }
+.split .unit { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; } .split .unit i { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.5rem; vertical-align: -2px; } .split .lengths > div > div > i { display: grid; place-items: center; font: 600 0.9375rem/1 var(--text); color: #fff; } .split i + i { border-left: 2px solid var(--lit); }
+
+/* Each area: its true outline and name on the left, what is known on the right */
+.by-area > h2, .projects > h2, .places > h2 { font-size: 2.375rem; } .mark-key { margin-top: 0.75rem; }
+.area-row { display: grid; grid-template-columns: 17rem 1fr; gap: 1.5rem 3rem; border-top: 2px solid var(--ink); padding: 1.375rem 0 2.5rem; } .mark-key + .area-row { margin-top: 1.625rem; }
+.who h3, .who button { font: 700 1.75rem/1.1 var(--display); } .who button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3125rem; } .who p { font-size: 1rem; line-height: 1.4; color: var(--soft); }
+.outline-of { display: block; margin-bottom: 0.5rem; overflow: visible; } .outline-of path { fill: var(--sea); }
+.said { min-width: 0; } .area-row .said { columns: 3 15.625rem; column-gap: 2.5rem; display: block; }
+.fold { break-inside: avoid; margin-bottom: 1.125rem; } .fold summary { display: flex; align-items: baseline; min-height: 2.75rem; font: 700 1.125rem/1.25 var(--text); padding: 0.6875rem 0; } .fold summary:hover span { text-decoration: underline; } .fold p { font-size: 1rem; line-height: 1.45; } .fold .source { margin-top: 0.25rem; font-size: 0.875rem; }
+
+/* One area */
+.about { display: flex; align-items: end; gap: 2.5rem; flex-wrap: wrap; } .about h2 { font-size: clamp(2.375rem, 5vw, 4.25rem); line-height: 1; } .about p { font-size: 1.1875rem; margin: 0.5rem 0 1.125rem; } .about .outline-of { margin: 0; }
+.facts-here { columns: 3 18.75rem; column-gap: 3rem; margin-top: 1.375rem; } .facts-here article { break-inside: avoid; border-top: 2px solid var(--ink); padding: 0.875rem 0 1.75rem; } .facts-here h3 { display: flex; align-items: baseline; font: 700 1.3125rem/1.2 var(--display); } .facts-here p { margin-top: 0.375rem; font-size: 1.0625rem; } .facts-here .source { font-size: 0.875rem; }
+.kind { border-top: 1px solid var(--line); padding: 0.25rem 0; } .kind:first-of-type { margin-top: 1.5rem; } .kind summary { font: 600 1.0625rem/1.25 var(--text); display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; } .kind summary b { color: var(--soft); font-weight: 500; } .kind p { padding-left: 2.125rem; display: flex; flex-wrap: wrap; gap: 0 1.75rem; } .kind button { font-size: 1rem; line-height: 1.25; color: var(--blue); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+/* Projects */
+.types { display: flex; flex-wrap: wrap; gap: 0 1.625rem; margin-top: 1rem; border-bottom: 2px solid var(--ink); } .types button { font-size: 1.0625rem; font-weight: 500; color: var(--blue); } .types b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--soft); }
+.types button:hover { text-decoration: underline; } .types [aria-pressed=true] { font-weight: 700; color: var(--ink); box-shadow: inset 0 -0.3125rem var(--ink); } .types [aria-pressed=true] b { font-weight: 700; color: var(--ink); }
+.project-list { columns: 3 18.75rem; column-gap: 3rem; margin-top: 0.875rem; } .project-list li { break-inside: avoid; } .project { display: flex; gap: 0.75rem; align-items: flex-start; width: 100%; padding: 0.5625rem 0; line-height: 1.3; font-size: 1rem; } .project b { font-weight: 600; display: block; } .project small { display: block; font-size: 0.875rem; color: var(--soft); margin-top: 2px; } button.project:hover b { text-decoration: underline; }
+
+/* What we do not know, and where it all comes from */
+.ending .inner { grid-template-columns: 5fr 7fr; gap: 4rem 7%; } .ending .sources:only-child { grid-column: 1 / -1; } .ending .town + .gaps + .sources { grid-column: 1 / -1; }
+.gaps li { padding: 0.8125rem 0; border-top: 1px solid var(--rule); font: 600 1.3125rem/1.25 var(--display); } .gaps ul { margin-top: 1.25rem; }
+.sources ul { columns: 2 16.25rem; column-gap: 2.5rem; margin-top: 0.75rem; } .sources li { break-inside: avoid; } .sources li a { display: inline-block; padding: 0.6875rem 0; line-height: 1.35; font-size: 1rem; } .sources li:last-child { font-size: 1rem; }
+.town > p { margin-top: 1.125rem; } .town > .source { margin-top: 2px; }
+
+@media (max-width: 77.49em) { .band .inner { padding: 3.5rem 2rem; gap: 3.75rem; } .area-row { grid-template-columns: 13rem 1fr; gap: 1.25rem 2rem; } }
+@media (max-width: 47.49em) {
+  .band .inner { padding: 2.75rem 1.25rem; gap: 3.25rem; } .figures, .ending .inner { grid-template-columns: minmax(0, 1fr); } .figures { gap: 2.125rem; }
+  .figures .lead b { font-size: clamp(5.25rem, 27vw, 7.5rem); } .figures .lead.long b { font-size: clamp(2.875rem, 16.5vw, 4.75rem); } .figures .lead p:not(.source) { font-size: 1.25rem; } .figures b { font-size: 2.5rem; }
+  .opening { font-size: 1.75rem; } .chart h2, .by-area > h2, .projects > h2, .places > h2 { font-size: 1.75rem; }
+  .lengths > div { grid-template-columns: 1fr; gap: 3px; } .lengths > div > span { font-size: 1rem; } .lengths > div > div > i { height: 1.875rem; width: calc(var(--part) * (100% - 6rem)); } .lengths b { font-size: 1.4375rem; margin-left: 0.625rem; } .split .lengths > div > div > i { width: calc(var(--part) * (100% - 3.4rem)); font-size: 0.875rem; }
+  .years > div > div { height: 13.75rem; } .years b { font-size: clamp(1.0625rem, 5.4vw, 1.375rem); } .years > div > span { font-size: 1rem; }
+  .area-row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 1.125rem 0 1.5rem; } .who { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; } .who .outline-of { grid-column: 2; grid-row: 1 / 3; zoom: .55; margin: 0; }
+  .who h3, .who button { font-size: 1.5625rem; } .area-row .said, .facts-here, .project-list { columns: 1; } .fold { margin: 0; border-top: 1px solid var(--line); } .fold summary { min-height: 3rem; align-items: center; font-weight: 600; font-size: 1.0625rem; } .fold[open] { padding-bottom: 1rem; }
+  :is(.fold, .kind) summary::after { content: ""; flex: none; width: 0.5625rem; height: 0.5625rem; margin: -0.25rem 0.3125rem 0 auto; border: solid var(--soft); border-width: 0 2px 2px 0; rotate: 45deg; } :is(.fold, .kind)[open] summary::after { rotate: -135deg; margin-top: 0.25rem; }
+  .kind { padding: 2px 0; } .types { gap: 0 1.25rem; } .about .outline-of { zoom: .7; }
+}

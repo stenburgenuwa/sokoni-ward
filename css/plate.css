@@ -1,0 +1,145 @@
+/* The plate: the map and every word standing on it. What is the same on every screen is here; where things stand is in layouts.css. */
+.plate { position: relative; background: var(--sea); overflow: clip; }
+.brand b { font: 700 1.3125rem/1.1 var(--display); } .brand span { color: var(--pale); font-size: 0.875rem; white-space: nowrap; }
+.topics button { font-size: 1rem; font-weight: 500; white-space: nowrap; color: var(--pale); position: relative; } .topics button:hover { color: var(--white); }
+.topics [data-on] { color: var(--white); font-weight: 700; } .topics [data-on]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.3125rem; height: 3px; background: var(--sand); }
+.find { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; } .find:hover, .language:hover { color: var(--sand); } .language { font-weight: 600; }
+
+/* ---------- The map ---------- */
+.map { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map.moved, .map-only .map { touch-action: none; }
+.map.dragging { cursor: grabbing; }
+.layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform var(--move); will-change: transform; }
+.layer img, .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer .beyond { overflow: visible; fill: #0A3544; } /* land carries on past the edge of the picture in one flat colour */
+.hatching path { fill: none; } .hatching .on { fill: url(#hatch); }
+#overlay { transition: opacity 260ms; } #overlay:not([src]) { visibility: hidden; } .waiting #overlay, .missing #overlay { opacity: 0; }
+.lines { overflow: visible; fill: none; stroke-linejoin: round; } .lines path { vector-effect: non-scaling-stroke; }
+.zone { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 7 5; pointer-events: all; cursor: pointer; } .zone.lit { stroke-width: 4; stroke-dasharray: none; }
+#cover { fill: var(--land); } #chosen { stroke: var(--sand); stroke-width: 4; }
+.alone .zone, .alone .outline { stroke: #6E99A6; stroke-width: 1.4; opacity: .5; } .alone .zone.lit { stroke: var(--white); stroke-width: 3; opacity: 1; }
+
+/* ---------- Names and markers: they move with the map but keep their size ---------- */
+.pins, .pin, .leaders { position: absolute; left: 0; top: 0; }
+.pins { width: 0; height: 0; pointer-events: none; } .pins button { pointer-events: auto; }
+.pin { transition: transform var(--move); } .pin.aside { visibility: hidden; }
+.still .layer, .still .pin, .dragging .layer, .dragging .pin { transition: none !important; }
+.leaders { width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--white); stroke-width: 1.5; } .leaders circle { fill: var(--white); stroke: var(--ink); }
+.leaders > * { animation: appear 300ms 480ms backwards; } .still .leaders > * { animation: none; } .dragging .leaders { visibility: hidden; }
+.leaders .edge { stroke: var(--ink); stroke-width: 4; }
+.leaders .to-name { stroke: var(--ink); stroke-width: 1.2; }
+.leaders .towards { stroke: var(--pale); stroke-width: 1.6; }
+@keyframes appear { from { opacity: 0; } }
+
+.name i { position: absolute; width: max-content; translate: -50% -50%; font: 500 0.9375rem/1.2 var(--text); font-style: normal; color: var(--ink); text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 0.25rem #fff; }
+.name.out i { color: var(--pale); text-shadow: 0 0 3px var(--land); }
+.name.water i { font: 500 1.3125rem/1 var(--display); color: var(--water-ink); text-shadow: none; }
+
+.area { min-height: 0; width: 0; }
+.area > span { position: absolute; translate: -50% -50%; width: max-content; max-width: 11.875rem; min-width: 2.75rem; min-height: 2.75rem; display: grid; justify-items: center; align-content: center; text-align: center; padding: 2px 0.375rem; color: var(--ink);
+  --h: #fff; text-shadow: 2px 0 var(--h), -2px 0 var(--h), 0 2px var(--h), 0 -2px var(--h), 1.5px 1.5px var(--h), -1.5px -1.5px var(--h), 1.5px -1.5px var(--h), -1.5px 1.5px var(--h), 0 0 0.3125rem var(--h), 0 0 0.5625rem var(--h); }
+.area b { font: 700 1.1875rem/1.1 var(--display); }
+.area em { font: 700 2.625rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.area em.none { font: 500 1rem/1.2 var(--text); letter-spacing: 0; }
+.area small { font: 500 1rem/1.25 var(--text); max-width: 9.375rem; margin-top: 2px; text-wrap: balance; }
+.area em:empty, .area small:empty { display: none; }
+/* A finding is a sentence, so the crowded buildings right behind it are lightened */
+.map:not(.alone) .area:has(small:not(:empty)):not(.in-water) > span::before { content: ""; position: absolute; inset: -0.5rem -0.75rem; z-index: -1; background: radial-gradient(closest-side, rgb(255 255 255 / .94) 45%, rgb(255 255 255 / .8) 70%, transparent); }
+.dotted .area > span::after, .in-water > span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2.75rem; translate: 0 -50%; } /* the part that can be pressed is taller than the words */
+.dotted .area > span { min-height: 0; display: flex; align-items: baseline; gap: 0.375rem; padding: 1px 3px; } .dotted .area b { font-size: 1.125rem; } .dotted .area em { font-size: 1.375rem; } .dotted .area em.none { font-size: 0.875rem; }
+.area:hover b, .area.lit b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.area:focus-visible { outline: none; } .area:focus-visible > span { outline: 3px solid var(--ink); outline-offset: 1px; box-shadow: 0 0 0 0.4375rem var(--sand); border-radius: 3px; }
+/* Out on the water, or in the dark round a chosen area, names are light */
+.in-water > span, .alone .area > span { --h: transparent; color: var(--white); }
+.alone .area > span { color: var(--pale); } .alone .area em { font-size: 1.375rem; } .alone .area small { display: none; }
+
+.spot { width: 0; min-height: 0; }
+.spot > i { position: absolute; translate: -50% -50%; min-width: 1.75rem; height: 1.75rem; border-radius: 0.875rem; display: grid; place-items: center; color: #fff; font: 600 0.875rem/1 var(--text); box-shadow: 0 0 0 2px #fff, 0 1px 0.25rem 2px rgb(7 40 51 / .35); }
+.spot.small > i { min-width: var(--small, 1.25rem); height: var(--small, 1.25rem); }
+.spot::after { content: ""; position: absolute; width: 2.75rem; height: 2.75rem; translate: -50% -50%; } .spot.small::after { width: 1.625rem; height: 1.625rem; }
+.spot.on { z-index: 2; } .spot.on > i { box-shadow: 0 0 0 3px #fff, 0 0 0 0.4375rem var(--ink), 0 0 0 0.625rem var(--sand); }
+.spot:focus-visible { outline: none; } .spot:focus-visible > i { box-shadow: 0 0 0 3px var(--ink), 0 0 0 0.4375rem var(--sand); }
+.spot-name { position: absolute; text-wrap: balance; left: 0; top: 0; width: max-content; max-width: 9.375rem; font: 600 0.9375rem/1.15 var(--text); color: var(--ink); padding: 1px 3px; background: rgb(255 255 255 / .88); border-radius: 2px; }
+.dot > i { position: absolute; width: 0.6875rem; height: 0.6875rem; margin: -0.34375rem; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+
+/* ---------- Words ---------- */
+.say h1 { font: 500 1.125rem/1.35 var(--text); color: var(--sand); }
+.headline { font: 600 3.125rem/1.02 var(--display); letter-spacing: -.022em; margin-top: 0.5rem; overflow-wrap: break-word; }
+.sub { color: var(--pale); font-size: 1.0625rem; line-height: 1.4; } .sub p { margin-top: 0.75rem; }
+.back { font-weight: 600; } .sub .back { color: var(--white); } .back:hover { text-decoration: underline; }
+.fresh .headline { animation: arrive 420ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes arrive { from { opacity: 0; transform: translateY(0.625rem); } }
+.slope { display: none; }
+.steps { white-space: nowrap; font-weight: 600; } .steps button { min-width: 2.75rem; padding: 0 0.5rem; display: inline-grid; place-items: center; vertical-align: middle; } .steps button:hover { color: var(--sand); }
+.steps span { display: inline-block; font-variant-numeric: tabular-nums; min-width: 2.75rem; text-align: center; }
+
+/* ---------- Maps and key ---------- */
+.map-name button { color: var(--pale); font-size: 1.0625rem; line-height: 1.2; } .map-name button:hover { color: var(--white); text-decoration: underline; }
+.map-name.on button[data-map] { color: var(--white); font-weight: 700; }
+.list.only button[data-map] { display: none; } /* a topic with one map has nothing to choose */
+.key span { display: flex; align-items: center; gap: 0.625rem; font-size: 0.9375rem; line-height: 1.2; }
+.key i { flex: none; width: 1.625rem; height: 1.125rem; box-shadow: 0 0 0 1px rgb(255 255 255 / .55); }
+.key.round i { width: 0.875rem; height: 0.875rem; margin: 0 0.25rem; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+.key p { font-size: 1rem; line-height: 1.4; margin-bottom: 0.625rem; }
+.kinds button { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.2; }
+.kinds button i { flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%; display: grid; place-items: center; background: var(--kind); color: #fff; box-shadow: 0 0 0 1.5px #fff; }
+/* Off is an empty ring: still there, waiting to be switched on */
+.kinds [aria-pressed=false] { color: var(--pale); } .kinds [aria-pressed=false] i { background: none; color: var(--pale); box-shadow: 0 0 0 1.5px var(--water-ink); }
+.kinds summary { min-height: 2.75rem; display: flex; align-items: center; font-size: 0.9375rem; line-height: 1.25; text-decoration: underline; text-underline-offset: 0.25rem; } .kinds summary:hover { color: var(--sand); }
+.several { display: flex; align-items: center; gap: 0.5rem; min-height: 1.875rem; font-size: 0.9375rem; } .several i { flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%; display: grid; place-items: center; font: 600 0.8125rem/1 var(--text); background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
+.kinds select { background: var(--land); color: var(--white); border: 1px solid var(--water-ink); border-radius: 0.25rem; min-height: 2.75rem; padding: 0 0.5rem; max-width: 100%; font-size: 1rem; }
+
+/* ---------- Figures beside the map ---------- */
+.side h2 { font: 600 1.125rem/1.25 var(--text); letter-spacing: 0; }
+.side .unit { font-size: 0.875rem; color: var(--pale); line-height: 1.35; margin-top: 2px; }
+.facts b { display: block; font: 700 2.5rem/1 var(--display); letter-spacing: -.02em; } .facts .lead b { font-size: 5.25rem; letter-spacing: -.035em; line-height: .92; } .facts .lead.long b { font-size: 3.375rem; }
+.facts span { display: block; color: var(--pale); font-size: 1rem; line-height: 1.35; margin-top: 0.3125rem; } .facts .lead span { font-size: 1.125rem; color: var(--white); margin-top: 0.5rem; }
+.means { color: var(--pale); font-size: 1rem; line-height: 1.4; } .means .source { display: block; margin-top: 0.375rem; }
+
+/* Ranked bars: name, bar from zero, figure */
+.ward-total { font-size: 0.9375rem; line-height: 1.3; color: var(--pale); margin-top: 0.5rem; } .ward-total b { font: 700 1.1875rem/1 var(--display); color: var(--white); margin-right: 3px; }
+.rows { margin-top: 0.375rem; position: relative; }
+.row { display: grid; grid-template-columns: 7rem 1fr 4rem; gap: 0 0.625rem; align-items: center; width: 100%; min-height: 2.75rem; font-size: 1rem; line-height: 1.15; }
+.row .track { height: 0.75rem; background: rgb(255 255 255 / .1); } .row .track i { display: block; height: 100%; background: var(--water-ink); }
+.row b { font: 700 1.3125rem/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.row.on { color: var(--sand); } .row.on .track i { background: var(--sand); }
+button.row:hover > span:first-child, .row.lit > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.row.none { grid-template-columns: 7rem 1fr; }
+.ward-line { display: grid; grid-template-columns: 7rem 1fr 4rem; gap: 0.625rem; height: 1.25rem; font-size: 0.875rem; line-height: 1; } .ward-line .track { grid-column: 2; position: relative; }
+.ward-line u { position: absolute; top: 1rem; bottom: 0; width: 2px; margin-left: -1px; background: var(--white); height: calc(var(--rows, 5) * 2.75rem + 0.375rem); text-decoration: none; pointer-events: none; z-index: 1; }
+.ward-line em { position: absolute; bottom: calc(100% + 1px); left: 50%; translate: -50%; font-style: normal; font-weight: 600; white-space: nowrap; } .ward-line em.before { translate: -86%; }
+.said { grid-template-columns: 7rem 1fr; } .said > span:last-child { display: flex; align-items: baseline; font-size: 1rem; line-height: 1.25; } .said > span:first-child { font-weight: 600; }
+.known li { display: flex; align-items: baseline; padding: 0.4375rem 0; font-size: 1rem; line-height: 1.3; }
+
+/* The staff: one upright scale from zero */
+.staff { position: relative; } .staff svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--water-ink); stroke-width: 1.2; pointer-events: none; }
+.staff .rod, .staff .fill { position: absolute; left: 0.25rem; bottom: 0; width: 0.375rem; } .rod { top: 0; background: var(--water-ink); opacity: .55; } .fill { background: var(--sand); }
+.staff circle { fill: var(--white); stroke: var(--sea); stroke-width: 3; } .staff svg .on { stroke: var(--sand); stroke-width: 2; } .staff circle.on { fill: var(--sand); stroke: var(--sea) !important; stroke-width: 3 !important; }
+.staff .ward { stroke: var(--white); }
+.staff button, .ward-mark { position: absolute; left: 2.875rem; translate: 0 -50%; white-space: nowrap; line-height: 1.1; font-size: 1rem; } .staff button b { font: 700 1.375rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.staff .on, .staff .lit { color: var(--sand); } .staff button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ward-mark { font-size: 0.9375rem; } .staff .end, .staff .zero { position: absolute; left: 1px; font-size: 0.875rem; line-height: 1; color: var(--pale); white-space: nowrap; } .staff .end { bottom: calc(100% + 0.5rem); } .staff .zero { top: calc(100% + 0.5rem); left: 3px; }
+.unsurveyed { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 0.9375rem; } .unsurveyed p { display: flex; gap: 0.5rem; align-items: center; width: 100%; } .unsurveyed button { font-size: 1rem; } .unsurveyed button:hover { text-decoration: underline; } .unsurveyed [aria-pressed=true] { color: var(--sand); }
+
+/* One area against the other four */
+.profile-key { font-size: 0.875rem; line-height: 1.35; color: var(--pale); margin: 0.25rem 0 0.5rem; } .profile-key span { white-space: nowrap; margin-right: 0.75rem; } .profile-key i { display: inline-block; width: 0.3125rem; height: 0.875rem; margin-right: 0.375rem; translate: 0 2px; background: var(--sand); } .profile-key .other { width: 2px; background: var(--white); }
+.measure { display: grid; grid-template-columns: 1fr auto; gap: 0 0.75rem; align-items: baseline; padding: 0.4375rem 0; } .measure p { font-size: 0.9375rem; line-height: 1.2; } .measure b { font: 700 1.5rem/1 var(--display); color: var(--sand); }
+.scale { grid-column: 1 / -1; position: relative; height: 0.8125rem; border-bottom: 2px solid var(--water-ink); margin: 1px 0 0.25rem; } .scale i { position: absolute; left: 0; bottom: -0.25rem; height: 0.375rem; background: var(--sand); } .scale i::after { content: ""; position: absolute; right: -2px; bottom: 0; width: 0.3125rem; height: 0.9375rem; background: var(--sand); }
+.scale u { position: absolute; bottom: 0; width: 2px; height: 0.5625rem; margin-left: -1px; background: var(--white); }
+.measure .line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; } .measure small { font-size: 0.875rem; line-height: 1.2; color: var(--pale); }
+
+/* ---------- Under the map ---------- */
+.credit { font-size: 0.875rem; line-height: 1.35; color: var(--pale); } .credit a, .credit span { white-space: nowrap; }
+.more { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; } .more:hover { color: var(--sand); }
+.scale-of-map { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--pale); white-space: nowrap; } .scale-of-map i { height: 0.375rem; border: solid var(--pale); border-width: 0 1.5px 1.5px; }
+.tools { display: flex; } .tools button { min-width: 2.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 600; padding: 0 0.625rem; white-space: nowrap; } .tools button:hover { color: var(--sand); }
+
+/* The chosen marker */
+.picked { background: var(--deep); color: var(--white); padding: 0.875rem 1.25rem 1.125rem; }
+.picked h2 { font-size: 1.4375rem; line-height: 1.15; padding-right: 2.75rem; } .picked p { margin-top: 0.625rem; font-size: 1rem; line-height: 1.4; } .picked .close { position: absolute; right: 0.625rem; top: 0.375rem; width: 2.75rem; display: grid; place-items: center; }
+.what { display: flex; gap: 0.625rem; align-items: flex-start; } .picks { margin-top: 0.625rem; overflow: auto; padding-left: 2px; } .picks button { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.375rem 0; font-size: 1rem; line-height: 1.25; } .picks button:hover { color: var(--sand); }
+.bar { display: none; }
+/* Without the data there is nothing to choose, search or play */
+.failed :is(.topics, .find, .head .act, .steps, .foot, .bar) { display: none; }
+/* Room is kept for words that are still on their way, so the map does not jump when they arrive */
+.say h1:empty { min-height: 1.35em; } .headline:empty { min-height: 3.12em; }
