@@ -1,6 +1,6 @@
 // Where names stand. Markers never move from their true place, so the names do: each one looks for the nearest
 // free spot inside its own area, away from markers, other names and anything drawn on the flood maps.
-import { $, zones, tablet, wide, rem } from './data.js';
+import { $, say, zones, tablet, wide, rem } from './data.js';
 import { at, inside, toScreen, edgeOnScreen, cam, closeness, areaLabel } from './map.js';
 import { SQUARE, DRAWN } from './keep-clear.js';
 
@@ -10,14 +10,23 @@ const around = (x, y, w, h, pad = 0) => [x - w / 2 - pad, y - h / 2 - pad, x + w
 const inFrame = (x, y, w, h) => x - w / 2 > 2 && x + w / 2 < map.clientWidth - 2 && y - h / 2 > 2 && y + h / 2 < map.clientHeight - 2;
 const toPicture = (x, y) => [(x - cam.x) / cam.s, (y - cam.y) / cam.s];
 /* Mtaani is the smallest and busiest area. While the whole ward is in view its name stands in the creek, with a line to the land */
+const CREEK = say('Kilifi Creek');
 const IN_WATER = { zone: 'mtaani', touches: [39.84555, -3.63285] };
 
 /* Steps from a wished-for place, nearest first */
 const STEPS = Array.from({ length: 13 * 25 }, (_, i) => [((i % 25) - 12) * 7, (Math.floor(i / 25) - 4) * 7]).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 
 /** Zoomed in on a computer, both sides of the map are shaded behind the words (see .roamed in css/layouts.css). No names there */
-const shaded = () => wide.matches && document.body.classList.contains('roamed') && !document.body.classList.contains('map-only')
+const shaded = () => wide.matches && document.body.classList.contains('story') ? [[0, 0, map.clientWidth * .37, map.clientHeight]] : wide.matches && document.body.classList.contains('roamed') && !document.body.classList.contains('map-only')
   ? [[0, 0, rem(400), map.clientHeight], [map.clientWidth - rem(document.body.classList.contains('profile') ? 540 : 470), 0, map.clientWidth, map.clientHeight]] : [];
+
+/* A label is only as wide as its longest line, so its paper fits the words */
+function hug(box) {
+  if (box.closest('.dotted')) { box.style.width = box.hugged = ''; return; }
+  const now = `${box.textContent}|${innerWidth}|${document.fonts.status}`; if (box.hugged === now || !box.offsetWidth) return; box.hugged = now; box.style.width = '';
+  const range = document.createRange(), wide = Math.max(...[...box.children].filter((c) => c.offsetWidth).map((c) => { range.selectNodeContents(c); return range.getBoundingClientRect().width; }));
+  if (wide > 0 && wide < box.offsetWidth - 1) box.style.width = `${Math.ceil(wide) + 1 + parseFloat(getComputedStyle(box).paddingLeft) * 2}px`;
+}
 
 /** Boxes of the words that stand on the map, so that names do not run into them */
 function words() {
@@ -35,18 +44,27 @@ function words() {
 export function placeNames(picture, lit, markers) {
   const marks = markers.map((m) => around(m.x, m.y, m.size, m.size, m.size < 12 ? 1 : 3)), shade = shaded(), text = [...words(), ...shade], taken = [];
   const drawn = (DRAWN[picture.id] ?? []).map(([c, r, n]) => { const [x, y] = toScreen([c * SQUARE, r * SQUARE]); return [x, y, x + n * SQUARE * cam.s, y + SQUARE * cam.s]; });
+  /* The models of known places take their room first. A model that would stand under a word gives way */
+  for (const el of pins.querySelectorAll('.landmark')) {
+    if (!el.offsetParent && !el.firstElementChild.getClientRects().length) continue;
+    const [mx, my] = toScreen((el.place ??= el.dataset.at.split(',').map(Number))), art = el.firstElementChild.getBoundingClientRect(), name = el.lastElementChild, s = art.width / 2, gone = !inFrame(mx, my, s * 2, s * 2) || text.some((t) => overlap(around(mx, my, s * 1.5, s * 1.5), t) > 0);
+    el.classList.toggle('aside', gone); if (gone) continue;
+    marks.push(around(mx, my, s * 1.7, s * 1.5)); if (name.offsetWidth) marks.push(around(mx, my + s * .72 + name.offsetHeight / 2, name.offsetWidth, name.offsetHeight));
+  }
   leaders.innerHTML = '';
+  const told = document.body.classList.contains('story'), bridge = Array.from({ length: 6 }, (_, i) => { const [bx, by] = toScreen([888 + i * 9, 1416 + i * 28]); return around(bx, by, 12, 28, 3); });
 
   for (const zone of zones) {
-    const el = areaLabel(zone.id), box = el.firstElementChild, w = box.offsetWidth, h = box.offsetHeight, [x0, y0] = toScreen(at(zone.label));
-    let x = x0, y = y0, hidden = lit === zone.id; const inWater = !lit && zone.id === IN_WATER.zone && closeness() < 1.25;
+    const el = areaLabel(zone.id), box = el.firstElementChild; hug(box);
+    const w = box.offsetWidth, h = box.offsetHeight, [x0, y0] = toScreen(at(zone.label));
+    let x = x0, y = y0, hidden = lit === zone.id; const inWater = !lit && zone.id === IN_WATER.zone && closeness() < 1.25 && tablet.matches;
     el.classList.toggle('in-water', inWater);
     if (inWater) {
       const [ax, ay] = toScreen(at(IN_WATER.touches));
-      const far = wide.matches || tablet.matches, startX = Math.max(w / 2 + (wide.matches ? rem(300) : map.offsetLeft > 100 ? 30 : 12), ax - (far ? 34 : 6)), startY = ay + (far ? 74 : 42);
+      const far = wide.matches || tablet.matches, startX = Math.max(w / 2 + (wide.matches ? rem(256) : map.offsetLeft > 100 ? 30 : 12), ax - (far ? 34 : 6)), startY = ay + (far ? 84 : 48);
       /* The name stands clear of the ward's edge, the markers and the words round the map: the nearest such place */
-      const onLand = (cx, cy) => Array.from({ length: 9 }, (_, i) => [cx + (i / 8 - .5) * (w + 8), cy - h / 2 - 3]).some(([px, py]) => inside(toPicture(px, py), '')) || inside(toPicture(cx + w / 2 + 4, cy), '');
-      const free = (dx, dy) => { const b = around(startX + dx, startY + dy, w, h); return inFrame(startX + dx, startY + dy, w, h) && !onLand(startX + dx, startY + dy) && ![...marks, ...text].some((m) => overlap(b, m)); };
+      const onLand = (cx, cy) => Array.from({ length: 9 }, (_, i) => [cx + (i / 8 - .5) * (w + 8), cy - h / 2 - (wide.matches ? 40 : 16)]).some(([px, py]) => inside(toPicture(px, py), '')) || inside(toPicture(cx + w / 2 + 4, cy), '');
+      const free = (dx, dy) => { const b = around(startX + dx, startY + dy, w, h); return inFrame(startX + dx, startY + dy, w, h) && !onLand(startX + dx, startY + dy) && ![...marks, ...text, ...bridge].some((m) => overlap(b, m)); };
       const step = STEPS.find(([dx, dy]) => free(dx, dy)) ?? STEPS.find(([dx, dy]) => inFrame(startX + dx, startY + dy, w, h) && !marks.some((m) => overlap(around(startX + dx, startY + dy, w, h), m))) ?? [0, 0];
       x = startX + step[0]; y = startY + step[1];
       const line = `M${x.toFixed(1)} ${(y - h / 2 + 3).toFixed(1)}L${ax.toFixed(1)} ${ay.toFixed(1)}`;
@@ -72,7 +90,7 @@ export function placeNames(picture, lit, markers) {
         if (!hidden) { const l = arrow(x, y, w, h, tx, ty); leaders.insertAdjacentHTML('beforeend', `<path class="towards" d="${l[4]}"/>`); taken.push(around(l[2], l[3], 14, 14)); }
       }
     } else if (!lit) {
-      let best = Infinity; const step = wide.matches || tablet.matches ? 12 : 6;
+      let best = Infinity; const step = (wide.matches || tablet.matches ? 12 : 6) * (closeness() > 1.25 ? 2 : 1);
       for (let dx = -15 * step; dx <= 15 * step; dx += step) for (let dy = -11 * step; dy <= 11 * step; dy += step) {
         const cx = x0 + dx, cy = y0 + dy, b = around(cx, cy, w, h, 2);
         const fits = [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]], [cx, b[1]], [cx, b[3]]].filter(([px, py]) => inside(toPicture(px, py), zone.id)).length;
@@ -84,7 +102,7 @@ export function placeNames(picture, lit, markers) {
           + [...text, ...taken].reduce((sum, m) => sum + (overlap(b, m) ? 900 : 0), 0);
         if (cost < best) { best = cost; x = cx; y = cy; }
       }
-      hidden = taken.some((t) => overlap(around(x, y, w, h), t) > 40); // two names on one spot would leave neither readable
+      hidden = !inFrame(x, y, w, h) || taken.some((t) => overlap(around(x, y, w, h), t) > 40); // two names on one spot would leave neither readable
     }
     el.place = toPicture(x, y); taken.push(around(x, y, w, h));
     /* With one area lit, a neighbour's name shows only where nothing else stands */
@@ -95,7 +113,18 @@ export function placeNames(picture, lit, markers) {
     const word = el.firstElementChild, turn = (Number(word.dataset.turn) * Math.PI) / 180, w = word.offsetWidth, h = word.offsetHeight, [x, y] = toScreen((el.place ??= el.dataset.at.split(',').map(Number)));
     /* A slanting name is checked in short pieces along its line, not as one large box */
     const pieces = Array.from({ length: 7 }, (_, i) => { const along = ((i - 3) / 6) * (w - h); return around(x + along * Math.cos(turn), y + along * Math.sin(turn), h, h, 1); });
-    el.classList.toggle('aside', pieces.some((p) => p[0] < 0 || p[2] > map.clientWidth || [...taken, ...text, ...marks].some((t) => overlap(p, t) > 0)));
+    /* The bridge is named once its drawing is long enough to carry the name; the story leaves out names beyond the ward, which would drift behind its words */
+    const spare = (!wide.matches && !tablet.matches && word.textContent === CREEK && closeness() < 1.25) || (word.textContent === say('Kilifi Bridge') && w > 130 * cam.s) || (told && wide.matches && el.classList.contains('out'));
+    el.classList.toggle('aside', spare || pieces.some((p) => p[0] < 0 || p[2] > map.clientWidth || [...taken, ...text, ...marks].some((t) => overlap(p, t) > 0)));
+  }
+  /* A project beyond the ward gives way to the words round the map; it is still in the list, and on the map once that is moved */
+  for (const el of pins.querySelectorAll('.dot')) {
+    const spot = (el.place ??= el.dataset.at.split(',').map(Number)); if (el.beyond ??= !inside(spot, '')) { const [x, y] = toScreen(spot); el.classList.toggle('aside', text.some((t) => overlap(around(x, y, 24, 24), t) > 0)); }
+  }
+  /* A dhow sails only where there is open water: never under a word, a name or a marker */
+  for (const el of pins.querySelectorAll('.dhow')) {
+    const [x, y] = toScreen((el.place ??= el.dataset.at.split(',').map(Number))), b = around(x, y, 38, 38);
+    el.classList.toggle('aside', !inFrame(x, y, 38, 38) || [...taken, ...text, ...marks, ...bridge].some((t) => overlap(b, t) > 0) || [...pins.querySelectorAll('.name:not(.aside) i')].some((n) => { const r = n.getBoundingClientRect(), f = map.getBoundingClientRect(); return overlap(b, [r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top]) > 0; }));
   }
   return { text, taken };
 }

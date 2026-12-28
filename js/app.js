@@ -6,6 +6,7 @@ import * as compare from './compare.js';
 import { details, projectKinds } from './details.js';
 import { OPENING } from './opening.js';
 import { find } from './search.js';
+import { mood, sweep } from './mood.js';
 
 const state = {
   theme: themes[0].id, zone: null, map: null,
@@ -70,22 +71,44 @@ function words() {
   return { question, headline: `${z.name}: ${small}`, sub: first.detail };
 }
 
+/* Two messages state something the map cannot point at, because no position has been published. The fact itself is drawn instead.
+   Water: exactly 600 houses in ten rings round one drop, on a piece of land like the ward's */
+const RINGS = Array.from({ length: 10 }, (_, i) => 104 + i * 28), AROUND = RINGS.reduce((s, r) => s + r, 0);
+function homes() {
+  let left = 600;
+  return RINGS.map((r, k) => { const n = k === 9 ? left : Math.round((r / AROUND) * 600); left -= n; return `<path style="--k:${k}" d="${Array.from({ length: n }, (_, i) => { const turn = ((i + k * .37) / n) * 2 * Math.PI; return `M${(420 + r * Math.cos(turn) - 9.5).toFixed(1)} ${(396 + r * Math.sin(turn) - 1).toFixed(1)}l9.5-10 9.5 10h-2.5v9.5h-14v-9.5z`; }).join('')}"/>`; }).join('');
+}
+function drawScene() {
+  const on = state.story && messages[state.step].tag === messages[5].tag, scene = $('scene'); document.body.classList.toggle('scene-on', on); scene.hidden = !on;
+  if (on && !scene.firstChild) scene.innerHTML = `<svg viewBox="-20 -20 880 860" role="img" aria-label="${esc(say('1 water point, about 600 households'))}"><g class="isle"><circle cx="420" cy="410" r="428"/><circle cx="420" cy="408" r="408"/><path d="M28 396v22a392 392 0 0 0 784 0v-22z"/><circle cx="420" cy="396" r="392"/></g><g class="homes">${homes()}</g><g class="drop"><path class="ring" d="M420 330a66 66 0 1 0 .1 0Z"/><path d="M420 322c24 34 45 57 45 85a45 45 0 0 1-90 0c0-28 21-51 45-85Z"/></g></svg>`;
+}
+/* Kibaoni itself stands small beside the circle, which grows out of it: a closer look at one settlement, not a spot on the map */
+function growScene() {
+  const w = wrap.clientWidth, h = wrap.clientHeight, svg = $('scene').querySelector('svg'), size = wide.matches ? Math.min(h * .86, w * .5) : Math.min(h * .86, w * .74);
+  const box = wide.matches ? [w * .355, h * .62, w * .575, h * .9] : [12, 16, w * .44, h * .46], left = w - size - (wide.matches ? w * .03 : 6), top = wide.matches ? h * .06 : h - size - 6;
+  sheet.tuck(state.zone, box); Object.assign(svg.style, { left: `${left}px`, top: `${top}px`, width: `${size}px`, height: `${size}px`, transformOrigin: `${(box[0] + box[2]) / 2 - left}px ${(box[1] + box[3]) / 2 - top}px` });
+}
+function evidence() {
+  const tag = state.story && messages[state.step].tag;
+  const said = tag === messages[6].tag && themes.find((t) => t.id === 'people').items.find((i) => i.zone === 'kiwandani' && i.source === 'gov');
+  return said ? `<div class="evidence said-by"><b>${esc(said.title)}</b><p>${esc(said.detail)}</p><p class="source">${link(said.source)}</p></div>` : '';
+}
 /* The figures beside the map */
 function drawSide(p, found) {
   const t = theme(), z = zone(), open = opening(), first = onOpening() && !z;
   const chart = first && open.chart, isProfile = z && t.id === 'home';
   const lead = first && !state.story ? open.lead : undefined;
   const figures = first && open.lead !== undefined ? (p.compare ? [t.figures[open.lead]] : t.figures) : [];
-  const upright = wide.matches && tall.matches && !chart && !figures.length && !isProfile;
+  const upright = false; // the bars say the same as the upright scale did, and read faster
   const fill = (id, html) => { $(id).innerHTML = html; $(id).hidden = !html; };
   document.body.classList.toggle('profile', !!isProfile);
   fill('facts', figures.length ? compare.facts(figures, p.compare ? 0 : lead ?? open.lead) : '');
-  fill('proof', chart ? compare.proof(t.chart, open.chart === 'whole', state.kind === 'idle' ? 1 : undefined) : '');
+  fill('proof', chart ? compare.proof(t.chart, open.chart === 'whole', open.chart === 'whole' ? 1 : undefined) : '');
   fill('gauge', isProfile ? compare.profile(z) : !p.compare ? '' : upright ? compare.staff(p, state.zone, first ? open.subject : undefined) : compare.bars(p, state.zone, first ? open.subject : undefined));
   $('gauge').classList.toggle('upright', upright && p.compare);
   fill('known-here', isProfile ? '' : z && !p.compare ? compare.known(t, z) : Object.values(found).some(Boolean) ? compare.findings(found) : '');
   $('known-here').classList.toggle('on-map', !z);
-  $('means').innerHTML = `${esc(p.means)} ${!z ? esc(p.wardNote) : p.compare ? '' : `${esc(sentence(p, z))}.`}${p.dots && z ? ` ${say('Tap a number to see the projects there.')}` : ''} <span class="source">${link(p.source)}</span>`;
+  $('means').innerHTML = `${esc(p.means)} ${!z ? esc(p.wardNote) : p.compare ? '' : `${esc(sentence(p, z))}.`}${p.dots && z ? ` ${say('Tap a number to see the projects there.')}` : ''} <span class="source">${link(p.source)}${['buildings', 'crowd'].includes(p.id) ? ` ${link(pictureById.trees.source)}` : ''}</span>`;
   compare.placeStaff($('gauge'), p);
 }
 
@@ -95,7 +118,8 @@ function draw() {
   const held = document.activeElement, holds = held?.closest('#maps, #notes, #gauge, #known-here') ? Object.entries(held.dataset) : [];
   document.body.classList.toggle('one-area', !!z);
   document.body.classList.toggle('town', lit() === 'town');
-  document.body.dataset.topic = t.id;
+  if (document.body.dataset.topic !== t.id) mood(t.id);
+  document.body.dataset.topic = t.id; document.body.dataset.shows = p.id;
 
   $('question').textContent = w.question;
   const headline = w.headline.replace(/(\d) (in|kati ya) (\d)/g, '$1\u00a0$2\u00a0$3').replace('is not in use', 'is\u00a0not\u00a0in\u00a0use'); // "1 in 5" and "is not in use" stay on one line
@@ -103,16 +127,18 @@ function draw() {
     $('headline').textContent = headline;
     $('say').classList.remove('fresh'); void $('say').offsetWidth; $('say').classList.add('fresh');
   }
-  $('sub').innerHTML = `${w.sub ? `<p>${esc(p.parts && z ? w.sub : capital(w.sub))}</p>` : ''}${z && !state.story ? `<button type="button" class="back" data-whole>${say('← Whole ward')}</button>` : ''}`;
+  $('sub').innerHTML = `${w.sub ? `<p>${esc(p.parts && z ? w.sub : capital(w.sub))}</p>` : ''}${z && !state.story ? `<button type="button" class="back" data-whole>${say('← Whole ward')}</button>` : ''}${evidence()}${state.story && state.step === messages.length - 1 ? `<div class="pick-area">${zones.map((a) => `<button type="button" data-area="${a.id}">${esc(a.name)}</button>`).join('')}</div>` : ''}`;
   $('steps').hidden = !state.story;
   $('count').textContent = `${state.step + 1} / ${messages.length}`;
+  $('track').hidden = !state.story;
+  if (state.story) $('track').innerHTML = messages.map((_, i) => `<i class="${i < state.step ? 'told' : i === state.step ? 'now' : ''}"></i>`).join('');
 
   document.querySelectorAll('[data-topic]').forEach((b) => { const on = b.dataset.topic === t.id; b.toggleAttribute('data-on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('index-areas').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.area === (state.zone ?? '')));
   $('bar-topic').textContent = t.short;
   $('bar-area').textContent = z ? z.name : say('Whole ward');
 
-  drawMaps(p); drawSide(p, found);
+  drawScene(); drawMaps(p); drawSide(p, found);
   for (const a of zones) {
     const label = sheet.areaLabel(a.id), value = found[a.id] || !p.compare || opening().findings && onOpening() && !z ? null : amount(p, a.id);
     label.querySelector('em').textContent = value ?? '';
@@ -131,23 +157,14 @@ function draw() {
 function drawMaps(p) {
   /* The map a topic opens on stands first in its list */
   const maps = [opening().map, ...theme().maps.filter((id) => id !== opening().map)].map((id) => pictureById[id]);
-  const list = maps.map((m) => `<div class="map-name${m.id === p.id ? ' on' : ''}"><button type="button" data-map="${m.id}" aria-pressed="${m.id === p.id}">${esc(m.name)}</button></div>`).join('');
+  const list = maps.map((m) => `<div class="map-name${m.id === p.id ? ' on' : ''}"><button type="button" data-map="${m.id}" aria-pressed="${m.id === p.id}"><i class="thumb" style="--cell:${Object.keys(pictureById).indexOf(m.id)};--cells:${Object.keys(pictureById).length}"></i><span>${esc(m.name)}</span></button></div>`).join('');
   $('maps').innerHTML = `<div class="list${maps.length === 1 ? ' only' : ''}">${list}</div>${key(p)}${kindsOf()}`;
   if (wide.matches || tablet.matches) $('maps').querySelector('.on').append($('maps').querySelector('.key'), $('kinds'));
-  else fillRows($('maps').querySelector('.list'));
-}
-/* On phones the names of the maps wrap. Each row takes the next name that still fits, which saves a row */
-function fillRows(list) {
-  const waiting = [...list.children].map((el) => [el, el.offsetWidth]), gap = parseFloat(getComputedStyle(list).columnGap) || 0;
-  while (waiting.length) {
-    let room = list.clientWidth;
-    for (let i = 0; i < waiting.length;) if (waiting[i][1] <= room || room === list.clientWidth) { const [[el, w]] = waiting.splice(i, 1); list.append(el); room -= w + gap; } else i++;
-  }
 }
 const RAMPS = ['heat', 'risk', 'height', 'density']; // colours in order, drawn as one strip
 const key = (p) => $('map').classList.contains('missing')
   ? `<div class="key"><p role="alert">${say(NOT_ARRIVED)}</p><button type="button" class="act" data-retry>${say('Try again')}</button></div>`
-  : `<div class="key${RAMPS.includes(p.id) ? ' ramp' : ''}${p.dots ? ' round' : ''}">${p.legend.map((g, i) => `<span><i style="background:${keyColour(p, i)}"></i>${esc(g.label)}</span>`).join('')}</div>`;
+  : `<div class="key${RAMPS.includes(p.id) ? ' ramp' : ''}${p.dots ? ' round' : ''}">${p.dots ? `<span class="idle-key"><i></i>${esc(say('Not in use'))}</span>` : ''}${[...p.legend, ...(['buildings', 'crowd'].includes(p.id) ? pictureById.trees.legend : [])].map((g, i) => `<span><i style="background:${i < p.legend.length ? keyColour(p, i) : '#A9CDB4'}"></i>${esc(g.label)}</span>`).join('')}</div>`;
 
 /* The kinds of place or project on the map. It always says how many kinds are on, so a hidden one never looks missing */
 function kindsOf() {
@@ -167,13 +184,17 @@ function kindsOf() {
 
 /* ---------- The picture with the data ---------- */
 const overlay = $('overlay'), wrap = $('map');
+/* Small screens get half-size versions of the three heaviest pictures (made by cook/model.js) */
+const pictureFile = (p) => sheet.small && /(buildings|growth)\.webp$/.test(p.image) ? p.image.replace('.webp', '-small.webp') : p.image;
 function showOverlay(p) {
   /* County projects are dots drawn by this page; the roads behind them have their own map and key */
   if (p.dots) { overlay.removeAttribute('src'); wrap.classList.remove('waiting', 'missing'); return; }
-  if (overlay.getAttribute('src') !== p.image) { wrap.classList.add('waiting'); overlay.src = p.image; }
+  const src = pictureFile(p); if (overlay.getAttribute('src') !== src) { wrap.classList.add('waiting'); overlay.src = src; }
 }
 function arrived(ok) {
   const was = wrap.classList.contains('missing');
+  /* A newly chosen map opens out from the middle of the town. A new topic has its own sweep, and phones only fade */
+  if (ok && started && wide.matches && !calm.matches && !document.documentElement.classList.contains('sweeping') && !state.story) overlay.animate([{ clipPath: 'circle(0% at 45% 52%)' }, { clipPath: 'circle(62% at 45% 52%)' }], { duration: 900, easing: 'cubic-bezier(.3, .1, .2, 1)' });
   wrap.classList.remove('waiting'); wrap.classList.toggle('missing', !ok);
   if (was === ok) { drawMaps(picture()); if (started) settle(); }
 }
@@ -189,11 +210,12 @@ function setHeadline(markers) {
   slope.style.cssText = ''; text.style.fontSize = ''; box.style.width = '';
   if (!wide.matches) { steps.style.top = ''; return; }
   const edge = sheet.edgeOnScreen(lit()), left = Math.min(...edge.map((e) => e[0])), w = $('plate').clientWidth;
-  const limit = $('maps').offsetTop - box.offsetTop - (20 + (state.story ? 54 : 0)) * px;
-  if (sheet.isMoved()) box.style.width = `${236 * px}px`;
+  const limit = (state.story ? $('plate').clientHeight - 230 * px : $('maps').offsetTop) - box.offsetTop - (20 + (state.story ? 54 : 0)) * px;
+  if (state.story) box.style.width = `${w * .335}px`;
+  else if (sheet.isMoved()) box.style.width = `${236 * px}px`;
   else if (lit()) box.style.width = `${Math.max(300 * px, Math.min(w * .4, left - 80 * px))}px`;
   else followSlope(edge, Math.min(Math.max(...edge.map((e) => e[0])) - 48 * px, w * .5), limit, markers);
-  const largest = w >= 1700 * px ? 68 : 54, inset = slope.style.width ? 0 : null;
+  const largest = state.story ? (w >= 1700 * px ? 84 : 62) : w >= 1700 * px ? 68 : 54, inset = slope.style.width ? 0 : null;
   let fallback = null, chosen = null;
   for (let size = largest; size >= 20 && !chosen; size -= size > 34 ? 3 : 2) {
     text.style.fontSize = `${size * px}px`;
@@ -258,6 +280,13 @@ function cluster(points, near) {
 /* A project with two spots close together is still one project */
 const oncePerProject = (points) => points.filter((s, i) => !s.project || points.findIndex((o) => o.project === s.project) === i);
 
+/* Phones: one cross for each area, standing on the spot of an unused project near the middle of them, clear of the other crosses. Spots beyond the ward keep their own */
+const perArea = (points) => { const placed = []; return [null, ...zones.map((z) => z.id)].flatMap((id) => {
+  const here = points.filter((s) => id ? s.zone === id : !zones.some((z) => z.id === s.zone)); if (!id) { const beyond = cluster(here, 26); placed.push(...beyond); return beyond; } if (!here.length) return [];
+  const at = here.map((s) => { const [x, y] = sheet.toScreen(sheet.at(s.at)); return { s, x, y }; }), mean = ['x', 'y'].map((k) => at.reduce((sum, p) => sum + p[k], 0) / at.length);
+  const cost = (p) => Math.hypot(p.x - mean[0], p.y - mean[1]) + placed.reduce((sum, q) => sum + 6 * Math.max(0, 50 - Math.hypot(p.x - q.x, (p.y - q.y) * 1.4)), 0);
+  const { x, y } = at.reduce((m, p) => cost(p) < cost(m) ? p : m), group = { x, y, points: at }; placed.push(group); return [group];
+}); };
 /* The key explains a numbered circle only while there is one */
 const several = (on) => { const el = $('kinds')?.querySelector('.several'); if (el) el.hidden = !on; };
 function drawMarkers() {
@@ -265,10 +294,15 @@ function drawMarkers() {
   wrap.classList.toggle('dotted', list.length > 0 && !Object.values(findings()).some(Boolean));
   if (asDots()) {
     /* "Poor" is drawn last, so it is never hidden under the others */
-    const order = ['good', 'mixed', 'fair', 'poor'], sorted = [...list].sort((a, b) => order.indexOf(a.condition) - order.indexOf(b.condition));
-    $('points').innerHTML = sorted.map((s) => `<i class="pin dot" data-at="${sheet.at(s.at)}"><i style="background:${look(s).color}"></i></i>`).join('');
-    several(false); sheet.paint();
-    return sorted.map((s) => { const [x, y] = sheet.toScreen(sheet.at(s.at)); return { x, y, size: wide.matches || tablet.matches ? 14 : 10 }; });
+    const order = ['good', 'mixed', 'fair', 'poor'], sorted = [...list].sort((a, b) => isIdle(a.project) - isIdle(b.project) || order.indexOf(a.condition) - order.indexOf(b.condition));
+    /* Projects not in use are buttons with a cross. Where crosses would touch they become one, with the number of projects */
+    const big = wide.matches || tablet.matches, quiet = sorted.filter((s) => !isIdle(s.project)), unused = sorted.filter((s) => isIdle(s.project)), crosses = big ? cluster(unused, 19) : perArea(unused);
+    $('points').innerHTML = quiet.map((s) => `<i class="pin dot" data-at="${sheet.at(s.at)}"><i style="--c:${look(s).color}"></i></i>`).join('') + crosses.map((g) => {
+      const points = oncePerProject(g.points.map((p) => p.s)), n = points.length, one = n === 1, colours = new Set(points.map((s) => look(s).color)), label = one ? points[0].name : say('{n} projects close together. Open to see them.', { n });
+      return `<button type="button" class="pin spot cross${one ? '' : ' many'}" data-spots="${points.map((s) => s.id).join(' ')}" data-at="${(g.x - sheet.cam.x) / sheet.cam.s},${(g.y - sheet.cam.y) / sheet.cam.s}" aria-label="${esc(label)}"${one ? ` title="${esc(label)}"` : ''}><i style="--c:${colours.size === 1 ? look(points[0]).color : '#0A2F3C'}"><s></s>${one ? '' : `<b>${n}</b>`}</i></button>`;
+    }).join('');
+    several(false); sheet.paint(); if (focus) $('points').querySelector(`[data-spots="${focus}"]`)?.focus({ preventScroll: true });
+    return [...quiet.map((s) => { const [x, y] = sheet.toScreen(sheet.at(s.at)); return { x, y, size: big ? 14 : 10 }; }), ...crosses.map((g) => ({ x: g.x, y: g.y, size: g.points.length > 1 ? 36 : 24 }))];
   }
   const size = !town ? 28 : wide.matches || tablet.matches ? 20 : 14, groups = cluster(list, town ? 7 : wide.matches ? 30 : 38);
   $('points').innerHTML = groups.map((g) => {
@@ -286,22 +320,35 @@ function drawMarkers() {
 }
 
 /* Once the camera has found its place: markers first, then the headline, then names in the room that is left */
+/* On the overview of a computer the water figure stands under the headline that speaks of it */
+function placeFigure() {
+  const facts = $('facts'), side = facts.offsetParent; if (!side || !wide.matches || state.theme !== 'home' || state.zone || state.story) return;
+  const words = $('headline').getBoundingClientRect(), box = side.getBoundingClientRect();
+  facts.style.setProperty('--fx', `${words.left - box.left}px`); facts.style.setProperty('--fy', `${words.bottom - box.top + rem(30)}px`);
+}
 function settle() {
-  const markers = drawMarkers(); setHeadline(markers);
+  const markers = drawMarkers(); setHeadline(markers); placeFigure();
   const boxes = placeNames(picture(), lit(), markers);
   sheet.paint();
   nameMarkers(markers, lit() === 'town' && !sheet.isMoved(), boxes);
 }
-function refit() { fitPhone(); sheet.fit(lit()); settle(); }
+function refit() {
+  fitPhone(); sheet.fit(lit());
+  const shot = state.story && (phone.matches && state.theme === 'proj' ? [[39.8583, -3.6245], .85] : SHOTS[state.step]); if (shot) sheet.shoot(...shot);
+  if (!$('scene').hidden) growScene();
+  settle();
+}
 /* On phones the map gives up some height where that brings the credits, and the first bar, above the menu */
 function fitPhone() {
   const style = $('plate').style; style.removeProperty('--fit');
-  if (!phone.matches || document.body.classList.contains('map-only')) return;
+  if (!phone.matches || state.story || document.body.classList.contains('map-only')) return;
   const top = $('plate').getBoundingClientRect().top, usual = wrap.offsetHeight, seen = document.documentElement.clientHeight - document.querySelector('.bar').offsetHeight;
   const height = (el) => seen - (el.getBoundingClientRect().bottom - top - usual) - rem(4);
   const bar = !state.zone && !state.story && [...document.querySelectorAll('#proof .row, #gauge .row')].find((el) => el.offsetParent), forBar = bar ? height(bar) : 0;
   const least = seen > rem(640) ? usual * .88 : rem(196); // a tall phone keeps a large map; the bar is a short scroll away
-  const best = forBar >= least ? forBar : Math.max(height(document.querySelector('.foot')), rem(136));
+  const forMaps = !state.zone ? height($('maps').querySelector('.list')) : 0, best = forBar >= least ? forBar : forMaps >= usual * .84 ? forMaps : Math.max(height(document.querySelector('.foot')), rem(136));
+  /* A tall phone gives the map everything between the headline and the key; cards, pictures and bars are one swipe below */
+  if (seen > rem(640)) { const last = state.zone ? $('maps').querySelector('.key') : state.theme === 'home' ? $('known-here') : $('maps').querySelector('.key'); style.setProperty('--fit', `${Math.floor(Math.max(usual * .9, Math.min(height(last) - rem(10), seen * .7)))}px`); return; }
   if (best < usual) style.setProperty('--fit', `${Math.floor(best)}px`);
 }
 
@@ -355,11 +402,18 @@ function dotsNear(e) {
 }
 
 /* ---------- The story: nine messages, told in the headline's own place while the map moves ---------- */
-const STEP_TIME = 8000; let timer;
+const STEP_TIME = 9000; let timer;
+/* Where the camera goes for a message, by its number (1 People, 2 Heat, 3 Shade, 4 Flooding): a place that the message names, and how close. The others show the whole ward or one area */
+const SHOTS = { 1: [[39.8565, -3.6245], 1.12], 2: [[39.8565, -3.6235], 1.06], 3: [[39.8600, -3.6250], 1.1], 4: [[39.8552, -3.6225], 1.5] };
 const smooth = () => calm.matches ? 'auto' : 'smooth';
 function wait() { clearTimeout(timer); if (state.story && !state.paused) timer = setTimeout(() => tell(state.step + 1), STEP_TIME); }
-function tell(n) { state.step = (n + messages.length) % messages.length; const m = messages[state.step]; go({ theme: m.theme, map: m.map, zone: m.zone, town: false }, true); wait(); }
-function pause(on) { state.paused = on; $('pause').textContent = say(on ? 'Play' : 'Pause'); wait(); }
+function tell(n) {
+  sweep(() => { state.step = (n + messages.length) % messages.length; const m = messages[state.step]; go({ theme: m.theme, map: m.map, zone: m.zone, town: false }, true); }, false);
+  /* The next picture is fetched while this message is read, so the story never shows an empty map */
+  const next = pictureById[messages[(state.step + 1) % messages.length].map]; if (!next.dots) new Image().src = pictureFile(next);
+  wait();
+}
+function pause(on) { state.paused = on; $('pause').textContent = say(on ? 'Play' : 'Pause'); document.body.classList.toggle('paused', on); wait(); }
 function storyLook(on) { document.body.classList.toggle('story', on); document.querySelectorAll('[data-story]').forEach((b) => { b.textContent = say(on ? 'Stop story' : 'Play the story'); }); }
 function startStory() { state.story = true; if (document.body.classList.contains('map-only')) mapOnly(false); storyLook(true); scrollTo({ top: 0 }); pause(calm.matches); tell(0); }
 function endStory() { clearTimeout(timer); state.story = false; storyLook(false); }
@@ -410,8 +464,8 @@ const ACTIONS = {
   story: () => state.story ? stopStory() : startStory(),
   index: (what) => openIndex(what),
   result: (n) => openResult(found[n]),
-  topic: (id) => { if (index.open) closeIndex(); go({ theme: id }); toTop(); },
-  area: (id) => { closeIndex(); go({ zone: id || null, map: state.map }); toTop(); },
+  topic: (id) => { if (index.open) closeIndex(); sweep(() => { go({ theme: id }); toTop(); }, id === state.theme); },
+  area: (id) => { if (index.open) closeIndex(); go({ zone: id || null, map: state.map }); toTop(); },
   zone: (id, button, e) => {
     const near = button.matches('.area') && e.detail ? markerUnder(e, button) : [];
     if (near.length) return pick(near);
@@ -427,12 +481,13 @@ const ACTIONS = {
   close: () => unpick(),
   kind: (id) => { if (!state.shown.delete(id)) state.shown.add(id); state.spot = state.group = null; drawMaps(picture()); drawPicked(); settle(); [...document.querySelectorAll(`[data-kind="${id}"]`)].pop()?.focus({ preventScroll: true }); },
   kindOfProject: (kind) => { state.listKind = kind; state.kind = kind === 'away' ? 'all' : kind; draw(); settle(); },
-  retry: () => { const { image } = picture(); overlay.removeAttribute('src'); overlay.src = image; },
+  retry: () => { overlay.removeAttribute('src'); overlay.src = pictureFile(picture()); },
 };
 /* The part of an area's name that can be pressed is larger than its words. A marker in that margin goes first */
 function markerUnder(e, button) {
   const words = [...button.querySelectorAll('b, em, small')].map((el) => el.getBoundingClientRect());
   if (words.some((q) => q.width && e.clientX > q.left - 2 && e.clientX < q.right + 2 && e.clientY > q.top - 2 && e.clientY < q.bottom + 2)) return [];
+  const cross = e.target.closest?.('.cross'); if (cross) return cross.dataset.spots.split(' ');
   return dotsNear(e).length ? dotsNear(e) : document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches('.spot, .spot *'))?.closest('.spot').dataset.spots.split(' ') ?? [];
 }
 /* Pressed from the keyboard, a button that then disappears hands the focus to the nearest thing that does the opposite */
@@ -481,6 +536,8 @@ $('credit').innerHTML = `<a href="https://www.openstreetmap.org/copyright" targe
 /* ---------- Start ---------- */
 const fromAddress = () => { const [t, z] = location.hash.slice(1).split('/'); return { theme: themes.some((x) => x.id === t) ? t : themes[0].id, zone: zoneById[z] ? z : null }; };
 document.body.classList.add('still'); // no movement while the first view is put together
+/* Arriving: the words are there at once; the land rises from the sea, then the town and its names appear. Under two seconds, once */
+if (!calm.matches) { document.body.classList.add('arriving'); setTimeout(() => document.body.classList.remove('arriving'), 2100); }
 go(fromAddress()); started = true;
 document.fonts.ready.then(() => { compare.placeStaff($('gauge'), picture()); refit(); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('still'))); });
 addEventListener('popstate', () => go(fromAddress()));

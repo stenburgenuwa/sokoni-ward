@@ -19,11 +19,15 @@
   .kinds details > div { position: absolute; left: calc(100vw - 24.875rem); bottom: -2px; width: 21.875rem; height: calc(100svh - 8rem); overflow: auto; padding: 1rem 1.75rem; background: var(--deep); z-index: 5; pointer-events: auto; } 
   .side { right: 2.125rem; top: 6.25rem; bottom: 3.75rem; width: 14.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
   .gauge.upright { flex: 1; min-height: 0; max-height: 43.75rem; display: flex; flex-direction: column; } .upright .staff { flex: 1; margin: 2.375rem 0 1.5rem; }
-  .facts { display: grid; gap: 1.75rem; } .means { margin-top: auto; width: 18.75rem; margin-left: -4rem; text-shadow: 0 0 0.375rem var(--sea); }
+  .facts { display: grid; gap: 1.75rem; } .means { margin-top: auto; width: auto; text-shadow: 0 0 0.375rem var(--sea); }
   /* The findings stand on the map itself here */
   .known-here.on-map { display: none; }
-  .side .row { grid-template-columns: 1fr auto; min-height: 2.625rem; gap: 3px 0.625rem; align-content: center; } .side .row .track { grid-column: 1 / -1; grid-row: 2; height: 0.5rem; } .side .row .unknown { grid-row: 1; grid-column: 2; }
-  .side .ward-line { display: block; height: 1.125rem; } .side .ward-line .track { display: block; } .side .ward-line u { height: calc(var(--rows, 5) * 2.625rem + 2px); }
+  /* The overview keeps the town clear: the areas carry their names, and what is known about them stands in the list beside the map */
+  [data-topic=home]:not(.one-area) .facts > :not(.lead) { display: none; } [data-topic=proj]:not(.one-area) .gauge { display: none; } body:not(.roamed, .one-area) .tools .whole { display: none; } .known-here.on-map h2 { margin-bottom: 0.375rem; } .side .known-here.on-map .row { display: block; min-height: 0; padding: 0.5rem 0; border-top: 1px solid color-mix(in srgb, var(--pale) 28%, transparent); } .side .known-here.on-map .row > span { display: block; } .side .known-here.on-map .row > span:first-child { font: 700 1.125rem/1.2 var(--display); } .side .known-here.on-map .row > span:last-child { font-size: 1rem; line-height: 1.25; color: var(--pale); } .known-here.on-map .row:hover > span:first-child { text-decoration: underline; }
+  .thumb { width: 4rem; height: 2.625rem; } .scene { top: -6rem; } .scene svg { left: 41%; width: 57%; top: 13%; height: 80%; } .said-by b { font-size: 4.25rem; } [data-topic=home]:not(.one-area) .facts .lead b { font-size: 3.5rem; }
+  [data-topic=proj]:not(.one-area) .side .row { min-height: 2.5rem; } [data-topic=proj]:not(.one-area) .side { gap: 0.75rem; } [data-topic=proj]:not(.one-area) .means { font-size: 0.9375rem; line-height: 1.35; }
+  .side .row { grid-template-columns: 1fr auto; min-height: 2.875rem; gap: 4px 0.625rem; align-content: center; } .side .row .track { grid-column: 1 / -1; grid-row: 2; height: 0.625rem; } .side .row:not(.none) b { font-size: 1.5rem; } .side .row .unknown { grid-row: 1; grid-column: 2; }
+  .side .ward-line { display: block; height: 1.125rem; } .side .ward-line .track { display: block; } .side .ward-line u { height: calc(var(--rows, 5) * 2.875rem + 2px); }
   .profile .side { width: 21.25rem; } .profile .means { display: none; } .measure .line { height: 1.05rem; overflow: hidden; } /* one line: the ward's figure gives way where the words are long */
   .foot { left: 3rem; right: 2.125rem; bottom: 0.5rem; display: flex; align-items: center; gap: 1.75rem; } .credit span { margin-left: 0.875rem; } .more { margin-left: auto; } .tools { margin-left: auto; } .tools .only svg { display: none; } .tools .choose-area { display: flex; }
   /* The chosen marker takes the place of the words under the figures, and only the height it needs */
@@ -34,6 +38,11 @@
   .roamed:not(.map-only) .plate::after { left: auto; right: 0; width: 33.125rem; background: linear-gradient(-90deg, var(--shade)); } .roamed.profile:not(.map-only) .plate::after { width: 37.5rem; }
   .roamed .head, .roamed .foot { background: var(--deep); } .roamed .foot { left: 0; right: 0; bottom: 0; padding: 0.25rem 2.125rem 0.25rem 3rem; }
   .map-only .say, .map-only .side { display: none; }
+}
+/* The story on computers */
+@media (min-width: 77.5em) and (min-height: 38.75em) {
+  .story .plate::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 42%; pointer-events: none; background: linear-gradient(90deg, var(--deep) 0 62%, color-mix(in srgb, var(--deep) 78%, transparent) 76%, transparent); }
+  .story .head { justify-content: space-between; } .story .say { top: 9rem; } .story .headline { max-width: none; }
 }
 /* Lower screens: smaller figures so that nothing is pushed off the plate */
 @media (min-width: 77.5em) and (min-height: 38.75em) and (max-height: 50em) {
@@ -95,7 +104,7 @@
 }
 /* 4a. Phone sideways: hardly any height, so the menu stands in the left column */
 @media (min-width: 37.5em) and (max-height: 38.74em) {
-  .plate > .head { grid-column: 1; margin-left: 1.25rem; display: flex; align-items: center; justify-content: space-between; } .head :is(.topics, .act, .find span, .language) { display: none; } .brand span { display: none; }
+  .plate > .head { grid-column: 1; margin-left: 1.25rem; display: flex; align-items: center; justify-content: space-between; } .head :is(.topics, .act, .find span) { display: none; } .head .language { order: 1; margin-left: auto; min-height: 2.75rem; padding: 0 0.625rem; } .head .find { order: 2; } .brand span { display: none; }
   .plate > .say, .plate > .steps, .plate > .maps, .plate > .side { margin-left: 1.25rem; } .plate { padding-bottom: 4.75rem; column-gap: 1rem; }
   .plate > .map { grid-row: 1 / 40; height: calc(100svh - 2.5rem); margin-bottom: 2.75rem; } .plate > .foot { grid-row: 1 / 40; margin-top: calc(100svh - 2.75rem); top: calc(100svh - 2.75rem); display: flex; align-items: center; gap: 0.75rem; } .foot .tools { margin-left: auto; } .only span, .scale-of-map { display: none; } .foot .credit { line-height: 1.2; }
   .say { padding-top: 0.25rem; } .headline { font-size: clamp(1.5rem, 3.4vw, 1.875rem); } .list { display: flex; flex-wrap: wrap; gap: 0 1.125rem; } .map-name.on button { text-decoration: underline; text-decoration-color: var(--sand); text-decoration-thickness: 3px; text-underline-offset: 0.4375rem; }
@@ -109,14 +118,16 @@
   /* The headline stands on the land north of the ward, so its ground runs into the map */
   .head, .say { background: var(--land); margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
   .maps, .side { display: contents; } /* so that key, bars and figures can be put in the order a phone needs */
-  .say { order: 1; } .map { order: 2; } .foot { order: 3; } .picked { order: 4; } .list { order: 5; } .key { order: 6; } .kinds { order: 7; } .facts { order: 8; } .proof { order: 9; } .gauge { order: 10; } .known-here { order: 11; } .means { order: 12; }
-  .head { display: flex; align-items: center; justify-content: space-between; height: 3rem; } .brand span { margin-left: 0.25rem; } .head :is(.topics, .act, .find span, .language) { display: none; } .find { margin-right: -0.6875rem; }
+  .say { order: 1; } .map { order: 2; } .foot { order: 3; } .picked { order: 4; } .key { order: 5; } .list { order: 6; } .kinds { order: 7; } .facts { order: 8; } .proof { order: 9; } .gauge { order: 10; } .known-here { order: 11; } .means { order: 12; }
+  .head { display: flex; align-items: center; justify-content: space-between; height: 3.25rem; } .brand { display: grid; } .brand span { font-size: 0.8125rem; } .head :is(.topics, .act, .find span) { display: none; } .head .language { order: 1; margin-left: auto; min-height: 2.75rem; padding: 0 0.625rem; } .head .find { order: 2; } .find { margin-right: -0.6875rem; }
   .say { padding-bottom: 0.5rem; } .say h1 { font-size: 1rem; } .headline { font-size: clamp(1.5rem, 7.4vw, 2.125rem); line-height: 1.04; margin-top: 2px; } .sub p { margin-top: 0.375rem; font-size: 1rem; }
-  .map { margin-inline: calc(-1 * var(--edge)); height: min(calc((100vw - 1.25rem) / 1.217 + 3.125rem), var(--fit, 100vh)); flex: none; } /* js/app.js sets --fit */
-  .foot { position: relative; min-height: 2.5rem; display: flex; align-items: center; justify-content: space-between; } .credit { padding-right: 0.5rem; } .credit a, .credit span { display: inline-block; } .credit a { margin-right: 0.5rem; }
+  .map { margin-inline: calc(-1 * var(--edge)); height: var(--fit, calc((100vw - 1.25rem) / 1.217 + 3.125rem)); flex: none; } /* js/app.js sets --fit */
+  .foot { position: relative; min-height: 1.75rem; display: flex; align-items: center; } .credit { font-size: 0.8125rem; white-space: nowrap; } .credit a { margin-right: 0.375rem; }
   /* The buttons lie on the water under the ward. Zoomed in, land comes there too, so they get a strip of water of their own */
-  .tools { position: absolute; z-index: 3; left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge)); bottom: calc(100% - 2px); padding-inline: 0.875rem 0.5rem; justify-content: flex-end; pointer-events: none; } .tools button { padding: 0 0.375rem; pointer-events: auto; } .tools .whole { margin-right: auto; } .roamed .tools { background: var(--sea); } .only span { display: none; } .scale-of-map { flex-direction: column; gap: 3px; align-items: flex-end; } .scale-of-map i { order: 2; }
-  .list { display: flex; flex-wrap: wrap; gap: 0 1.25rem; } .map-name button { font-size: 1rem; } .map-name.on button { text-decoration: underline; text-decoration-color: var(--sand); text-decoration-thickness: 3px; text-underline-offset: 0.4375rem; } .list.only { display: none; }
+  .tools { position: absolute; z-index: 3; left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge)); bottom: calc(100% - 2px); padding-inline: 0.875rem 0.5rem; justify-content: flex-end; pointer-events: none; } .tools button { padding: 0 0.375rem; pointer-events: auto; } .tools .whole { margin-right: auto; } .roamed .tools { background: var(--sea); } .only span { display: none; } .scale-of-map { position: absolute; z-index: 3; right: 8.75rem; bottom: calc(100% + 0.625rem); flex-direction: column; gap: 3px; align-items: flex-end; } .scale-of-map i { order: 2; }
+  /* The maps of a topic: a row of small pictures to swipe, the open one first */
+  .list { display: flex; gap: 0.625rem; overflow-x: auto; scrollbar-width: none; margin: 0.625rem calc(-1 * var(--edge)) 0; padding: 0.25rem var(--edge); scroll-padding: var(--edge); } .map-name { flex: none; } .map-name button { width: 6.25rem; flex-direction: column; align-items: flex-start; gap: 0.375rem; font-size: 0.9375rem; line-height: 1.15; padding-bottom: 0.375rem; border-bottom: 3px solid transparent; height: 100%; } .map-name button:hover { text-decoration: none; } .thumb { width: 6.25rem; height: 4.5rem; } .map-name.on button { border-color: var(--sand); }
+.list.only { display: none; }
   .key { padding: 0.375rem 0 0.5rem; } .key span { gap: 0.5rem; }
   .facts, .proof, .gauge, .known-here, .means { margin-top: 1rem; } .facts { display: grid; gap: 0.875rem; }
   .facts .lead b { font-size: 4.75rem; } .facts .lead.long b { font-size: 3.375rem; }
@@ -124,7 +135,7 @@
   .roomy { display: none; } .name i { font-size: 0.875rem; } .name.water i { font-size: 0.9375rem; color: #9CCAD6; }
   .area b { font-size: 1rem; } .area em { font-size: 1.6875rem; } .area > span { padding: 0 3px; } .area small, .area > span::before { display: none !important; } .area em.none { font-size: 0.875rem; } .dotted .area > span { gap: 0.25rem; } .dotted .area :is(b, em) { font-size: 0.9375rem; } .alone .area em { display: none; } .alone .area b { font-size: 0.875rem; }
   .in-water > span { min-height: 0; display: flex; align-items: baseline; gap: 0.375rem; } .in-water em { font-size: 1.3125rem; }
-  .spot.small { --small: 0.875rem; } .dot > i { width: 0.5rem; height: 0.5rem; margin: -0.25rem; box-shadow: 0 0 0 1px #fff; } .spot-name { font-size: 0.875rem; max-width: 8.25rem; }
+  .spot.small { --small: 0.875rem; } .dot > i { width: 0.5rem; height: 0.5rem; margin: -0.25rem; box-shadow: 0 0 0 1px #fff; } .dot.idle > i { width: 0.875rem; height: 0.875rem; margin: -0.4375rem; box-shadow: 0 0 0 2px var(--c), 0 0 0 3px #fff; } .spot-name { font-size: 0.875rem; max-width: 8.25rem; }
   .picked { margin-inline: calc(-1 * var(--edge)); }
   /* The first figure is enough here: the others open the details, just below */
   .facts > div:not(.lead) { display: none; }
@@ -149,7 +160,8 @@
   
   .bar [data-index=areas] { flex-grow: 1.35 !important; } .bar #bar-area { white-space: nowrap; }
   .story .bar { justify-content: flex-end; } .story .bar [data-index] { display: none; } .plate > .steps { position: fixed; z-index: 10; left: 0.5rem; bottom: 0.5rem; margin: 0; }
-  .story .headline { min-height: 4.16em; } /* the map must not jump when a message is shorter */
+  /* The story fills the phone: words, then the map down to the buttons */
+  .story .plate { height: calc(100dvh - 3.75rem); padding-bottom: 0; } .story .plate > .map { flex: 1 1 0; height: auto; min-height: 0; } .story .headline { min-height: 4.16em; } .story .headline:has(+ .sub .pick-area) { min-height: 0; } .story .say { padding-top: 0.5rem; } .story .track-line { margin-bottom: 0.75rem; } .story .scale-of-map { display: none; }
 }
 @media (min-width: 37.5em) and (max-height: 38.74em) { .bar { right: auto; padding-inline: 1.25rem 0.5rem; gap: 0.5rem; } .bar b { font-size: 1rem; } .bar .act { max-width: 5.5rem; padding: 0 0.5rem; font-size: 0.9375rem; } body { padding-bottom: 0; } }
 @media (max-width: 23.24em) { .bar { padding-inline: 0.875rem 0.5rem; gap: 0.375rem; } .bar .act { max-width: 5.75rem; padding: 0 0.5rem; } .bar b { font-size: 1rem; } }
@@ -169,3 +181,56 @@
 
 /* Text at twice its size on a phone: the menu keeps whole words */
 @media (max-width: 16em) { .bar { padding-inline: 0.5rem 0.375rem; gap: 0.375rem; } .bar :is(b, .act) { font-size: 0.75rem; } .bar span { font-size: 0.6875rem; } .bar b { overflow-wrap: normal; } .bar .act { max-width: 3.75rem; padding: 0 0.375rem; } }
+
+@media (max-width: 37.49em), (max-width: 47.49em) and (min-height: 38.75em) {
+  /* A paper label for a figure; a name alone needs only its white edge */
+  .map:not(.alone, .dotted) .area:not(.in-water) > span::before { inset: -0.125rem -0.3125rem !important; } [data-shows=buildings]:not([data-topic=safe]) .map:not(.alone, .dotted) .area > span::before { inset: 0.5rem -0.125rem !important; }
+  /* Flood labels stay small and off the shapes: only a white edge, as on the heat map */
+  [data-shows=mapped] .map:not(.alone) .area:not(.in-water, #none) > span::before { display: none !important; } [data-shows=mapped] .map:not(.alone) .area :is(b, em) { -webkit-text-stroke: 5px #fff; paint-order: stroke fill; } [data-shows=mapped] .map:not(.alone) .area b { font-size: 0.9375rem; } [data-shows=mapped] .map:not(.alone) .area em:not(.none) { font-size: 1.375rem; } .dot.idle > i { width: 0.75rem; height: 0.75rem; margin: -0.375rem; box-shadow: 0 0 0 1.5px var(--c), 0 0 0 2.5px #fff; }
+  .scale-of-map { flex-direction: row; align-items: center; gap: 0.375rem; bottom: calc(100% + 0.875rem); font-size: 0.8125rem; } .scale-of-map i { order: 2; } .key { order: 3; margin-top: 0.375rem; } .foot { order: 2; }
+  .landmark svg { width: 2.5rem; height: 2.375rem; } .landmark b { display: none; } body:not(.roamed) .scale-of-map, .landmark { display: none !important; } body:not(.roamed, .map-only) .tools :is(#zoom-in, #zoom-out) { display: none; }
+  /* What is known about each area: a row of cards to swipe, right under the map */
+  .known-here.on-map { order: 4; margin: 0.5rem calc(-1 * var(--edge)) 0; } .known-here.on-map h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .known-here.on-map .rows { display: flex; gap: 0.5rem; margin: 0; padding: 0 var(--edge); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: var(--edge); }
+  .known-here.on-map .row { flex: none; width: 10rem; min-height: 4.25rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 0.5rem 0.75rem; background: var(--land); border-radius: 0.375rem; scroll-snap-align: start; } .known-here.on-map .row > span:last-child { align-items: baseline; font-size: 0.9375rem; line-height: 1.2; }
+  /* Projects: how many are used comes before the other maps */
+  [data-topic=proj]:not(.one-area) .proof { order: 5; }
+  .thumb { width: 4.75rem; height: 3.4375rem; } .map-name button { width: 5.5rem; font-size: 0.875rem; }
+  .evidence { margin-top: 0.75rem; } .said-by b { font-size: 2.25rem; } .story .headline:has(+ .sub .evidence) { min-height: 0; } .said-by p { font-size: 0.9375rem; }
+}
+/* Short laptop screens: the list of areas closes up so that the column ends above the foot */
+@media (min-width: 64em) and (max-height: 47em) { .side .known-here.on-map .row { padding: 0.1875rem 0; } .side .known-here.on-map .row > span:first-child { font-size: 1rem; line-height: 1.1; } .side .known-here.on-map .row > span:last-child { font-size: 0.875rem; line-height: 1.2; } .known-here.on-map h2 { margin-bottom: 0.125rem; } [data-topic=home]:not(.one-area) .side { gap: 0.625rem; } [data-topic=home]:not(.one-area) .facts .lead b { font-size: 3rem; } }
+@media (min-width: 64em) and (max-height: 47em) { [data-topic=proj]:not(.one-area) .side { gap: 0.375rem; } [data-topic=proj]:not(.one-area) .side .row { min-height: 1.75rem; } [data-topic=proj]:not(.one-area) .means { width: 18.75rem; margin-left: -4rem; font-size: 0.875rem; } }
+
+@media (max-width: 37.49em) and (min-height: 40em) {
+  /* Projects: the four counts stand in one row right under the map */
+  [data-topic=proj]:not(.one-area) .proof { order: 3; margin-top: 0.625rem; display: block; } [data-topic=proj]:not(.one-area) .key { order: 4; margin-top: 0.875rem; }
+  [data-topic=proj]:not(.one-area) .proof :is(h2, .unit) { position: absolute; clip-path: inset(50%); } [data-topic=proj]:not(.one-area) .proof .rows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+  [data-topic=proj]:not(.one-area) .proof .row { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1px; min-height: 0; } [data-topic=proj]:not(.one-area) .proof .track { display: none; } [data-topic=proj]:not(.one-area) .proof .row b { font-size: 1.625rem; line-height: 1; text-align: left; } [data-topic=proj]:not(.one-area) .proof .row span { font-size: 0.875rem; line-height: 1.15; }
+  .key { font-size: 0.9375rem; column-gap: 0.875rem; }
+}
+/* Computers: nothing beside the map is smaller than 15 px, and names beyond the ward wait until the map is moved */
+@media (min-width: 77.5em) and (min-height: 50em) { .credit, .means .source, .unit, .side .explain { font-size: 0.9375rem; } .means { font-size: 1.0625rem; color: var(--white); } body:not(.roamed) .name.out { display: none; } .story .say > h1, .story #question { font-size: 1.25rem; } .story .steps { font-size: 1.25rem; } .story .steps svg { width: 1.75rem; height: 1.75rem; } }
+@media (max-width: 37.49em) and (min-height: 40em) { [data-topic=proj]:not(.one-area) .proof .row { align-items: flex-start; } .known-here.on-map, .list { margin-top: 1.375rem !important; } }
+
+/* The overview offers one map. The other maps wait in their own topics (Floods, Projects) */
+[data-topic=home]:not(.one-area) .map-name:not(.on) { display: none; }
+@media (max-width: 37.49em) { [data-topic=home]:not(.one-area) .list { display: none; } }
+@media (min-width: 77.5em) and (min-height: 38.75em) { [data-topic=home] .map:not(.alone) .area b { font-size: 1.0625rem; } .said-by b { font-size: 3rem !important; } }
+
+@media (max-width: 37.49em) and (min-height: 40em) { [data-topic=proj]:not(.one-area) .key { margin-top: 0.625rem; gap: 0.125rem 0.75rem; font-size: 0.875rem; } }
+/* In the story the map on phones fades in under the words */
+@media (max-width: 47.49em) { .story .plate > .map::after { content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: 2rem; background: linear-gradient(var(--land), transparent); pointer-events: none; } }
+
+/* Overview on computers: names only on the map, what is known about each area in the list beside it, the water figure under the headline that speaks of it */
+@media (min-width: 77.5em) and (min-height: 50em) {
+  [data-topic=home]:not(.one-area, .story) .area small { display: none !important; } [data-topic=home]:not(.one-area, .story) .side .known-here.on-map { display: block; }
+  [data-topic=home]:not(.one-area, .story) .side .facts { position: absolute; left: var(--fx, 0); top: var(--fy, 0); width: 13.5rem; }
+  [data-topic=home]:not(.one-area, .story) .side .facts .lead b { color: var(--sand); }
+}
+
+/* Kiswahili needs more room: the words beside the map are set a little smaller on computers */
+@media (min-width: 77.5em) and (min-height: 38.75em) { :lang(sw) .side .means { font-size: 0.9375rem; line-height: 1.3; } }
+@media (min-width: 77.5em) and (min-height: 38.75em) and (max-height: 43.75em) { :lang(sw) .side .means { font-size: 0.875rem; line-height: 1.25; } }
+/* Changing language starts the page again, so the button waits until the story is over */
+.story .head .language { display: none; }

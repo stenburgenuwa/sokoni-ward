@@ -21,7 +21,10 @@
 <link rel="modulepreload" href="js/app.js">
 <link rel="modulepreload" href="js/data.js">
 <link rel="modulepreload" href="js/map.js">
+<link rel="modulepreload" href="js/mood.js">
 <link rel="modulepreload" href="js/labels.js">
+<link rel="modulepreload" href="js/landmarks.js">
+<link rel="modulepreload" href="js/palms-at.js">
 <link rel="modulepreload" href="js/keep-clear.js">
 <link rel="modulepreload" href="js/compare.js">
 <link rel="modulepreload" href="js/details.js">
@@ -57,6 +60,7 @@
       <button type="button" class="act" data-story>Play the story</button>
     </header>
     <div id="say" class="say">
+      <div id="track" class="track-line" aria-hidden="true" hidden></div>
       <h1 id="question" tabindex="-1"></h1>
       <p id="headline" class="headline" aria-live="polite"></p>
       <div id="sub" class="sub"></div>
@@ -105,6 +109,7 @@
   <div id="contents" class="contents"><section><h2>Choose a topic</h2><div id="index-topics"></div></section><section><h2>Choose your area</h2><div id="index-areas"></div></section><button type="button" class="language" data-language hidden></button></div>
 </dialog>
 </div>
-<script type="module" src="js/app.js"></script>
+<!-- If part of the page is lost on a weak connection, load it once more; if that fails too, say so -->
+<script type="module" src="js/app.js" onerror="let again = true; try { again = sessionStorage.again; sessionStorage.again = 1; } catch {} if (!again) location.reload(); else document.getElementById('headline').textContent = 'Some information did not arrive. Check your internet connection, then try again.'"></script>
 </body>
 </html>

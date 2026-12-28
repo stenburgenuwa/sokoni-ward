@@ -151,7 +151,7 @@
       }
     ],
     "means": "Each circle is a project. Tap one for its name. The colour shows its condition when citizens checked it, by September 2025.",
-    "wardNote": "9 projects are outside this map.",
+    "wardNote": "Of 116 projects, 107 are on this map and 9 are outside it; the area numbers add to 119 because 16 projects stand in more than one area.",
     "zoneText": "{v} county projects are marked in {zone}",
     "title": "Projects marked in each area",
     "unit": "",

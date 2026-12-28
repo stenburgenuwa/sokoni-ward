@@ -64,7 +64,7 @@ summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker {
 .index small { display: block; font: 400 0.9375rem/1.35 var(--text); color: var(--pale); }
 .contents [data-on], .contents [aria-pressed=true] { color: var(--sand); }
 .results { margin-top: 0.875rem; } .results button { font-size: 1.1875rem; }
-.index .language { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3125rem; }
+.unchecked { font-size: 0.9375rem; line-height: 1.35; max-width: 60ch; } .index .language { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3125rem; }
 @media (max-width: 47.49em) {
   .index { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0.625rem 1.25rem 1.875rem; border-radius: 0; }
   .index-top { top: -0.625rem; } .index-top input { font-size: 1.0625rem; }

@@ -1,5 +1,5 @@
 // The reading part under the map: figures and charts, projects, facts by area, gaps and sources.
-import { esc, say, themes, profiles, zones, spots, works, itemsIn, link, amount, count, icon, mapInfo, wide, tablet, isIdle, onColour, topicMessage, pictureById, sentence } from './data.js';
+import { esc, say, themes, profiles, zones, spots, works, itemsIn, link, amount, count, icon, mapInfo, wide, tablet, isIdle, onColour, UNCHECKED, topicMessage, pictureById, sentence } from './data.js';
 import { mark, markKey } from './compare.js';
 import { at } from './map.js';
 
@@ -50,7 +50,7 @@ function projects(zone, kind) {
 
 /* ---------- Sources and gaps ---------- */
 const gaps = (list) => list.length ? `<section class="gaps"><h2>${say('What we still do not know')}</h2><ul>${list.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></section>` : '';
-const sources = (ids) => `<section class="sources" id="sources"><h2>${say('Sources')}</h2><p class="unit">${say('Where this information comes from')}</p><ul>${[...new Set(ids.filter(Boolean))].map((s) => `<li>${link(s)}</li>`).join('')}<li>${say('Map:')} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a>. ${say('Zone lines are provisional')}.</li></ul></section>`;
+const sources = (ids) => `<section class="sources" id="sources"><h2>${say('Sources')}</h2><p class="unit">${say('Where this information comes from')}</p>${UNCHECKED ? `<p class="unit">${UNCHECKED}</p>` : ''}<ul>${[...new Set(ids.filter(Boolean))].map((s) => `<li>${link(s)}</li>`).join('')}<li>${say('Map:')} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(mapInfo.attribution)}</a>. ${say('Zone lines are provisional')}.</li></ul></section>`;
 
 const sea = (name, inner) => `<div class="band sea ${name}"><div class="inner">${inner}</div></div>`;
 const land = (inner) => `<div class="band land"><div class="inner">${inner}</div></div>`;

@@ -5,13 +5,13 @@ export const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&am
 const load = (file) => fetch(`data/${file}`).then((r) => { if (!r.ok) throw new Error(`Could not load data/${file}`); return r.json(); });
 
 /* ---------- Language ----------
-   The Kiswahili button shows only when the address has ?sw, until a fluent speaker has checked the wording.
-   Then set SWAHILI_READY to true. */
-const SWAHILI_READY = false;
-const offered = SWAHILI_READY || new URLSearchParams(location.search).has('sw');
+   The choice is kept on the reader's own device. An address with ?sw opens in Kiswahili, so it can be shared that way.
+   data/sw.json is made by cook/sw/build.js. The page says that no fluent speaker has checked it yet (UNCHECKED below). */
+const asked = new URLSearchParams(location.search).has('sw');
 const savedLanguage = () => { try { return localStorage.getItem('language'); } catch { return null; } };
-export const swahili = offered && savedLanguage() === 'sw';
-const dictionary = swahili ? await load('sw.json').catch(() => ({})) : {};
+const dictionary = asked || savedLanguage() === 'sw' ? await load('sw.json').catch(() => ({})) : {};
+/* If the Kiswahili words do not arrive, the page is in English and says so to screen readers */
+export const swahili = Object.keys(dictionary).length > 0;
 
 /** Interface words: say('Projects in {zone}', { zone: 'Sokoni' }) */
 export const say = (text, values = {}) => (dictionary[text] ?? text).replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole);
@@ -35,14 +35,18 @@ if (swahili) {
   }));
 }
 document.querySelectorAll('[data-language]').forEach((button) => {
-  button.hidden = !offered;
+  button.hidden = false;
   button.textContent = swahili ? 'English' : 'Kiswahili';
   button.lang = swahili ? 'en' : 'sw';
   button.onclick = () => {
     try { localStorage.setItem('language', swahili ? 'en' : 'sw'); } catch { /* private window: the choice cannot be kept */ }
-    location.reload();
+    if (asked) location.replace(location.pathname + location.hash); else location.reload();
   };
 });
+
+export const UNCHECKED = swahili ? say('This translation has not been checked by a fluent speaker yet. Where the two differ, the English text counts.') : '';
+
+if (UNCHECKED) document.querySelector('.index .language').insertAdjacentHTML('afterend', `<p class="unchecked">${UNCHECKED}</p>`);
 
 /* ---------- The data ---------- */
 export const NOT_ARRIVED = 'Some information did not arrive. Check your internet connection, then try again.';
@@ -80,7 +84,7 @@ export const count = (n) => n.toLocaleString('en-KE');
 export const withUnit = (value, unit) => value === null ? say('Not surveyed') : `${count(value)}${unit === '%' ? '%' : unit ? ` ${unit}` : ''}`;
 export const amount = (picture, zone) => withUnit(picture.values[zone], picture.unit);
 export const itemsIn = (theme, zone) => theme.items.filter((i) => i.zone === zone);
-export const link = (id) => `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].name)}</a>`;
+export const link = (id) => `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener"${swahili ? ' lang="en"' : ''}>${esc(sources[id].name)}</a>`;
 export const icon = (path, size) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 export const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 export const sentence = (picture, zone) => picture.values[zone.id] === null

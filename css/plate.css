@@ -11,9 +11,11 @@
 .map.dragging { cursor: grabbing; }
 .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform var(--move); will-change: transform; }
 .layer img, .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.layer .beyond { overflow: visible; fill: #0A3544; } /* land carries on past the edge of the picture in one flat colour */
+.layer .beyond { overflow: visible; fill: var(--land); } /* land carries on past the edge of the picture in one flat colour */
 .hatching path { fill: none; } .hatching .on { fill: url(#hatch); }
 #overlay { transition: opacity 260ms; } #overlay:not([src]) { visibility: hidden; } .waiting #overlay, .missing #overlay { opacity: 0; }
+#cliff .cast { fill: rgb(0 0 0 / .24); stroke: none; } #cliff .seams { stroke: rgb(70 45 20 / .28); stroke-width: 1; fill: none; }
+.around { filter: url(#tint); }
 .lines { overflow: visible; fill: none; stroke-linejoin: round; } .lines path { vector-effect: non-scaling-stroke; }
 .zone { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 7 5; pointer-events: all; cursor: pointer; } .zone.lit { stroke-width: 4; stroke-dasharray: none; }
 #cover { fill: var(--land); } #chosen { stroke: var(--sand); stroke-width: 4; }
@@ -41,7 +43,7 @@
 .area b { font: 700 1.1875rem/1.1 var(--display); }
 .area em { font: 700 2.625rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .area em.none { font: 500 1rem/1.2 var(--text); letter-spacing: 0; }
-.area small { font: 500 1rem/1.25 var(--text); max-width: 9.375rem; margin-top: 2px; text-wrap: balance; }
+.area small { font: 600 1.0625rem/1.2 var(--text); max-width: 9.375rem; margin-top: 2px; text-wrap: balance; }
 .area em:empty, .area small:empty { display: none; }
 /* A finding is a sentence, so the crowded buildings right behind it are lightened */
 .map:not(.alone) .area:has(small:not(:empty)):not(.in-water) > span::before { content: ""; position: absolute; inset: -0.5rem -0.75rem; z-index: -1; background: radial-gradient(closest-side, rgb(255 255 255 / .94) 45%, rgb(255 255 255 / .8) 70%, transparent); }
@@ -60,6 +62,8 @@
 .spot.on { z-index: 2; } .spot.on > i { box-shadow: 0 0 0 3px #fff, 0 0 0 0.4375rem var(--ink), 0 0 0 0.625rem var(--sand); }
 .spot:focus-visible { outline: none; } .spot:focus-visible > i { box-shadow: 0 0 0 3px var(--ink), 0 0 0 0.4375rem var(--sand); }
 .spot-name { position: absolute; text-wrap: balance; left: 0; top: 0; width: max-content; max-width: 9.375rem; font: 600 0.9375rem/1.15 var(--text); color: var(--ink); padding: 1px 3px; background: rgb(255 255 255 / .88); border-radius: 2px; }
+.dot.idle { z-index: 1; } .dot.idle > i { width: 1.125rem; height: 1.125rem; margin: -0.5625rem; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+.idle-key i { width: 1.125rem !important; height: 1.125rem !important; margin: 0 2px !important; background: none; box-shadow: 0 0 0 2px #fff !important; }
 .dot > i { position: absolute; width: 0.6875rem; height: 0.6875rem; margin: -0.34375rem; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
 
 /* ---------- Words ---------- */
@@ -91,10 +95,10 @@
 
 /* ---------- Figures beside the map ---------- */
 .side h2 { font: 600 1.125rem/1.25 var(--text); letter-spacing: 0; }
-.side .unit { font-size: 0.875rem; color: var(--pale); line-height: 1.35; margin-top: 2px; }
+.side .unit { font-size: 0.9375rem; color: var(--pale); line-height: 1.35; margin-top: 2px; }
 .facts b { display: block; font: 700 2.5rem/1 var(--display); letter-spacing: -.02em; } .facts .lead b { font-size: 5.25rem; letter-spacing: -.035em; line-height: .92; } .facts .lead.long b { font-size: 3.375rem; }
-.facts span { display: block; color: var(--pale); font-size: 1rem; line-height: 1.35; margin-top: 0.3125rem; } .facts .lead span { font-size: 1.125rem; color: var(--white); margin-top: 0.5rem; }
-.means { color: var(--pale); font-size: 1rem; line-height: 1.4; } .means .source { display: block; margin-top: 0.375rem; }
+.facts span { display: block; color: var(--pale); font-size: 1.0625rem; line-height: 1.35; margin-top: 0.3125rem; } .facts .lead span { font-size: 1.125rem; color: var(--white); margin-top: 0.5rem; }
+.means { color: var(--pale); font-size: 1.0625rem; line-height: 1.4; } .means .source { display: block; margin-top: 0.375rem; }
 
 /* Ranked bars: name, bar from zero, figure */
 .ward-total { font-size: 0.9375rem; line-height: 1.3; color: var(--pale); margin-top: 0.5rem; } .ward-total b { font: 700 1.1875rem/1 var(--display); color: var(--white); margin-right: 3px; }
@@ -129,10 +133,10 @@ button.row:hover > span:first-child, .row.lit > span:first-child { text-decorati
 .measure .line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; } .measure small { font-size: 0.875rem; line-height: 1.2; color: var(--pale); }
 
 /* ---------- Under the map ---------- */
-.credit { font-size: 0.875rem; line-height: 1.35; color: var(--pale); } .credit a, .credit span { white-space: nowrap; }
+.credit { font-size: 0.9375rem; line-height: 1.35; color: var(--pale); } .credit a, .credit span { white-space: nowrap; }
 .more { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; } .more:hover { color: var(--sand); }
-.scale-of-map { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--pale); white-space: nowrap; } .scale-of-map i { height: 0.375rem; border: solid var(--pale); border-width: 0 1.5px 1.5px; }
-.tools { display: flex; } .tools button { min-width: 2.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 600; padding: 0 0.625rem; white-space: nowrap; } .tools button:hover { color: var(--sand); }
+.scale-of-map { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; color: var(--pale); white-space: nowrap; } .scale-of-map i { height: 0.375rem; border: solid var(--pale); border-width: 0 1.5px 1.5px; }
+.tools { display: flex; } .tools button { min-width: 2.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; padding: 0 0.625rem; white-space: nowrap; } .tools button:hover { color: var(--sand); }
 
 /* The chosen marker */
 .picked { background: var(--deep); color: var(--white); padding: 0.875rem 1.25rem 1.125rem; }
@@ -143,3 +147,115 @@ button.row:hover > span:first-child, .row.lit > span:first-child { text-decorati
 .failed :is(.topics, .find, .head .act, .steps, .foot, .bar) { display: none; }
 /* Room is kept for words that are still on their way, so the map does not jump when they arrive */
 .say h1:empty { min-height: 1.35em; } .headline:empty { min-height: 3.12em; }
+
+/* The light of a new topic sweeps in from the west, along the ward's own slope */
+@property --sweep { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { mix-blend-mode: normal; animation: sweep 760ms cubic-bezier(.35, .1, .25, 1) both; mask: linear-gradient(112deg, #000 calc(var(--sweep) - 22%), transparent var(--sweep)); }
+@keyframes sweep { from { --sweep: 0%; } to { --sweep: 124%; } }
+
+/* ---------- Choosing a map by its picture ---------- */
+.thumb { flex: none; display: block; width: 3.4375rem; height: 2.5rem; background: url("../assets/thumbs.webp") 0 0 / calc(var(--cells) * 100%) 100% no-repeat; background-position: calc(var(--cell) * 100% / (var(--cells) - 1)) 0; transition: transform 240ms cubic-bezier(.2, .7, .2, 1); }
+.map-name button { display: flex; align-items: center; gap: 0.75rem; } .map-name button:hover .thumb { transform: translateY(-3px); }
+.map-name.on .thumb { filter: drop-shadow(0 0 0 var(--sand)); }
+
+/* ---------- The story: the map fills the page, the words lead, and the camera keeps drifting until the next message ---------- */
+.story { --move: 8s cubic-bezier(.08, .72, .12, 1); }
+.track-line { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.3125rem; margin-bottom: 1rem; } .track-line i { height: 4px; background: rgb(255 255 255 / .24); position: relative; overflow: hidden; }
+.track-line .told { background: var(--white); } .track-line .now::after { content: ""; position: absolute; inset: 0; background: var(--sand); transform-origin: 0 0; animation: told 9s linear both; } .paused .track-line .now::after { animation-play-state: paused; }
+@keyframes told { from { transform: scaleX(0); } }
+.pick-area { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; pointer-events: auto; } .pick-area button { padding: 0 1rem; font-weight: 600; color: var(--ink); background: var(--white); border-radius: 0.25rem; } .pick-area button:hover { background: var(--sand); }
+.story :is(.side, .topics, .find, .kinds, .notes, .more, .map-name > button[data-map]) { display: none; } .story .tools { visibility: hidden; }
+
+/* ---------- Arriving ---------- */
+.arriving .layer { animation: land 1100ms cubic-bezier(.16, .8, .24, 1) both; } .arriving .pins { animation: appear 500ms 1250ms both; } .arriving #cliff { animation: appear 700ms 250ms both; }
+.arriving :is(#overlay, .hatching) { animation: town 1000ms 750ms cubic-bezier(.3, .1, .3, 1) both; } .arriving :is(.side, .maps, .foot) { animation: appear 600ms 1300ms both; }
+@keyframes land { from { opacity: 0; translate: 0 4.5rem; } }
+@keyframes town { from { opacity: 0; } }
+
+.dhow i { position: absolute; margin: -20px; } .dhow svg { display: block; animation: swell 5.5s calc(var(--turn) * -1.7s) ease-in-out infinite alternate; transform-origin: 50% 85%; }
+.dhow .sail { fill: var(--white); } .dhow .hull { fill: #D9C7A2; } .dhow .mast, .dhow .wake { fill: none; stroke: var(--pale); stroke-width: 1.2; stroke-linecap: round; } .dhow .wake { opacity: .6; }
+@keyframes swell { from { transform: translate(-3px, 1px) rotate(-3deg); } to { transform: translate(4px, -1px) rotate(3deg); } }
+
+.layer #surf { inset: auto; overflow: visible; pointer-events: none; will-change: transform; animation: lap 5s ease-in-out infinite alternate; }
+#surf path { fill: none; stroke: #fff; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 26 14 9 18; opacity: .75; } #surf path:nth-child(2) { opacity: .42; stroke-dasharray: 12 20 34 16; } #surf path:nth-child(3) { opacity: .2; }
+@keyframes lap { from { transform: translate(-.45%, -.45%); opacity: .55; } to { transform: translate(.45%, .45%); opacity: 1; } }
+/* Figures on dots or buildings get a pale ground of their own */
+/* Words on dots or buildings stand on a small paper label of their own */
+:is([data-shows=people], [data-shows=growth], [data-shows=buildings], [data-shows=crowd], [data-shows=mapped], [data-shows=at-risk]) .map:not(.alone, .dotted) .area:has(em:not(:empty), small:not(:empty)):not(.in-water) > span::before { content: ""; display: block !important; position: absolute; inset: -0.1875rem -0.375rem; z-index: -1; border-radius: 0.25rem; background: #fff; box-shadow: 0 1px 0 rgb(10 47 60 / .35), 0 2px 0.5rem rgb(10 47 60 / .22); }
+/* Projects in use step back, so that the ones not in use are what the eye finds */
+.dot:not(.idle) > i { opacity: .5; } .dot.idle > i { width: 1.25rem; height: 1.25rem; margin: -0.625rem; }
+
+/* Kilifi Bridge, along the road of the base map: shadow on the water, deck, and the joints of the deck */
+.lines .bridge path { vector-effect: none; stroke: rgb(0 0 0 / .3); stroke-width: 13; } .lines .bridge path + path { stroke: #F0E4C6; stroke-width: 12; } .lines .bridge path + path + path { stroke: rgb(70 45 20 / .4); stroke-width: 12; stroke-dasharray: 2 13; } .alone .bridge { display: none; }
+
+
+.name:not(.out, .water) i { text-shadow: none; -webkit-text-stroke: 4px rgb(255 255 255 / .92); paint-order: stroke fill; font-weight: 600; }
+/* Not in use is a dark crossed circle, on the map and in the key. The ring still tells the condition */
+.dot > i { background: var(--c); } .dot:not(.idle) > i { opacity: .5; } .dot.idle > i { background: var(--ink); box-shadow: 0 0 0 3px var(--c), 0 0 0 4.5px #fff, 0 2px 0.375rem 4px rgb(7 30 40 / .4); }
+.dot.idle > i::after, .idle-key i::after { content: ""; position: absolute; inset: 22%; background: linear-gradient(45deg, transparent 40%, #fff 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #fff 40% 60%, transparent 60%); } .idle-key i { position: relative; background: var(--ink) !important; } .key .idle-key { font-weight: 700; }
+
+/* Facts the map cannot point at */
+.evidence { margin-top: 1.5rem; } 
+.said-by b { font: 700 3.25rem/1 var(--display); letter-spacing: -.03em; color: var(--sand); } .said-by p { max-width: 30em; } .said-by .source { pointer-events: auto; }
+
+/* Tree cover under the buildings: the leafy coast shows on every map of buildings */
+#grove { display: none; opacity: .42; } [data-shows=buildings] #grove { display: block; }
+.said-by p { font-size: 1.1875rem; } .said-by .source { font-size: 0.9375rem; }
+
+[data-shows=works] .around + img { filter: brightness(.7) contrast(2.6); }
+/* Known places of the town, as small models. Drawn once, still, and only on the overview */
+.landmark { display: none; pointer-events: none; width: 0; min-height: 0; } [data-topic=home][data-shows=buildings] .map:not(.alone) .landmark { display: block; }
+.landmark svg { position: absolute; width: 5rem; height: 4.6875rem; translate: -50% -56%; overflow: visible; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff); } .landmark b { position: absolute; top: 1.6875rem; translate: -50% 0; width: max-content; max-width: 8.5rem; text-align: center; font: 600 0.875rem/1.1 var(--text); color: var(--ink); line-height: 1.25; text-wrap: balance; } .landmark b span { padding: 1px 5px 2px; border-radius: 3px; background: rgb(255 255 255 / .94); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.arriving .landmark svg { animation: rise 700ms 1500ms cubic-bezier(.2, .9, .3, 1.25) both; transform-origin: 50% 80%; } .arriving .landmark:nth-child(2n) svg { animation-delay: 1700ms; } .arriving .landmark b { animation: appear 500ms 2000ms both; } @keyframes rise { from { transform: scale(1, 0); opacity: 0; } }
+/* One drop among 600 homes */
+.scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; } .scene[hidden] { display: none; } .scene svg { position: absolute; animation: grow 1100ms 500ms cubic-bezier(.2, .8, .2, 1) both; } @keyframes grow { from { transform: scale(.04); opacity: 0; } 30% { opacity: 1; } } .scene-on .scale-of-map { visibility: hidden; }
+.isle circle:first-child { fill: color-mix(in srgb, var(--water-ink), #6FE0D0 55%); opacity: .14; } .isle circle:nth-child(2) { fill: color-mix(in srgb, var(--water-ink), #6FE0D0 55%); opacity: .3; } .isle path { fill: #B9A57E; } .isle circle:last-child { fill: #F4F6F5; }
+.scene .homes path { fill: #24506B; animation: appear 500ms calc(300ms + var(--k) * 130ms) both; } .scene .drop path { fill: #1E8FE0; } .scene .drop .ring { fill: none; stroke: #1E8FE0; stroke-width: 3; }
+.scene .drop { animation: fall 700ms 100ms cubic-bezier(.4, 0, .4, 1.4) both; } .scene .ring { transform-origin: 420px 396px; animation: ripple 3.2s 1.6s ease-out infinite; } @keyframes fall { from { opacity: 0; transform: translateY(-120px); } } @keyframes ripple { from { transform: scale(.8); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
+.story .steps { font-size: 1.125rem; } .story .key { font-size: 1.0625rem; }
+/* Map pictures are close-ups of the town: tiles filled to the edge */
+.thumb { border-radius: 0.375rem; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); } .map-name.on .thumb { filter: none; box-shadow: 0 0 0 2.5px var(--sand); }
+.scene-on .pins { visibility: hidden; } .story .landmark b { display: none; }
+
+/* Shallow water */
+#shallows { overflow: visible; } #shallows path { fill: none; stroke: color-mix(in srgb, var(--water-ink), #6FE0D0 55%); stroke-linejoin: round; stroke-linecap: round; stroke-width: 250; opacity: .1; } #shallows path + path { stroke-width: 160; opacity: .14; } #shallows path + path + path { stroke-width: 84; opacity: .26; }
+/* Street names on dense maps stand on paper too */
+:is([data-shows=buildings], [data-shows=growth], [data-shows=people]) .name:not(.out, .water) i { padding: 0 5px 1px; border-radius: 3px; background: rgb(255 255 255 / .86); -webkit-text-stroke: 0; }
+/* Projects in use are small and clear, the unused ones larger */
+.dot:not(.idle) > i { opacity: .8; width: 0.5625rem; height: 0.5625rem; margin: -0.28125rem; box-shadow: 0 0 0 1px #fff; }
+.alone .area em.none { font-size: 1rem; }
+
+/* A name alone on a dense map stands on paper as well */
+:is([data-shows=buildings], [data-shows=crowd]) .map:not(.alone, .dotted) .area:not(.in-water) > span::before { content: ""; display: block !important; position: absolute; inset: 0.4375rem -0.25rem; z-index: -1; border-radius: 0.25rem; background: #fff; box-shadow: 0 1px 0 rgb(10 47 60 / .35), 0 2px 0.5rem rgb(10 47 60 / .22); }
+[data-shows=crowd] #grove { display: block; }
+
+.kinds summary { white-space: nowrap; }
+/* Projects not in use: seen first, without shouting */
+.dot.idle > i { width: 0.9375rem; height: 0.9375rem; margin: -0.46875rem; box-shadow: 0 0 0 2.5px var(--c), 0 0 0 3.5px #fff; }
+
+.dot:not(.idle) > i { width: 0.4375rem; height: 0.4375rem; margin: -0.21875rem; opacity: .7; box-shadow: none; } .dot.idle > i { width: 1.0625rem; height: 1.0625rem; margin: -0.53125rem; }
+
+/* Not in use is yellow, like its bar beside the map. The ring still tells the condition */
+.dot.idle > i, .idle-key i { background: var(--sand) !important; } .dot.idle > i::after, .idle-key i::after { inset: 20%; background: linear-gradient(45deg, transparent 39%, #0A2F3C 39% 61%, transparent 61%), linear-gradient(-45deg, transparent 39%, #0A2F3C 39% 61%, transparent 61%); }
+.dot:not(.idle) > i { width: 0.5625rem; height: 0.5625rem; margin: -0.28125rem; opacity: .85; } .dot.idle > i { width: 0.9375rem; height: 0.9375rem; margin: -0.46875rem; }
+
+/* Projects not in use: a yellow cross that can be pressed; several close together are one, with their number */
+.cross { z-index: 1; } .cross > i { min-width: 0; width: 1.25rem; height: 1.25rem; border-radius: 0.625rem; background: var(--sand); color: var(--ink); box-shadow: 0 0 0 2.5px var(--c), 0 0 0 3.5px #fff; }
+.cross.many > i { width: auto; height: 1.5rem; border-radius: 0.75rem; padding: 0 0.4375rem 0 0.3125rem; display: flex; align-items: center; gap: 0.1875rem; font-size: 0.9375rem; }
+.cross s { flex: none; width: 0.75rem; height: 0.75rem; background: linear-gradient(45deg, transparent 41%, #0A2F3C 41% 59%, transparent 59%), linear-gradient(-45deg, transparent 41%, #0A2F3C 41% 59%, transparent 59%); } .cross b { font-weight: 700; }
+.cross::after { width: 1.875rem; height: 1.875rem; }
+.scene-on #cover { fill: var(--sea); opacity: 1; fill-opacity: 1; transition: opacity 500ms; }
+
+body:not([data-topic=home][data-shows=buildings], [data-shows=trees]) #layer .palms, .alone #layer .palms { display: none; } #layer .palms { pointer-events: none; }
+/* The cross says only "not in use"; the condition is told when it is pressed */
+.cross > i { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 3px #fff; } .dot > i { opacity: .7 !important; }
+[data-shows=trees] .palms { filter: brightness(.82) saturate(1.1); }
+/* Used and unused projects weigh about the same, as 1 in 5 is not in use */
+.dot > i, .dot:not(.idle) > i { width: 0.75rem; height: 0.75rem; margin: -0.375rem; opacity: .9 !important; box-shadow: 0 0 0 1px #fff; }
+.cross > i { width: 1.0625rem; height: 1.0625rem; box-shadow: 0 0 0 1px var(--ink), 0 0 0 2px #fff; } .cross.many > i { height: 1.25rem; font-size: 0.875rem; padding: 0 0.3125rem 0 0.25rem; gap: 0.125rem; } .cross s { width: 0.625rem; height: 0.625rem; }
+@media (max-width: 47.49em) { .dot > i, .dot:not(.idle) > i { width: 0.5625rem; height: 0.5625rem; margin: -0.28125rem; } }
+
+/* Phones: quiet dots, one large cross for each area */
+@media (max-width: 47.49em) { .dot > i, .dot:not(.idle) > i { width: 0.4375rem; height: 0.4375rem; margin: -0.21875rem; opacity: .6 !important; } .cross.many > i { height: 1.625rem; border-radius: 0.8125rem; padding: 0 0.5rem 0 0.375rem; font-size: 1.0625rem; gap: 0.1875rem; } .cross.many s { width: 0.75rem; height: 0.75rem; } .cross::after { width: 2.75rem; height: 2.75rem; } }
+@media (min-width: 77.5em) and (min-height: 50em) { .landmark svg { width: 6.25rem; height: 5.875rem; } .landmark b { top: 2.125rem; } body:not(.one-area) .tools .choose-area { height: 2.5rem; min-height: 2.5rem; border: 1.5px solid var(--sand); border-radius: 0.375rem; padding: 0 0.875rem; margin-right: 0.375rem; } }
